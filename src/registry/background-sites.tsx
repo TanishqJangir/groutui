@@ -497,6 +497,29 @@ export function DesertCampSite() {
   );
 }
 
+// Humpback: a station that records whale song. On the left in the dark water, and below the whale on a narrow page.
+export function WhaleSongSite() {
+  return (
+    <div className="flex min-h-dvh flex-col p-6 text-[#e8f1f5] sm:p-10">
+      <header className="flex items-center gap-8">
+        <span className={`text-2xl ${serif}`}>Longsong</span>
+        <span className="hidden gap-8 text-sm lg:flex">
+          <span>Recordings</span>
+          <span>The station</span>
+          <span>Join a boat</span>
+        </span>
+      </header>
+      <div className="mt-auto max-w-sm lg:my-auto">
+        <h1 className={`text-6xl leading-[0.95] lg:text-7xl xl:text-8xl ${serif}`}>
+          Hear them <em className="text-[#6fb9d0]">sing</em>
+        </h1>
+        <p className="mt-5 max-w-xs text-lg leading-snug text-[#b4c8d2]">One microphone, forty metres down, on the path the humpbacks take each winter.</p>
+        <span className="mt-7 inline-block rounded-full bg-[#e8f1f5] px-7 py-3.5 font-medium text-[#03202f]">Listen live</span>
+      </div>
+    </div>
+  );
+}
+
 // Mars Plain: a crew wanted for the trip. Everything large sits on the dark ground at the bottom left.
 export function MarsCrewSite() {
   const trip = [

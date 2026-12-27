@@ -29,6 +29,7 @@ import { ChromeRibbons } from "./ui/chrome-ribbons";
 import { GlassBlocks } from "./ui/glass-blocks";
 import { Ferrofluid } from "./ui/ferrofluid";
 import { StillWater } from "./ui/still-water";
+import { Humpback } from "./ui/humpback";
 import { GlassDrops } from "./ui/glass-drops";
 import { InkFlow } from "./ui/ink-flow";
 import {
@@ -58,6 +59,7 @@ import {
   TeaHouseSite,
   TerminalSite,
   TranslationSite,
+  WhaleSongSite,
   TravelSite,
   TurntableSite,
   WalletSite,
@@ -536,6 +538,11 @@ export const previews: Record<string, ReactNode> = {
     <FreshSnow className="h-dvh">
       <DemoContent content={<HutSite />} />
     </FreshSnow>
+  ),
+  "/background/water/humpback": (
+    <Humpback className="min-h-dvh">
+      <DemoContent content={<WhaleSongSite />} />
+    </Humpback>
   ),
   "/background/nature/dune-dusk": (
     <DuneDusk className="min-h-dvh">

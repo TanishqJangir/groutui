@@ -44,6 +44,7 @@ const framing: Record<string, Framing> = {
   "/background/liquid/glass-drops": { page: 1280 },
   "/background/liquid/ink-flow": { page: 1280 },
   "/background/water/still-water": { page: 1280 },
+  "/background/water/humpback": { page: 1280 },
   "/background/city/night-flight": { page: 1280 },
   "/background/nature/grass-swing": { page: 1280 },
   "/background/nature/winged-tree": { page: 1280 },
