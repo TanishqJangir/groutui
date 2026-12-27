@@ -520,6 +520,43 @@ export function WhaleSongSite() {
   );
 }
 
+// Jellyfish: a night at the aquarium. All of it lies along the dark bottom, so the jellyfish have the water above to themselves.
+export function LateAquariumSite() {
+  const ticket = [
+    ["When", "Friday, 7 pm to midnight"],
+    ["Where", "The deep tank, level two"],
+    ["Ticket", "£18, first drink included"],
+  ];
+  return (
+    <div className="flex min-h-dvh flex-col justify-between p-6 text-[#f6e9ee] sm:p-10">
+      <header className="flex items-baseline gap-8">
+        <span className={`text-2xl ${serif}`}>Tidehouse</span>
+        <span className="hidden gap-7 text-sm text-[#c3d3e6] sm:flex">
+          <span>The tanks</span>
+          <span>Night swims</span>
+          <span>Visit</span>
+        </span>
+      </header>
+      <div>
+        <h1 className={`text-6xl leading-[0.92] text-balance sm:text-7xl lg:text-8xl xl:text-9xl ${serif}`}>
+          Stay up with <em className="text-[#ffb3c1]">the jellyfish</em>
+        </h1>
+        <div className="mt-7 flex flex-col items-start gap-6 lg:mt-9 lg:flex-row lg:items-center lg:gap-12">
+          <dl className="flex flex-col gap-3 sm:flex-row sm:gap-10">
+            {ticket.map(([label, value]) => (
+              <div key={label} className="flex gap-3 sm:block">
+                <dt className="w-14 text-sm text-[#8fa9c6] sm:w-auto">{label}</dt>
+                <dd className="text-sm font-medium sm:mt-1 sm:text-base">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <span className="rounded-full bg-[#ffd5dc] px-7 py-3.5 font-medium text-[#3a0d1c]">Book a night</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // Mars Plain: a crew wanted for the trip. Everything large sits on the dark ground at the bottom left.
 export function MarsCrewSite() {
   const trip = [

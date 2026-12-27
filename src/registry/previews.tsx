@@ -30,6 +30,7 @@ import { GlassBlocks } from "./ui/glass-blocks";
 import { Ferrofluid } from "./ui/ferrofluid";
 import { StillWater } from "./ui/still-water";
 import { Humpback } from "./ui/humpback";
+import { Jellyfish } from "./ui/jellyfish";
 import { GlassDrops } from "./ui/glass-drops";
 import { InkFlow } from "./ui/ink-flow";
 import {
@@ -60,6 +61,7 @@ import {
   TerminalSite,
   TranslationSite,
   WhaleSongSite,
+  LateAquariumSite,
   TravelSite,
   TurntableSite,
   WalletSite,
@@ -543,6 +545,11 @@ export const previews: Record<string, ReactNode> = {
     <Humpback className="min-h-dvh">
       <DemoContent content={<WhaleSongSite />} />
     </Humpback>
+  ),
+  "/background/water/jellyfish": (
+    <Jellyfish className="min-h-dvh">
+      <DemoContent content={<LateAquariumSite />} />
+    </Jellyfish>
   ),
   "/background/nature/dune-dusk": (
     <DuneDusk className="min-h-dvh">
