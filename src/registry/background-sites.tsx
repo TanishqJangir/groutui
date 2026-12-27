@@ -681,6 +681,39 @@ export function OpenAirTheatreSite() {
   );
 }
 
+// Chrome Ribbons: a translation service, as one band becomes four. The headline lies above the band and the languages under it, so the split stays clear.
+export function TranslationSite() {
+  const languages = [
+    ["fr", "Bonjour"],
+    ["de", "Guten Tag"],
+    ["es", "Hola"],
+    ["pt", "Bom dia"],
+  ];
+  return (
+    <div className="flex min-h-dvh flex-col justify-between p-6 text-[#17171c] sm:p-10">
+      <div>
+        <header className="flex items-center gap-8">
+          <span className="text-xl font-semibold tracking-tight">Fourfold</span>
+          <span className="hidden text-sm sm:inline">Languages</span>
+          <span className="hidden text-sm sm:inline">Prices</span>
+        </header>
+        <h1 className="mt-[6vh] max-w-xl text-5xl leading-[1.02] font-medium tracking-tight sm:text-6xl">Write it once. Say it in four languages.</h1>
+        <p className="mt-4 max-w-sm text-lg leading-snug">Real translators, one for each language, and your page back by morning.</p>
+      </div>
+      <div>
+        <p className="flex max-w-44 flex-wrap gap-x-5 font-medium">
+          {languages.map(([lang, hello]) => (
+            <span key={lang} lang={lang}>
+              {hello}
+            </span>
+          ))}
+        </p>
+        <p className="mt-4 inline-block rounded-full bg-[#17171c] px-6 py-3 font-medium text-white">Send us a page</p>
+      </div>
+    </div>
+  );
+}
+
 // Glass Blocks: a hotel that sells its view. The words stay in the dark sky and the booking bar at the foot, so the boat is in view.
 export function HotelSite() {
   const stay = [

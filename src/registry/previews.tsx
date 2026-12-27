@@ -25,6 +25,7 @@ import { GlassWisps } from "./ui/glass-wisps";
 import { GlassLoop } from "./ui/glass-loop";
 import { FlutedGlass } from "./ui/fluted-glass";
 import { GlassRings } from "./ui/glass-rings";
+import { ChromeRibbons } from "./ui/chrome-ribbons";
 import { GlassBlocks } from "./ui/glass-blocks";
 import { Ferrofluid } from "./ui/ferrofluid";
 import { StillWater } from "./ui/still-water";
@@ -56,6 +57,7 @@ import {
   StudioSite,
   TeaHouseSite,
   TerminalSite,
+  TranslationSite,
   TravelSite,
   TurntableSite,
   WalletSite,
@@ -569,6 +571,11 @@ export const previews: Record<string, ReactNode> = {
     <GlassRings className="min-h-dvh">
       <DemoContent content={<OpenAirTheatreSite />} />
     </GlassRings>
+  ),
+  "/background/liquid/chrome-ribbons": (
+    <ChromeRibbons className="min-h-dvh">
+      <DemoContent content={<TranslationSite />} />
+    </ChromeRibbons>
   ),
   "/background/liquid/glass-blocks": (
     <GlassBlocks className="min-h-dvh">
