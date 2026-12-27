@@ -14,6 +14,7 @@ import { asciiCard } from "./metadata/component/cards/ascii-card";
 import { asciiClouds } from "./metadata/component/banners/ascii-clouds";
 import { asciiSky } from "./metadata/background/ascii/ascii-sky";
 import { koiPond } from "./metadata/background/pixel-art/koi-pond";
+import { pixelValley } from "./metadata/background/pixel-art/pixel-valley";
 import { seaTrain } from "./metadata/background/pixel-art/sea-train";
 import { catMeadow } from "./metadata/background/painted/cat-meadow";
 import { ghostMeadow } from "./metadata/background/painted/ghost-meadow";
@@ -95,7 +96,7 @@ export const registry: ComponentDoc[] = [
 ];
 
 // Backgrounds, shown under /background in the same order.
-export const backgrounds: ComponentDoc[] = [seaTrain, koiPond, asciiSky, catMeadow, ghostMeadow, saturn, ringFlyby, solarSystem, planetParade, treeOfLight, saturnRings, saturnEdge, successPath, starFalls, blackHole, glassFolds, glassWisps, glassLoop, flutedGlass, glassRings, chromeRibbons, glassBlocks, ferrofluid, glassDrops, inkFlow, gradientDrift, stillWater, humpback, jellyfish, nightFlight, grassSwing, wingedTree, freshSnow, duneDusk, marsPlain];
+export const backgrounds: ComponentDoc[] = [seaTrain, koiPond, pixelValley, asciiSky, catMeadow, ghostMeadow, saturn, ringFlyby, solarSystem, planetParade, treeOfLight, saturnRings, saturnEdge, successPath, starFalls, blackHole, glassFolds, glassWisps, glassLoop, flutedGlass, glassRings, chromeRibbons, glassBlocks, ferrofluid, glassDrops, inkFlow, gradientDrift, stillWater, humpback, jellyfish, nightFlight, grassSwing, wingedTree, freshSnow, duneDusk, marsPlain];
 
 // Whole page sections, shown under /section in the same order.
 export const sections: ComponentDoc[] = [unfoldingRing, processLineAbout, takingANap, ghosted];

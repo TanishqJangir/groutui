@@ -36,6 +36,7 @@ import { PixelWeather } from "./ui/pixel-weather";
 import { GlassDrops } from "./ui/glass-drops";
 import { InkFlow } from "./ui/ink-flow";
 import { GradientDrift } from "./ui/gradient-drift";
+import { PixelValley } from "./ui/pixel-valley";
 import {
   AlbumSite,
   ArtWeekSite,
@@ -60,6 +61,7 @@ import {
   SpaceLetterSite,
   SpeakerSite,
   SaunaSite,
+  PlannerSite,
   StudioSite,
   TeaHouseSite,
   TerminalSite,
@@ -450,6 +452,16 @@ export const previews: Record<string, ReactNode> = {
         <DemoContent content={<TeaHouseSite />} />
       </div>
     </div>
+  ),
+  "/background/pixel-art/pixel-valley": (
+    <Playground
+      of={PixelValley}
+      props={{ className: "min-h-dvh", children: <DemoContent content={<PlannerSite />} /> }}
+      controls={{
+        color: { type: "color", value: "#3369d4" },
+        speed: { type: "range", min: 0, max: 3, step: 0.1, value: 2 },
+      }}
+    />
   ),
   "/background/ascii/ascii-sky": (
     <Playground

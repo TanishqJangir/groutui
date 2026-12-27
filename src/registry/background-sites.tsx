@@ -53,6 +53,34 @@ export function RailwaySite() {
   );
 }
 
+// Pixel Valley: a week planner. Everything is centred in the upper half, where the paper is clear.
+export function PlannerSite() {
+  return (
+    <div className="min-h-dvh text-[#0b0c10]">
+      <header className="border-b border-[#0b0c10]/10">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
+          <span className="text-xl font-medium tracking-tight">Lowland</span>
+          <span className="flex gap-0.5 font-mono text-xs uppercase">
+            <span className="hidden bg-[#e7e7e2] px-3 py-2 sm:block">Tour</span>
+            <span className="hidden bg-[#e7e7e2] px-3 py-2 sm:block">Prices</span>
+            <span className="bg-[#0b0c10] px-4 py-2 text-white">Sign in</span>
+          </span>
+        </div>
+      </header>
+      <div className="mx-auto flex max-w-3xl flex-col items-center px-6 pt-[9dvh] text-center">
+        <h1 className="text-4xl leading-none font-medium tracking-tight sm:text-7xl">
+          A calmer week <span className="block text-[#6f727b]">starts on Sunday</span>
+        </h1>
+        <p className="mt-5 max-w-sm leading-relaxed text-[#50535c]">Write down what has to happen. Lowland finds the hours for it and guards your evenings.</p>
+        <div className="mt-8 flex w-full max-w-xl items-center justify-between gap-4 border border-[#0b0c10]/10 bg-white p-3 pl-5 text-left shadow-2xl shadow-[#0b0c10]/15">
+          <span>Finish the slides by Thursday</span>
+          <span className="shrink-0 bg-[#0b0c10] px-4 py-2.5 font-mono text-xs text-white uppercase">Plan it</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // Koi Pond: a tea house. One paper menu to the side leaves the water to the fish.
 export function TeaHouseSite() {
   const teas = [
