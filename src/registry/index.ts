@@ -56,6 +56,7 @@ import { globeOrb } from "./metadata/component/elements/globe-orb";
 import { petals } from "./metadata/component/elements/petals";
 import { snowfall } from "./metadata/component/elements/snowfall";
 import { clutch } from "./metadata/component/cards/clutch";
+import { pixelWeather } from "./metadata/component/cards/pixel-weather";
 import { arcWave } from "./metadata/component/3d/arc-wave";
 import { reelSlider } from "./metadata/component/3d/reel-slider";
 import { ringIntro } from "./metadata/component/3d/ring-intro";
@@ -80,6 +81,7 @@ export const registry: ComponentDoc[] = [
   petals,
   snowfall,
   clutch,
+  pixelWeather,
   cardOrbit,
   stretchableIdCard,
   projectStack,

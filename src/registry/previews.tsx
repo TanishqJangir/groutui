@@ -32,6 +32,7 @@ import { Ferrofluid } from "./ui/ferrofluid";
 import { StillWater } from "./ui/still-water";
 import { Humpback } from "./ui/humpback";
 import { Jellyfish } from "./ui/jellyfish";
+import { PixelWeather } from "./ui/pixel-weather";
 import { GlassDrops } from "./ui/glass-drops";
 import { InkFlow } from "./ui/ink-flow";
 import {
@@ -708,6 +709,18 @@ export const previews: Record<string, ReactNode> = {
         of={Clutch}
         props={{ items: clutchItems, label: "Seven anime heroes" }}
         controls={{ items: { type: "items", label: "Cards", min: 1 } }}
+      />
+    </div>
+  ),
+  "/component/cards/pixel-weather": (
+    <div className="h-dvh">
+      <Playground
+        of={PixelWeather}
+        props={{}}
+        controls={{
+          location: { type: "text", optional: true },
+          place: { type: "text", optional: true },
+        }}
       />
     </div>
   ),
