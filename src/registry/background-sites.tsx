@@ -806,6 +806,33 @@ export function TranslationSite() {
   );
 }
 
+// Gradient Drift: a sauna by a cold lake, as the gradient goes from cold to hot. A dark panel keeps the text clear on every type and shape.
+export function SaunaSite() {
+  const rounds = [
+    ["88°", "Wood-fired sauna"],
+    ["6°", "Straight into the lake"],
+    ["21°", "Tea and a blanket"],
+  ];
+  return (
+    <div className="flex min-h-dvh items-end p-4 text-[#fff0dc] sm:p-10">
+      <div className="flex flex-col rounded-3xl bg-[#07080f] p-7 sm:p-9">
+        <p className="font-semibold">Löyly Lakeside</p>
+        <h1 className="mt-4 max-w-md text-4xl leading-[0.98] font-semibold tracking-tight sm:text-6xl">Very hot, then very cold</h1>
+        <p className="mt-5 max-w-sm leading-relaxed">Two hours by the lake, three rounds, and the best sleep you have had in months.</p>
+        <p className="mt-6 self-start rounded-full bg-[#fff0dc] px-6 py-3 font-semibold text-[#07080f]">Book a session</p>
+        <dl className="mt-9 hidden gap-8 text-sm sm:flex">
+          {rounds.map(([heat, what]) => (
+            <div key={heat} className="flex max-w-28 flex-col-reverse justify-end">
+              <dt>{what}</dt>
+              <dd className="text-2xl font-semibold">{heat}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  );
+}
+
 // Glass Blocks: a hotel that sells its view. The words stay in the dark sky and the booking bar at the foot, so the boat is in view.
 export function HotelSite() {
   const stay = [

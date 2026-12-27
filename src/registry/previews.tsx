@@ -35,6 +35,7 @@ import { Jellyfish } from "./ui/jellyfish";
 import { PixelWeather } from "./ui/pixel-weather";
 import { GlassDrops } from "./ui/glass-drops";
 import { InkFlow } from "./ui/ink-flow";
+import { GradientDrift } from "./ui/gradient-drift";
 import {
   AlbumSite,
   ArtWeekSite,
@@ -58,6 +59,7 @@ import {
   RailwaySite,
   SpaceLetterSite,
   SpeakerSite,
+  SaunaSite,
   StudioSite,
   TeaHouseSite,
   TerminalSite,
@@ -568,6 +570,52 @@ export const previews: Record<string, ReactNode> = {
     <MarsPlain className="min-h-dvh">
       <DemoContent content={<MarsCrewSite />} />
     </MarsPlain>
+  ),
+  "/background/gradients/gradient-drift": (
+    <Playground
+      of={GradientDrift}
+      props={{ className: "min-h-dvh", children: <DemoContent content={<SaunaSite />} />, colors: ["#07080f", "#1f4bff", "#fff0dc", "#ff8f2b", "#e8382c"] }}
+      controls={{
+        type: {
+          type: "select",
+          value: "halftone",
+          options: [
+            ["halftone", "Halftone"],
+            ["dither", "Dither"],
+            ["pixel", "Pixel"],
+            ["grain", "Grain"],
+            ["smooth", "Smooth"],
+            ["thread", "Thread"],
+            ["ribbed-glass", "Ribbed glass"],
+            ["smoke", "Smoke"],
+            ["liquid-metal", "Liquid metal"],
+          ],
+        },
+        shape: {
+          type: "select",
+          value: "mesh",
+          options: [
+            ["mesh", "Mesh"],
+            ["linear", "Linear"],
+            ["radial", "Radial"],
+            ["ribbon", "Ribbon"],
+          ],
+        },
+        size: { type: "range", min: 0.5, max: 2.5, step: 0.05, value: 1 },
+        speed: { type: "range", min: 0, max: 2.5, step: 0.05, value: 1 },
+        texture: { type: "range", min: 0.5, max: 3, step: 0.05, value: 1 },
+        draggable: { type: "toggle", value: true },
+        colors: {
+          type: "colors",
+          palettes: [
+            { name: "Monochromatic", colors: ["#050817", "#0b1f86", "#1f4bff", "#8db0ff", "#edf2ff"] },
+            { name: "Analogous", colors: ["#22050a", "#8a1220", "#e8382c", "#ff8f2b", "#ffddb0"] },
+            { name: "Complementary", colors: ["#07080f", "#1f4bff", "#fff0dc", "#ff8f2b", "#e8382c"] },
+            { name: "Accent", colors: ["#07080f", "#1b0809", "#8e1c18", "#ff4a30", "#5a1211"] },
+          ],
+        },
+      }}
+    />
   ),
   "/background/liquid/glass-folds": (
     <GlassFolds className="min-h-dvh">

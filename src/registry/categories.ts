@@ -20,6 +20,7 @@ export const backgroundGroupDescriptions = {
   Painted: "Soft, storybook scenes painted in code.",
   Particles: "Scenes built from thousands of points of light.",
   Liquid: "Glass and other fluids that flow, fold and melt.",
+  Gradients: "Colours that melt into each other and drift.",
   Water: "Calm surfaces, and what swims below them.",
   City: "Streets and skylines after dark.",
   Nature: "Grass, flowers, snow, sand and open sky.",
