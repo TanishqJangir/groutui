@@ -325,6 +325,38 @@ export function TurntableSite() {
   );
 }
 
+// Black Hole: a service that wipes old accounts. The text lies in the dark at the bottom left, under the disc.
+export function DataEraserSite() {
+  const wiped = [
+    ["Old accounts", "Found and closed"],
+    ["Data brokers", "Made to forget you"],
+    ["Backups", "Overwritten"],
+  ];
+  return (
+    <div className="flex min-h-dvh flex-col justify-between p-6 text-[#fbeee0] sm:p-10">
+      <header className="flex items-baseline gap-8 text-sm">
+        <span className="text-base font-semibold">Neverwas</span>
+        <span className="hidden sm:inline">How it works</span>
+        <span className="hidden sm:inline">Pricing</span>
+        <span className="hidden sm:inline">Security</span>
+      </header>
+      <div>
+        <h1 className="max-w-xl text-5xl leading-[0.98] font-medium tracking-tight text-balance sm:text-7xl">Delete it, and mean it</h1>
+        <p className="mt-5 max-w-sm leading-relaxed text-[#e2cfbd]">We track down everything the internet still keeps about you, and make sure none of it comes back.</p>
+        <p className="mt-6 inline-block rounded-full bg-[#ffc98a] px-6 py-3 font-semibold text-[#1d0d02]">Start erasing</p>
+        <dl className="mt-8 hidden gap-10 text-sm sm:flex">
+          {wiped.map(([what, how]) => (
+            <div key={what}>
+              <dt className="font-medium">{what}</dt>
+              <dd className="mt-1 text-[#c9b29d]">{how}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  );
+}
+
 // Success Path: a mentoring service. The text stays at the top left, clear of the road.
 export function MentorSite() {
   return (

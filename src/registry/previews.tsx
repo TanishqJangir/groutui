@@ -14,6 +14,7 @@ import { SaturnRings } from "./ui/saturn-rings";
 import { SaturnEdge } from "./ui/saturn-edge";
 import { SuccessPath } from "./ui/success-path";
 import { StarFalls } from "./ui/star-falls";
+import { BlackHole } from "./ui/black-hole";
 import { NightFlight } from "./ui/night-flight";
 import { GrassSwing } from "./ui/grass-swing";
 import { WingedTree } from "./ui/winged-tree";
@@ -61,6 +62,7 @@ import {
   TerminalSite,
   TranslationSite,
   WhaleSongSite,
+  DataEraserSite,
   LateAquariumSite,
   TravelSite,
   TurntableSite,
@@ -545,6 +547,11 @@ export const previews: Record<string, ReactNode> = {
     <Humpback className="min-h-dvh">
       <DemoContent content={<WhaleSongSite />} />
     </Humpback>
+  ),
+  "/background/particles/black-hole": (
+    <BlackHole className="min-h-dvh">
+      <DemoContent content={<DataEraserSite />} />
+    </BlackHole>
   ),
   "/background/water/jellyfish": (
     <Jellyfish className="min-h-dvh">
