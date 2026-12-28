@@ -50,6 +50,7 @@ const framing: Record<string, Framing> = {
   "/background/water/humpback": { page: 1280 },
   "/background/water/jellyfish": { page: 1280 },
   "/background/city/night-flight": { page: 1280 },
+  "/background/painted/blue-curls": { page: 1280 },
   "/background/nature/grass-swing": { page: 1280 },
   "/background/nature/winged-tree": { page: 1280 },
   "/background/nature/fresh-snow": { page: 1280 },

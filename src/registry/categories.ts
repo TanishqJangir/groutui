@@ -17,7 +17,7 @@ export const categories = Object.keys(categoryDescriptions) as Category[];
 export const backgroundGroupDescriptions = {
   "Pixel art": "Living scenes drawn in square pixels.",
   ASCII: "Scenes typed out in characters.",
-  Painted: "Soft, storybook scenes painted in code.",
+  Painted: "Soft, storybook scenes and painted portraits.",
   Particles: "Scenes built from thousands of points of light.",
   Liquid: "Glass and other fluids that flow, fold and melt.",
   Gradients: "Colours that melt into each other and drift.",

@@ -23,6 +23,7 @@ import {
   FreshSnow,
   DuneDusk,
   MarsPlain,
+  BlueCurls,
   GlassFolds,
   GlassWisps,
   GlassLoop,
@@ -71,6 +72,7 @@ import {
   HotelSite,
   HutSite,
   JewellerSite,
+  MusicMagazineSite,
   LateRadioSite,
   MarsCrewSite,
   MeadowSeedSite,
@@ -594,6 +596,11 @@ export const previews: Record<string, ReactNode> = {
     <MarsPlain className="min-h-dvh">
       <DemoContent content={<MarsCrewSite />} />
     </MarsPlain>
+  ),
+  "/background/painted/blue-curls": (
+    <BlueCurls className="min-h-dvh">
+      <DemoContent content={<MusicMagazineSite />} />
+    </BlueCurls>
   ),
   "/background/gradients/gradient-drift": (
     <Playground

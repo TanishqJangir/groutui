@@ -27,6 +27,7 @@ export const WingedTree = dynamic(() => import("./ui/winged-tree").then((m) => m
 export const FreshSnow = dynamic(() => import("./ui/fresh-snow").then((m) => m.FreshSnow));
 export const DuneDusk = dynamic(() => import("./ui/dune-dusk").then((m) => m.DuneDusk));
 export const MarsPlain = dynamic(() => import("./ui/mars-plain").then((m) => m.MarsPlain));
+export const BlueCurls = dynamic(() => import("./ui/blue-curls").then((m) => m.BlueCurls));
 export const GlassFolds = dynamic(() => import("./ui/glass-folds").then((m) => m.GlassFolds));
 export const GlassWisps = dynamic(() => import("./ui/glass-wisps").then((m) => m.GlassWisps));
 export const GlassLoop = dynamic(() => import("./ui/glass-loop").then((m) => m.GlassLoop));

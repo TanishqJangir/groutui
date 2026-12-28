@@ -80,6 +80,25 @@ export function PlannerSite() {
   );
 }
 
+// Blue Curls: a music magazine. Its name is about the hair as much as the sound.
+export function MusicMagazineSite() {
+  return (
+    <div className="px-5 py-6 text-center text-[#14284f] sm:px-11 sm:py-8">
+      <header className="flex items-center justify-between text-sm font-medium">
+        <span>Issue 12</span>
+        <span className="hidden gap-9 sm:flex">
+          <span>Interviews</span>
+          <span>Records</span>
+          <span>Back issues</span>
+        </span>
+        <span className="rounded-full bg-[#14284f] px-5 py-2.5 text-[#f6e6e2]">Subscribe</span>
+      </header>
+      <h1 className="mt-[min(3svh,6vw)] font-serif text-[clamp(4rem,min(13vw,18svh),14rem)] leading-[0.95] tracking-tighter italic">Volume</h1>
+      <p className="mx-auto mt-3 max-w-md text-balance sm:text-lg">A printed magazine about people who turn it up. Four times a year, no adverts.</p>
+    </div>
+  );
+}
+
 // Koi Pond: a tea house. One paper menu to the side leaves the water to the fish.
 export function TeaHouseSite() {
   const teas = [
