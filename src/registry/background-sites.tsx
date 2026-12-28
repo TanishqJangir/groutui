@@ -80,6 +80,35 @@ export function PlannerSite() {
   );
 }
 
+// Half Under: an evening journal. On a wide screen all sizes follow the height, as the picture does, so that the box to
+// sign up always sits just above the sun.
+export function EveningJournalSite() {
+  return (
+    <div className="px-5 py-6 text-center text-[#12302c] md:px-[2.6em] md:py-[1.4em] md:text-[clamp(9px,min(1.62svh,1.1vw),24px)]">
+      <header className="flex items-center gap-[2.4em] text-[max(0.8em,10px)] font-medium tracking-[0.12em] uppercase">
+        <span className="mr-auto flex items-center gap-[0.5em] font-serif text-[2em] tracking-normal normal-case">
+          <span className="h-[0.85em] w-[0.75em] rounded-t-full border-[0.2em] border-b-0 border-[#bd4a1c]" />
+          Dusk
+        </span>
+        <span className="hidden md:block">Method</span>
+        <span className="hidden md:block">Privacy</span>
+        <span className="hidden md:block">Pricing</span>
+        <span className="border-b border-[#bd4a1c] pb-[0.3em] font-semibold">Begin</span>
+      </header>
+      <p className="mt-[3em] text-[max(0.85em,10px)] tracking-[0.18em] uppercase md:mt-[1.9em]">Ten minutes before bed</p>
+      <h1 className="mt-[0.3em] text-[3.4em] leading-none font-extralight tracking-tight md:text-[5.4em]">
+        Let the day <br />
+        settle down.
+      </h1>
+      <p className="mx-auto mt-[1em] max-w-[27em] leading-normal text-balance md:text-[1.25em]">Dusk is a private journal. It asks one small thing a night, then leaves you alone with it.</p>
+      <div className="mx-auto mt-[1.4em] flex max-w-[32em] items-center rounded-full bg-[#fbf2e9] p-[0.4em]">
+        <span className="mr-auto pl-[1.5em] text-[#12302c]/65">you@example.com</span>
+        <span className="rounded-full bg-[#12302c] px-[1.8em] py-[0.8em] font-medium text-[#fbf2e9]">Start writing</span>
+      </div>
+    </div>
+  );
+}
+
 // Blue Curls: a music magazine. Its name is about the hair as much as the sound.
 export function MusicMagazineSite() {
   return (
