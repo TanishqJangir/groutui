@@ -99,6 +99,28 @@ export function MusicMagazineSite() {
   );
 }
 
+// Hilltop Sunset: the page of someone who builds small apps.
+export function MakerSite() {
+  return (
+    <div className="px-5 py-6 text-center text-[#17332a] sm:px-12 sm:py-7">
+      <header className="flex items-center justify-between gap-8 text-sm font-medium md:justify-center">
+        <span className="hidden md:block">Work</span>
+        <span className="hidden md:block">Projects</span>
+        <span className="text-lg">Kabir Rao</span>
+        <span className="hidden md:block">Notes</span>
+        <span className="rounded-full bg-[#17332a] px-5 py-2.5 text-[#f4e8cf]">Get in touch</span>
+      </header>
+      <p className="mt-[min(5svh,8vw)] text-xs font-medium tracking-[0.16em] uppercase">Developer and student</p>
+      <h1 className="mx-auto mt-4 max-w-[10em] text-[clamp(2.75rem,min(6vw,10svh),6.5rem)] leading-[1.02] font-extralight tracking-tight text-balance">Small apps, made slowly</h1>
+      <p className="mx-auto mt-5 max-w-md text-balance sm:text-lg">I build quiet tools for everyday problems, mostly outdoors and mostly at weekends.</p>
+      <div className="mt-6 flex justify-center gap-3 text-sm font-medium">
+        <span className="rounded-full bg-[#17332a] px-6 py-3 text-[#f4e8cf]">See my work</span>
+        <span className="rounded-full border border-current px-6 py-3">Read my notes</span>
+      </div>
+    </div>
+  );
+}
+
 // Koi Pond: a tea house. One paper menu to the side leaves the water to the fish.
 export function TeaHouseSite() {
   const teas = [

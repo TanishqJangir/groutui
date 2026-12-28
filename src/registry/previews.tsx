@@ -24,6 +24,7 @@ import {
   DuneDusk,
   MarsPlain,
   BlueCurls,
+  HilltopSunset,
   GlassFolds,
   GlassWisps,
   GlassLoop,
@@ -73,6 +74,7 @@ import {
   HutSite,
   JewellerSite,
   MusicMagazineSite,
+  MakerSite,
   LateRadioSite,
   MarsCrewSite,
   MeadowSeedSite,
@@ -601,6 +603,11 @@ export const previews: Record<string, ReactNode> = {
     <BlueCurls className="min-h-dvh">
       <DemoContent content={<MusicMagazineSite />} />
     </BlueCurls>
+  ),
+  "/background/painted/hilltop-sunset": (
+    <HilltopSunset className="min-h-dvh">
+      <DemoContent content={<MakerSite />} />
+    </HilltopSunset>
   ),
   "/background/gradients/gradient-drift": (
     <Playground
