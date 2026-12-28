@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { IconButton } from "@/components/ui/icon-button";
 import { Icon, Logo } from "@/components/ui/icons";
+import { IntentLink } from "@/components/ui/intent-link";
 import { GitHubLink, SiteMenu } from "@/components/ui/site-nav";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { componentHref, library, libraryOf } from "@/registry";
@@ -77,13 +78,13 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
           return (
             <div key={group.slug} className="mt-4">
               <div className="relative">
-                <Link
+                <IntentLink
                   href={group.href}
                   aria-current={pathname === group.href ? "page" : undefined}
                   className={`${row} pr-9 text-[13px] text-muted-foreground/75`}
                 >
                   {group.name}
-                </Link>
+                </IntentLink>
                 <button
                   type="button"
                   aria-label={`${group.name} section`}
@@ -108,13 +109,13 @@ export function Sidebar({ onClose }: { onClose?: () => void }) {
                       // The line down from the section: a branch to each component, rounded off at the last.
                       className="relative pl-3 before:absolute before:top-0 before:left-0 before:h-1/2 before:w-2.5 before:border-b before:border-l before:border-foreground/20 after:absolute after:bottom-0 after:left-0 after:h-1/2 after:w-px after:bg-foreground/20 last:before:rounded-bl-md last:after:hidden"
                     >
-                      <Link
+                      <IntentLink
                         href={href}
                         aria-current={pathname === href ? "page" : undefined}
                         className={`${row} pl-2 text-foreground/85`}
                       >
                         {doc.name}
-                      </Link>
+                      </IntentLink>
                     </li>
                   );
                 })}

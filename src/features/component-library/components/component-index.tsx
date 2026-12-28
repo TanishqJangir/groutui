@@ -12,7 +12,7 @@ export function ComponentIndex({ kind = "component" }: { kind?: LibraryKind }) {
         {lib.groups.flatMap((group) => group.items).map((doc) => (
           <li key={componentHref(doc)}>
             <LibraryCard href={componentHref(doc)} title={doc.name}>
-              <LivePreview name={doc.name} href={componentHref(doc)} />
+              <LivePreview name={doc.name} href={componentHref(doc)} ownColours={doc.ownColours} />
             </LibraryCard>
           </li>
         ))}

@@ -22,7 +22,7 @@ export async function CategoryIndex({
         {group.items.map((doc) => (
           <li key={doc.slug}>
             <LibraryCard href={componentHref(doc)} title={doc.name}>
-              <LivePreview name={doc.name} href={componentHref(doc)} />
+              <LivePreview name={doc.name} href={componentHref(doc)} ownColours={doc.ownColours} />
             </LibraryCard>
           </li>
         ))}

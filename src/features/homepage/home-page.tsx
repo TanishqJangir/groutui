@@ -27,7 +27,7 @@ export function HomePage() {
           <div className="grid gap-x-5 gap-y-8 md:grid-cols-2">
             {picks.map((doc) => (
               <LibraryCard key={doc.slug} href={componentHref(doc)} title={doc.name}>
-                <LivePreview name={doc.name} href={componentHref(doc)} />
+                <LivePreview name={doc.name} href={componentHref(doc)} ownColours={doc.ownColours} />
               </LibraryCard>
             ))}
           </div>
@@ -37,7 +37,7 @@ export function HomePage() {
           <div className="grid gap-8">
             {landingPages.slice(0, 2).map((doc) => (
               <LibraryCard key={doc.slug} href={componentHref(doc)} title={doc.name} ratio="aspect-[16/10] sm:aspect-[2/1]">
-                <LivePreview name={doc.name} href={componentHref(doc)} />
+                <LivePreview name={doc.name} href={componentHref(doc)} ownColours={doc.ownColours} />
               </LibraryCard>
             ))}
           </div>
@@ -47,7 +47,7 @@ export function HomePage() {
           <div className="grid gap-x-5 gap-y-8 md:grid-cols-3">
             {sections.slice(0, 3).map((doc) => (
               <LibraryCard key={doc.slug} href={componentHref(doc)} title={doc.name}>
-                <LivePreview name={doc.name} href={componentHref(doc)} />
+                <LivePreview name={doc.name} href={componentHref(doc)} ownColours={doc.ownColours} />
               </LibraryCard>
             ))}
           </div>

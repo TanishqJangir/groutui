@@ -201,6 +201,7 @@ export function Search() {
             >
               <Link
                 href={entry.href}
+                prefetch={index === active ? true : "auto"}
                 tabIndex={-1}
                 onClick={() => setSearchOpen(false)}
                 onMouseMove={() => setActive(index)}

@@ -33,6 +33,8 @@ export function LibraryCard({
       {/* Stretched over the card, preview included. */}
       <Link
         href={href}
+        // The whole page, not just its shell, while the card is on screen: a click opens it at once.
+        prefetch
         className="mt-3 block truncate px-1 text-[15px] font-medium tracking-[-0.01em] outline-none after:absolute after:inset-0 after:rounded-2xl after:focus-visible:outline-2 after:focus-visible:outline-offset-4 after:focus-visible:outline-foreground"
       >
         {title}

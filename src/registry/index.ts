@@ -72,7 +72,8 @@ export type { ComponentDoc, Prop } from "./types";
 // The components. The library, search, the homepage and the preview route read
 // from this list. Its order is the order of previous/next and of the tiles.
 // To add one: its metadata file at metadata/<library>/<category>/<slug>.ts, a line
-// here, and its demo in previews.tsx. Its card runs that demo; framing.ts can bring it closer.
+// here, a line in lazy-ui.ts, and its demo in previews.tsx. Its card runs that demo;
+// framing.ts can bring it closer. Then run scripts/posters.mjs for the card's picture.
 export const registry: ComponentDoc[] = [
   asciiBanner,
   asciiClouds,

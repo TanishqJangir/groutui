@@ -1,7 +1,10 @@
+"use client";
+
 import { CollapsibleCode } from "./collapsible-code";
 import { CopyButton } from "./copy-button";
 import { highlight } from "@/lib/highlight";
 
+// Highlighted in the browser, when its tab opens: sent as markup, long files made pages of over 1 MB.
 // Highlighted code with line numbers. Code too long for the collapsed box can be expanded.
 export function Code({ code, title }: { code: string; title: string }) {
   const lines = code.trimEnd().split("\n");

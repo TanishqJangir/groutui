@@ -1,43 +1,66 @@
 import type { ReactNode } from "react";
-import { UnfoldingRing } from "./ui/unfolding-ring";
-import { PhotoRing } from "./ui/photo-ring";
-import { ProcessLineAbout } from "./ui/process-line-about";
-import { TakingANap } from "./ui/taking-a-nap/taking-a-nap";
-import { Ghosted } from "./ui/ghosted/ghosted";
-import { CatMeadow } from "./ui/taking-a-nap/cat-meadow";
-import { GhostMeadow } from "./ui/ghosted/ghost-meadow";
-import { Saturn } from "./ui/saturn";
-import { RingFlyby } from "./ui/ring-flyby";
-import { PlanetParade } from "./ui/planet-parade";
-import { SolarSystem } from "./ui/solar-system";
-import { TreeOfLight } from "./ui/tree-of-light";
-import { SaturnRings } from "./ui/saturn-rings";
-import { SaturnEdge } from "./ui/saturn-edge";
-import { SuccessPath } from "./ui/success-path";
-import { StarFalls } from "./ui/star-falls";
-import { BlackHole } from "./ui/black-hole";
-import { NightFlight } from "./ui/night-flight";
-import { GrassSwing } from "./ui/grass-swing";
-import { WingedTree } from "./ui/winged-tree";
-import { FreshSnow } from "./ui/fresh-snow";
-import { DuneDusk } from "./ui/dune-dusk";
-import { MarsPlain } from "./ui/mars-plain";
-import { GlassFolds } from "./ui/glass-folds";
-import { GlassWisps } from "./ui/glass-wisps";
-import { GlassLoop } from "./ui/glass-loop";
-import { FlutedGlass } from "./ui/fluted-glass";
-import { GlassRings } from "./ui/glass-rings";
-import { ChromeRibbons } from "./ui/chrome-ribbons";
-import { GlassBlocks } from "./ui/glass-blocks";
-import { Ferrofluid } from "./ui/ferrofluid";
-import { StillWater } from "./ui/still-water";
-import { Humpback } from "./ui/humpback";
-import { Jellyfish } from "./ui/jellyfish";
-import { PixelWeather } from "./ui/pixel-weather";
-import { GlassDrops } from "./ui/glass-drops";
-import { InkFlow } from "./ui/ink-flow";
-import { GradientDrift } from "./ui/gradient-drift";
-import { PixelValley } from "./ui/pixel-valley";
+import {
+  UnfoldingRing,
+  PhotoRing,
+  ProcessLineAbout,
+  TakingANap,
+  Ghosted,
+  CatMeadow,
+  GhostMeadow,
+  Saturn,
+  RingFlyby,
+  PlanetParade,
+  SolarSystem,
+  TreeOfLight,
+  SaturnRings,
+  SaturnEdge,
+  SuccessPath,
+  StarFalls,
+  BlackHole,
+  NightFlight,
+  GrassSwing,
+  WingedTree,
+  FreshSnow,
+  DuneDusk,
+  MarsPlain,
+  GlassFolds,
+  GlassWisps,
+  GlassLoop,
+  FlutedGlass,
+  GlassRings,
+  ChromeRibbons,
+  GlassBlocks,
+  Ferrofluid,
+  StillWater,
+  Humpback,
+  Jellyfish,
+  PixelWeather,
+  GlassDrops,
+  InkFlow,
+  GradientDrift,
+  PixelValley,
+  AsciiBanner,
+  AsciiCard,
+  AsciiClouds,
+  KoiPond,
+  SeaTrain,
+  AsciiFlowTrail,
+  CardOrbit,
+  StretchableIdCard,
+  ProjectShowcase,
+  ProjectStack,
+  GlobeOrb,
+  Clutch,
+  ArcWave,
+  ReelSlider,
+  RingIntro,
+  DealWheel,
+  Hanabi,
+  Nanairo,
+  AsciiSky,
+  PetalsDemo,
+  SnowfallDemo,
+} from "./lazy-ui";
 import {
   AlbumSite,
   ArtWeekSite,
@@ -75,31 +98,12 @@ import {
   WalletSite,
 } from "./background-sites";
 import { TOOLS } from "./about-tools";
-import { AsciiBanner } from "./ui/ascii-banner";
-import { AsciiCard } from "./ui/ascii-card";
-import { AsciiClouds } from "./ui/ascii-clouds";
-import { KoiPond } from "./ui/koi-pond";
-import { SeaTrain } from "./ui/sea-train";
-import { AsciiFlowTrail } from "./ui/ascii-flow-trail";
-import { CardOrbit } from "./ui/card-orbit";
-import { StretchableIdCard } from "./ui/stretchable-id-card";
-import { ProjectShowcase } from "./ui/project-showcase";
-import { ProjectStack } from "./ui/project-stack";
 import { PricingCards, type PricingPlan } from "./ui/pricing-cards";
-import { GlobeOrb } from "./ui/globe-orb";
-import { Clutch, type ClutchItem } from "./ui/clutch";
-import { ArcWave } from "./ui/arc-wave";
-import { ReelSlider, type Reel } from "./ui/reel-slider";
-import { RingIntro } from "./ui/ring-intro";
-import { DealWheel } from "./ui/deal-wheel";
+import type { ClutchItem } from "./ui/clutch";
+import type { Reel } from "./ui/reel-slider";
 import { CARDS } from "./ui/hanabi/festival";
-import { Hanabi } from "./ui/hanabi/hanabi";
-import { Nanairo } from "./ui/nanairo/nanairo";
 import { DemoContent } from "./demo-content";
 import { Playground, type Control } from "./playground";
-import { AsciiSky } from "./ui/ascii-sky";
-import { PetalsDemo } from "./petals-demo";
-import { SnowfallDemo } from "./snowfall-demo";
 import { arcWaveTeam } from "./arc-wave-team";
 import { allDocs, componentHref } from "@/registry";
 

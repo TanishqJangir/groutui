@@ -1,7 +1,6 @@
 import "@fontsource/instrument-serif";
 import "@fontsource/instrument-serif/400-italic.css";
-import { LiquidGlass } from "./liquid-glass";
-import { SnowCatcher } from "./ui/fresh-snow";
+import { LiquidGlass, SnowCatcher } from "./lazy-ui";
 
 // Made-up websites that show each background in use, one for each and no two alike. Only what goes on
 // top: the preview puts them inside the background. Links and buttons are plain text, as they lead nowhere.
