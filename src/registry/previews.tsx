@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { UnfoldingRing } from "./ui/unfolding-ring";
+import { PhotoRing } from "./ui/photo-ring";
 import { ProcessLineAbout } from "./ui/process-line-about";
 import { TakingANap } from "./ui/taking-a-nap/taking-a-nap";
 import { Ghosted } from "./ui/ghosted/ghosted";
@@ -209,6 +210,13 @@ const reels: Reel[] = [
   ["Madara", "madara"], ["Shanks", "shanks"], ["Sanji", "sanji", "50% 100%"],
   ["Summer hill", "summer-hill", "60% 50%"], ["Doflamingo", "doflamingo", "50% 20%"], ["Kenpachi", "kenpachi"],
 ].map(([title, file, focus]) => ({ title, image: `/demo/reel-slider/${file}.webp`, focus }));
+
+// Twelve landscape scenes for Photo Ring (public/demo/photo-ring), ordered so that
+// neighbours differ in colour. Preview only.
+const sceneImages = [
+  "luffy1", "minato1", "hill1", "zoro1", "ace1", "kilua1",
+  "nami2", "garp-ace1", "doflamingo1", "nami1", "higuruma1", "luffy2",
+].map((name) => `/demo/photo-ring/${name}.webp`);
 
 // Fifteen portraits for Ring Intro, cropped to the card's shape (public/demo/ring-intro)
 // and ordered so light and dark ones alternate. Preview only.
@@ -906,6 +914,41 @@ export const previews: Record<string, ReactNode> = {
         </a>
       </div>
     </UnfoldingRing>
+  ),
+  // A made-up app for saving anime scenes. Links are plain text, as they lead nowhere.
+  "/section/hero/photo-ring": (
+    <Playground
+      of={PhotoRing}
+      props={{
+        images: sceneImages,
+        children: (
+          <>
+            <div className="flex w-full max-w-6xl items-center justify-between px-6 pt-6 text-sm font-medium">
+              <span className="text-lg font-semibold tracking-tight">Rewatch</span>
+              <span className="hidden gap-8 sm:flex">
+                <span>Scenes</span>
+                <span>Series</span>
+                <span>Collections</span>
+              </span>
+              <span>Sign in</span>
+            </div>
+            <h1 className="mt-[clamp(2.5rem,8vh,5rem)] max-w-4xl px-6 text-[clamp(2.75rem,6.4vw,5.5rem)] leading-[0.98] font-medium tracking-[-0.05em] text-balance">
+              Keep the scene you never got over
+            </h1>
+            <p className="mt-5 max-w-md px-6 text-base leading-relaxed font-medium text-pretty text-muted-foreground sm:text-lg">
+              Save any anime scene with its episode and minute, and go back to it in one tap.
+            </p>
+            <span className="mt-6 inline-flex h-11 items-center rounded-full bg-foreground px-6 text-sm font-semibold text-background">
+              Save your first scene
+            </span>
+          </>
+        ),
+      }}
+      controls={{
+        images: { type: "items", min: 1 },
+        speed: { type: "range", min: -4, max: 4, step: 0.1, value: 1 },
+      }}
+    />
   ),
   "/section/process/process-line-about": (
     <ProcessLineAbout

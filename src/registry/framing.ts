@@ -64,6 +64,7 @@ const framing: Record<string, Framing> = {
   "/component/cards/pricing-cards": { page: 1040 },
   "/component/sections/project-stack": { page: 768 },
   "/component/sections/project-showcase": { page: 640 },
+  "/section/hero/photo-ring": { page: 1280 },
   "/section/process/process-line-about": { page: 1440, scroll: 900 },
   "/section/404-pages/taking-a-nap": { page: 1280 },
   "/section/404-pages/ghosted": { page: 1280 },
