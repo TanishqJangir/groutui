@@ -39,7 +39,7 @@ async function take(src) {
       document.head.append(style);
     }, [theme, scroll]);
     // Long enough for the scenes to load and the opening animations to end. The landing pages open with a loader.
-    await page.waitForTimeout(href.startsWith("/landing-page") ? 12000 : 3500);
+    await page.waitForTimeout(href.startsWith("/landing-page") ? 12000 : 7000);
     for (let t = 0; stroke && t < 6; t += 0.05)
       await page.mouse.move(width * (0.5 + 0.36 * Math.sin(t)), height * (0.5 + 0.28 * Math.sin(t * 2)));
     const shot = await page.screenshot();

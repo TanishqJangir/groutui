@@ -724,6 +724,26 @@ export function LateAquariumSite() {
   );
 }
 
+// Dawn Meadow: a mountain dairy. Everything stays in the sky, between the peak and the far hills.
+export function HighDairySite() {
+  return (
+    <div className="px-5 py-5 text-center text-[#1b1a2b]">
+      <header className="mx-auto flex max-w-2xl items-center justify-between rounded-2xl bg-white py-1.5 pr-1.5 pl-5 text-sm">
+        <span className="text-lg font-semibold tracking-tight">Oberalp</span>
+        <span className="hidden gap-7 sm:flex">
+          <span>Cheeses</span>
+          <span>The herd</span>
+          <span>Visit</span>
+        </span>
+        <span className="rounded-xl bg-[#1b1a2b] px-5 py-2.5 font-medium text-white">Shop</span>
+      </header>
+      <h1 className="mx-auto mt-[min(11svh,20vw)] max-w-[11em] text-[clamp(2.75rem,min(5.6vw,10svh),6rem)] leading-[1.02] font-medium tracking-tight text-balance">Cheese that starts with flowers</h1>
+      <p className="mx-auto mt-5 max-w-md text-balance sm:text-lg">Our cows spend the summer up here. You can taste which month it was made in.</p>
+      <span className="mt-7 inline-block rounded-2xl bg-white px-6 py-3.5 font-medium shadow-lg shadow-[#1b1a2b]/10">Order a summer wheel</span>
+    </div>
+  );
+}
+
 // Mars Plain: a crew wanted for the trip. Everything large sits on the dark ground at the bottom left.
 export function MarsCrewSite() {
   const trip = [
