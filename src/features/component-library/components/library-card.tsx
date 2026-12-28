@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-// Columns follow the room the sidebar leaves, not the window: LibraryPage is the
-// container. Few and large, so each component can be seen.
+// From lg up, where the sidebar shows, always three, so that opening or closing it does not
+// change the columns. Below that they follow the room in LibraryPage, the container.
 export const cardGrid =
-  "mt-4 grid gap-x-6 gap-y-10 @min-[600px]:grid-cols-2 @min-[1240px]:grid-cols-3";
+  "mt-4 grid gap-x-6 gap-y-10 max-lg:@min-[600px]:grid-cols-2 lg:grid-cols-3";
 
 // A component running in a frame, and its name.
 export function LibraryCard({
