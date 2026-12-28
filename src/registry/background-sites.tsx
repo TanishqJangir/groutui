@@ -80,28 +80,6 @@ export function PlannerSite() {
   );
 }
 
-// Cat Meadow: a cat sitter. On a wide screen all sizes follow the height, as the meadow does, so that everything stays above
-// the cat. On a tall one the headline starts below the branch.
-export function CatSitterSite() {
-  return (
-    <div className="px-5 py-6 text-center text-[#fff8e4] landscape:px-[2.6em] landscape:py-[1.6em] landscape:text-[clamp(9px,min(1.7svh,1.05vw),24px)]">
-      <header className="flex items-center justify-center gap-[2em] font-medium">
-        <span className="text-[1.6em] font-bold tracking-tight">Loaf</span>
-        <span className="hidden landscape:block">Sitters</span>
-        <span className="hidden landscape:block">Prices</span>
-      </header>
-      <h1 className="mt-[min(44vw,15svh)] text-[2.5em] leading-none font-bold tracking-tight landscape:mt-[0.75em] landscape:text-[5.2em]">
-        Go on holiday. <br />
-        The cat will cope.
-      </h1>
-      <p className="mx-auto mt-[1em] max-w-[27em] leading-normal font-medium text-balance landscape:text-[1.25em]">
-        A sitter who visits twice a day, fills the bowl and sends you one photo of this.
-      </p>
-      <span className="mt-[1.4em] inline-block rounded-full bg-[#fff8e4] px-[2em] py-[0.9em] font-semibold text-[#24401f] landscape:text-[1.1em]">Find a sitter</span>
-    </div>
-  );
-}
-
 // Autumn Sun: walking holidays. On a wide screen all sizes follow the height, as the hills do. On a tall one the
 // headline starts below the branch.
 export function WalkingHolidaySite() {
