@@ -3,7 +3,6 @@ import {
   UnfoldingRing,
   PhotoRing,
   ProcessLineAbout,
-  TakingANap,
   Ghosted,
   CatMeadow,
   GhostMeadow,
@@ -69,6 +68,7 @@ import {
   ArtWeekSite,
   ConferenceSite,
   DesertCampSite,
+  CatSitterSite,
   EveningJournalSite,
   FamilyTreeSite,
   HoneySite,
@@ -502,9 +502,9 @@ export const previews: Record<string, ReactNode> = {
     />
   ),
   "/background/painted/cat-meadow": (
-    <DemoContent content={<TakingANap />}>
-      <CatMeadow className="h-dvh" />
-    </DemoContent>
+    <CatMeadow className="min-h-dvh">
+      <DemoContent content={<CatSitterSite />} />
+    </CatMeadow>
   ),
   "/background/painted/ghost-meadow": (
     <DemoContent content={<Ghosted />}>
