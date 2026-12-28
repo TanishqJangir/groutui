@@ -27,6 +27,7 @@ import {
   HalfUnder,
   BlueCurls,
   HilltopSunset,
+  RedFringe,
   GlassFolds,
   GlassWisps,
   GlassLoop,
@@ -73,6 +74,7 @@ import {
   EveningJournalSite,
   WalkingHolidaySite,
   FamilyTreeSite,
+  HairSalonSite,
   HoneySite,
   HotelSite,
   HutSite,
@@ -622,6 +624,11 @@ export const previews: Record<string, ReactNode> = {
     <HilltopSunset className="min-h-dvh">
       <DemoContent content={<MakerSite />} />
     </HilltopSunset>
+  ),
+  "/background/painted/red-fringe": (
+    <RedFringe className="min-h-dvh">
+      <DemoContent content={<HairSalonSite />} />
+    </RedFringe>
   ),
   "/background/gradients/gradient-drift": (
     <Playground

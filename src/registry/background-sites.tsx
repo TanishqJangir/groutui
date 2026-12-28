@@ -173,6 +173,21 @@ export function MakerSite() {
   );
 }
 
+// Red Fringe: a hair salon. The name goes wide across the empty wall.
+export function HairSalonSite() {
+  return (
+    <div className="px-5 py-6 text-center text-[#33201a] sm:px-11 sm:py-8">
+      <header className="flex items-center justify-between text-xs font-medium tracking-[0.12em] uppercase">
+        <span>Cuts &amp; colour</span>
+        <span className="hidden md:block">Tuesday to Saturday, 10 to 7</span>
+        <span className="rounded-full border border-current px-5 py-2.5">Book a chair</span>
+      </header>
+      <h1 className="mt-[min(5svh,7vw)] text-[clamp(3.5rem,min(13vw,19svh),14rem)] leading-[0.9] font-semibold tracking-tighter text-[#7a3320]">Short Story</h1>
+      <p className="mx-auto mt-5 max-w-md text-balance sm:text-lg">A small salon for people who want it off. Bobs, crops and fringes, cut slowly and finished dry.</p>
+    </div>
+  );
+}
+
 // Koi Pond: a tea house. One paper menu to the side leaves the water to the fish.
 export function TeaHouseSite() {
   const teas = [

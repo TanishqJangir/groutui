@@ -31,6 +31,7 @@ export const AutumnSun = dynamic(() => import("./ui/autumn-sun").then((m) => m.A
 export const HalfUnder = dynamic(() => import("./ui/half-under").then((m) => m.HalfUnder));
 export const BlueCurls = dynamic(() => import("./ui/blue-curls").then((m) => m.BlueCurls));
 export const HilltopSunset = dynamic(() => import("./ui/hilltop-sunset").then((m) => m.HilltopSunset));
+export const RedFringe = dynamic(() => import("./ui/red-fringe").then((m) => m.RedFringe));
 export const GlassFolds = dynamic(() => import("./ui/glass-folds").then((m) => m.GlassFolds));
 export const GlassWisps = dynamic(() => import("./ui/glass-wisps").then((m) => m.GlassWisps));
 export const GlassLoop = dynamic(() => import("./ui/glass-loop").then((m) => m.GlassLoop));
