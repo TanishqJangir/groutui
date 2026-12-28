@@ -102,6 +102,29 @@ export function CatSitterSite() {
   );
 }
 
+// Autumn Sun: walking holidays. On a wide screen all sizes follow the height, as the hills do. On a tall one the
+// headline starts below the branch.
+export function WalkingHolidaySite() {
+  return (
+    <div className="px-5 py-6 text-center text-[#1f3a31] landscape:px-[2.6em] landscape:py-[1.6em] landscape:text-[clamp(9px,min(1.7svh,1.05vw),24px)]">
+      <header className="flex items-center gap-[2.4em]">
+        <span className="font-serif text-[1.5em] landscape:text-[1.9em]">Slowfoot</span>
+        <span className="hidden landscape:block">Routes</span>
+        <span className="hidden landscape:block">Inns</span>
+        <span className="hidden landscape:block">Seasons</span>
+      </header>
+      <h1 className="mt-[44vw] font-serif text-[3em] leading-[1.05] tracking-tight landscape:mt-[1.7em] landscape:text-[5.4em]">
+        Walk all day. <br />
+        Sleep like a log.
+      </h1>
+      <p className="mx-auto mt-[1.2em] max-w-[29em] leading-normal text-balance landscape:text-[1.25em]">
+        Autumn walks from inn to inn, at your own pace. We carry the bags and book the beds.
+      </p>
+      <span className="mt-[1.8em] inline-block rounded-full bg-[#1f3a31] px-[2em] py-[0.9em] font-medium text-[#f8ead5] landscape:text-[1.1em]">Plan an autumn walk</span>
+    </div>
+  );
+}
+
 // Half Under: an evening journal. On a wide screen all sizes follow the height, as the picture does, so that the box to
 // sign up always sits just above the sun.
 export function EveningJournalSite() {

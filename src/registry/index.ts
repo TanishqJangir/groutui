@@ -47,6 +47,7 @@ import { wingedTree } from "./metadata/background/nature/winged-tree";
 import { freshSnow } from "./metadata/background/nature/fresh-snow";
 import { duneDusk } from "./metadata/background/nature/dune-dusk";
 import { marsPlain } from "./metadata/background/space/mars-plain";
+import { autumnSun } from "./metadata/background/painted/autumn-sun";
 import { halfUnder } from "./metadata/background/painted/half-under";
 import { blueCurls } from "./metadata/background/painted/blue-curls";
 import { hilltopSunset } from "./metadata/background/painted/hilltop-sunset";
@@ -99,7 +100,7 @@ export const registry: ComponentDoc[] = [
 ];
 
 // Backgrounds, shown under /background in the same order.
-export const backgrounds: ComponentDoc[] = [seaTrain, koiPond, pixelValley, asciiSky, catMeadow, ghostMeadow, saturn, ringFlyby, solarSystem, planetParade, treeOfLight, saturnRings, saturnEdge, successPath, starFalls, blackHole, glassFolds, glassWisps, glassLoop, flutedGlass, glassRings, chromeRibbons, glassBlocks, ferrofluid, glassDrops, inkFlow, gradientDrift, stillWater, humpback, jellyfish, nightFlight, grassSwing, wingedTree, freshSnow, duneDusk, marsPlain, halfUnder, blueCurls, hilltopSunset];
+export const backgrounds: ComponentDoc[] = [seaTrain, koiPond, pixelValley, asciiSky, catMeadow, ghostMeadow, saturn, ringFlyby, solarSystem, planetParade, treeOfLight, saturnRings, saturnEdge, successPath, starFalls, blackHole, glassFolds, glassWisps, glassLoop, flutedGlass, glassRings, chromeRibbons, glassBlocks, ferrofluid, glassDrops, inkFlow, gradientDrift, stillWater, humpback, jellyfish, nightFlight, grassSwing, wingedTree, freshSnow, duneDusk, marsPlain, autumnSun, halfUnder, blueCurls, hilltopSunset];
 
 // Whole page sections, shown under /section in the same order.
 export const sections: ComponentDoc[] = [unfoldingRing, photoRing, processLineAbout];

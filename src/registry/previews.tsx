@@ -22,6 +22,7 @@ import {
   FreshSnow,
   DuneDusk,
   MarsPlain,
+  AutumnSun,
   HalfUnder,
   BlueCurls,
   HilltopSunset,
@@ -70,6 +71,7 @@ import {
   DesertCampSite,
   CatSitterSite,
   EveningJournalSite,
+  WalkingHolidaySite,
   FamilyTreeSite,
   HoneySite,
   HotelSite,
@@ -600,6 +602,11 @@ export const previews: Record<string, ReactNode> = {
     <MarsPlain className="min-h-dvh">
       <DemoContent content={<MarsCrewSite />} />
     </MarsPlain>
+  ),
+  "/background/painted/autumn-sun": (
+    <AutumnSun className="min-h-dvh">
+      <DemoContent content={<WalkingHolidaySite />} />
+    </AutumnSun>
   ),
   "/background/painted/half-under": (
     <HalfUnder className="min-h-dvh">
