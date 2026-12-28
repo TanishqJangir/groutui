@@ -34,7 +34,6 @@ export type BackgroundGroup = keyof typeof backgroundGroupDescriptions;
 export const sectionGroupDescriptions = {
   Hero: "Openers that fill the first screen and set the tone.",
   Process: "Sections that walk through who you are and how you work.",
-  "404 pages": "Whole pages for links that lead nowhere.",
 };
 
 export type SectionGroup = keyof typeof sectionGroupDescriptions;

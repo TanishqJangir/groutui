@@ -32,9 +32,8 @@ export const catMeadow: ComponentDoc = {
   ],
   notes: [
     "Designed and first built by Palak Sharma (palakonweb.in).",
-    "The background of the Taking a Nap 404 page, without its text and buttons.",
     "Painted on a 2D canvas. There are no pictures to load.",
-    "It makes no sound. The scene file it shares with the 404 page needs sound.ts.",
+    "It makes no sound. The scene file, meadow.ts, needs sound.ts.",
     "It rests while off screen or in a hidden tab.",
     "With reduced motion the scene is a still picture.",
     "Screen readers get one short description of the scene.",

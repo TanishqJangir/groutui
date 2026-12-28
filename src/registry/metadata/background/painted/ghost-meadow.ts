@@ -32,7 +32,6 @@ export const ghostMeadow: ComponentDoc = {
     { name: "children", about: "What to show on top of the scene, such as a headline and buttons." },
   ],
   notes: [
-    "The background of the Ghosted 404 page, without its text and buttons.",
     "Painted on a 2D canvas. There are no pictures to load.",
     "The ghost follows the cursor but keeps its distance. Come too close and it turns shy. Click and all three jump.",
     "It rests while off screen or in a hidden tab.",

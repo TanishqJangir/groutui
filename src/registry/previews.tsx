@@ -962,8 +962,6 @@ export const previews: Record<string, ReactNode> = {
       tools={TOOLS}
     />
   ),
-  "/section/404-pages/taking-a-nap": <TakingANap />,
-  "/section/404-pages/ghosted": <Ghosted />,
   "/component/sections/project-showcase": (
     <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-8 sm:py-16">
       <Playground

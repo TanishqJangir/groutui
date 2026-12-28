@@ -8,8 +8,6 @@ import {
 import { unfoldingRing } from "./metadata/section/hero/unfolding-ring";
 import { photoRing } from "./metadata/section/hero/photo-ring";
 import { processLineAbout } from "./metadata/section/process/process-line-about";
-import { takingANap } from "./metadata/section/404-pages/taking-a-nap";
-import { ghosted } from "./metadata/section/404-pages/ghosted";
 import { asciiBanner } from "./metadata/component/banners/ascii-banner";
 import { asciiCard } from "./metadata/component/cards/ascii-card";
 import { asciiClouds } from "./metadata/component/banners/ascii-clouds";
@@ -100,7 +98,7 @@ export const registry: ComponentDoc[] = [
 export const backgrounds: ComponentDoc[] = [seaTrain, koiPond, pixelValley, asciiSky, catMeadow, ghostMeadow, saturn, ringFlyby, solarSystem, planetParade, treeOfLight, saturnRings, saturnEdge, successPath, starFalls, blackHole, glassFolds, glassWisps, glassLoop, flutedGlass, glassRings, chromeRibbons, glassBlocks, ferrofluid, glassDrops, inkFlow, gradientDrift, stillWater, humpback, jellyfish, nightFlight, grassSwing, wingedTree, freshSnow, duneDusk, marsPlain];
 
 // Whole page sections, shown under /section in the same order.
-export const sections: ComponentDoc[] = [unfoldingRing, photoRing, processLineAbout, takingANap, ghosted];
+export const sections: ComponentDoc[] = [unfoldingRing, photoRing, processLineAbout];
 
 // Full landing pages, shown under /landing-page in the same order.
 export const landingPages: ComponentDoc[] = [hanabi, nanairo];
