@@ -48,6 +48,7 @@ export const PixelWeather = dynamic(() => import("./ui/pixel-weather").then((m) 
 export const GlassDrops = dynamic(() => import("./ui/glass-drops").then((m) => m.GlassDrops));
 export const InkFlow = dynamic(() => import("./ui/ink-flow").then((m) => m.InkFlow));
 export const GradientDrift = dynamic(() => import("./ui/gradient-drift").then((m) => m.GradientDrift));
+export const PearlRibbon = dynamic(() => import("./ui/pearl-ribbon").then((m) => m.PearlRibbon));
 export const PixelValley = dynamic(() => import("./ui/pixel-valley").then((m) => m.PixelValley));
 export const AsciiBanner = dynamic(() => import("./ui/ascii-banner").then((m) => m.AsciiBanner));
 export const AsciiCard = dynamic(() => import("./ui/ascii-card").then((m) => m.AsciiCard));

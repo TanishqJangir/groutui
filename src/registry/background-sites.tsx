@@ -132,6 +132,61 @@ export function EveningJournalSite() {
   );
 }
 
+// Pearl Ribbon: payroll for small teams. All in the centre, with a payslip that rises from the bottom edge, between
+// the ribbons. The parts come in one after the other.
+export function PayrollSite() {
+  const enter = "transition-[opacity,translate] duration-1000 ease-snappy starting:translate-y-6 starting:opacity-0";
+  const payslip = [
+    ["Salary", "$4,200.00"],
+    ["Tax", "−$612.40"],
+    ["Pension", "−$168.00"],
+  ];
+  return (
+    <div className="flex h-dvh min-h-[40rem] flex-col items-center overflow-hidden px-5 text-center text-[#1f1a1e]">
+      <header className="grid w-full max-w-6xl grid-cols-2 items-center py-5 text-sm text-[#5f575e] sm:grid-cols-[1fr_auto_1fr]">
+        <span className="text-left text-lg font-medium tracking-tight text-[#1f1a1e]">Evenly</span>
+        <span className="hidden gap-8 sm:flex">
+          <span>How it works</span>
+          <span>Pricing</span>
+          <span>Help</span>
+        </span>
+        <span className="text-right font-medium text-[#1f1a1e]">Sign in</span>
+      </header>
+      <h1 className={`mt-[7svh] text-[11.5vw] leading-[0.98] font-medium tracking-[-0.055em] sm:text-[clamp(3.5rem,min(2rem+4vw,11svh),6rem)] ${enter}`}>
+        Payday, without <br />
+        the long night
+      </h1>
+      <p className={`mt-6 max-w-[27rem] text-[17px] leading-relaxed text-balance text-[#5f575e] delay-100 sm:text-lg ${enter}`}>
+        Evenly works out wages, tax and leave. You check the total, press once, and everyone is paid.
+      </p>
+      <div className={`mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-4 text-[15px] font-medium delay-200 ${enter}`}>
+        <span className="rounded-full bg-[#1f1a1e] px-6 py-3 text-[#fdf6f5]">Run your first payday</span>
+        <span className="underline decoration-[#1f1a1e]/25 underline-offset-[6px]">See how it works</span>
+      </div>
+      <div className="mt-auto w-full max-w-[25rem] pt-10">
+        <div className="rounded-t-2xl border border-b-0 border-white bg-white/65 px-6 pt-5 pb-6 text-left text-[15px] shadow-[0_-12px_60px_rgb(120_90_120/0.14)] backdrop-blur-xl transition-[opacity,translate] delay-300 duration-[1400ms] ease-snappy starting:translate-y-full starting:opacity-0">
+          <p className="flex justify-between">
+            <span className="font-medium">Maya Lindqvist</span>
+            <span className="text-[#5f575e]">January</span>
+          </p>
+          <div className="mt-4 space-y-2 border-t border-[#1f1a1e]/10 pt-4 text-[#5f575e] tabular-nums [@media(max-height:760px)]:hidden">
+            {payslip.map(([label, amount]) => (
+              <p key={label} className="flex justify-between">
+                <span>{label}</span>
+                <span>{amount}</span>
+              </p>
+            ))}
+          </div>
+          <p className="mt-4 flex items-baseline justify-between border-t border-[#1f1a1e]/10 pt-4">
+            <span>Take home</span>
+            <span className="text-2xl font-medium tracking-tight tabular-nums">$3,419.60</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // Blue Curls: a music magazine. Its name is about the hair as much as the sound.
 export function MusicMagazineSite() {
   return (

@@ -44,6 +44,7 @@ import {
   GlassDrops,
   InkFlow,
   GradientDrift,
+  PearlRibbon,
   PixelValley,
   AsciiBanner,
   AsciiCard,
@@ -90,6 +91,7 @@ import {
   NotesSite,
   ObservatorySite,
   OpenAirTheatreSite,
+  PayrollSite,
   PerfumeSite,
   PlanetariumSite,
   RailwaySite,
@@ -631,6 +633,11 @@ export const previews: Record<string, ReactNode> = {
     <RedFringe className="min-h-dvh">
       <DemoContent content={<HairSalonSite />} />
     </RedFringe>
+  ),
+  "/background/gradients/pearl-ribbon": (
+    <PearlRibbon className="min-h-dvh">
+      <DemoContent content={<PayrollSite />} />
+    </PearlRibbon>
   ),
   "/background/gradients/gradient-drift": (
     <Playground
