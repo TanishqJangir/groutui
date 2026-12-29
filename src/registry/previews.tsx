@@ -21,7 +21,7 @@ import {
   GrassSwing,
   WingedTree,
   SnowCard,
-  SnowDay,
+  SnowDayDemo,
   DuneDusk,
   DawnMeadow,
   MarsPlain,
@@ -579,14 +579,14 @@ export const previews: Record<string, ReactNode> = {
     </WingedTree>
   ),
   "/background/nature/snow-day": (
-    <SnowDay className="h-dvh">
+    <SnowDayDemo>
       <DemoContent content={<SeasonsGreetingsSite />}>
         {/* Without a card there would be nothing for the snow to pile up on. */}
         <div className="grid h-full place-items-center px-6">
           <SnowCard className="h-28 w-full max-w-[41rem] rounded-[14px] border border-white/8 bg-[#303030]" />
         </div>
       </DemoContent>
-    </SnowDay>
+    </SnowDayDemo>
   ),
   "/background/water/humpback": (
     <Humpback className="min-h-dvh">

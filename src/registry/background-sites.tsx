@@ -1,6 +1,6 @@
 import "@fontsource/instrument-serif";
 import "@fontsource/instrument-serif/400-italic.css";
-import { ChevronDown, Ghost, Mic, Plus, Snowflake } from "lucide-react";
+import { ChevronDown, Mic, Plus } from "lucide-react";
 import { Hanken_Grotesk, Source_Serif_4 } from "next/font/google";
 import { LiquidGlass, SnowCard } from "./lazy-ui";
 
@@ -615,14 +615,6 @@ const rayAngles = [0, 31, 58, 92, 121, 150, 182, 210, 242, 270, 299, 331];
 export function SeasonsGreetingsSite() {
   return (
     <div className={`${chatSans.className} h-full text-[14px] leading-5 font-[435] tracking-[0.015em] text-white/93`}>
-      <header className="absolute inset-x-0 top-0 flex h-11 items-center justify-end gap-1 px-2.5">
-        <span className="grid size-7 place-items-center">
-          <Snowflake aria-hidden className="size-[18px]" strokeWidth={1.5} />
-        </span>
-        <span className="grid size-7 place-items-center">
-          <Ghost aria-hidden className="size-[18px]" strokeWidth={1.5} />
-        </span>
-      </header>
       <div className="mx-auto w-full max-w-[688px] px-4 pt-[calc(28dvh+65.6px)] pb-3">
         <h1
           className={`${chatSerif.className} mb-6 flex min-h-[39px] items-center justify-center gap-2.5 px-2 text-[33px] leading-[38.4px] font-[380] tracking-[0.01em] max-sm:text-[26px]`}

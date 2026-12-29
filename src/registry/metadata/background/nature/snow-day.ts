@@ -10,7 +10,7 @@ export const snowDay: ComponentDoc = {
   isNew: true,
   ownColours: true,
   demoContent: true,
-  hint: "Sweep over the snow on the card to roll a ball, then drop one ball on another",
+  hint: "Turn the snow off and on with the snowflake. Sweep over the snow on the card to roll a ball, then drop one ball on another",
   files: [
     "snow-day/snow-day.tsx",
     "snow-day/engine.ts",
@@ -34,6 +34,7 @@ export const snowDay: ComponentDoc = {
   usageNote:
     "Use light text. SnowCard is a div and takes the same props; a corner radius of about 14px fits the snow best. Leave some 150px free above it, as the snow grows to about 70px and snowmen stand on top. It looks the same in light and dark mode.",
   props: [
+    { name: "snowing", about: "Turn it off and the snow fades away, on the card too. Turned on again, it starts from a bare card." },
     { name: "className", about: "Extra classes. Height sets the size of the scene; the width is always full." },
     { name: "children", about: "What to show in the scene. Snow piles up on the SnowCard in it." },
   ],

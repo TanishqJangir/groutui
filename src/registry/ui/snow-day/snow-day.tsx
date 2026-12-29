@@ -7,18 +7,29 @@ import { SnowRenderer } from "./renderer";
 
 // A dark page where snow falls and piles up on a SnowCard and along the bottom. The cursor rolls the snow on the card
 // into balls, which can be dragged, thrown and stacked into snowmen.
-export function SnowDay({ className = "min-h-dvh", children }: { className?: string; children?: ReactNode }) {
+export function SnowDay({
+  snowing = true,
+  className = "min-h-dvh",
+  children,
+}: {
+  snowing?: boolean;
+  className?: string;
+  children?: ReactNode;
+}) {
   const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
-  useEffect(() => mountSnow(rootRef.current!, canvasRef.current!), []);
+  // Turned off, the last picture stays on the canvas while it fades out. Turned on, the snow starts afresh.
+  useEffect(() => {
+    if (snowing) return mountSnow(rootRef.current!, canvasRef.current!);
+  }, [snowing]);
 
   return (
     <div ref={rootRef} className={`relative isolate w-full overflow-clip bg-[#191919] ${className}`}>
       {children}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10">
         {/* Sticky, so that on a long page the canvas never needs more pixels than the window. */}
-        <canvas ref={canvasRef} className="sticky top-0 block h-full max-h-dvh w-full" />
+        <canvas ref={canvasRef} className={`sticky top-0 block h-full max-h-dvh w-full transition-opacity duration-350 ${snowing ? "" : "opacity-0"}`} />
       </div>
     </div>
   );
