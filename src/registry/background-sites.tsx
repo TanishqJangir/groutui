@@ -1,6 +1,8 @@
 import "@fontsource/instrument-serif";
 import "@fontsource/instrument-serif/400-italic.css";
-import { LiquidGlass, SnowCatcher } from "./lazy-ui";
+import { ChevronDown, Ghost, Mic, Plus, Snowflake } from "lucide-react";
+import { Hanken_Grotesk, Source_Serif_4 } from "next/font/google";
+import { LiquidGlass, SnowCard } from "./lazy-ui";
 
 // Made-up websites that show each background in use, one for each and no two alike. Only what goes on
 // top: the preview puts them inside the background. Links and buttons are plain text, as they lead nowhere.
@@ -604,39 +606,64 @@ export function HoneySite() {
   );
 }
 
-// Fresh Snow: a mountain hut. Snow gathers on the booking card and not on its button, as only the card is a SnowCatcher.
-export function HutSite() {
-  const stay = [
-    ["Arrive", "Fri 16 January"],
-    ["Leave", "Sun 18 January"],
-    ["Beds", "Two, by the stove"],
-  ];
+// Snow Day: a chat page at the start of the holidays. The snow piles up on the message box, over the greeting.
+const chatSans = Hanken_Grotesk({ subsets: ["latin"], preload: false });
+const chatSerif = Source_Serif_4({ subsets: ["latin"], axes: ["opsz"], preload: false });
+const rays = [46, 43, 47, 44, 47, 42, 46, 44, 47, 45, 46, 43];
+const rayAngles = [0, 31, 58, 92, 121, 150, 182, 210, 242, 270, 299, 331];
+
+export function SeasonsGreetingsSite() {
   return (
-    <div className="flex h-full flex-col px-6 pt-6 pb-[17dvh] text-white sm:px-10">
-      <header className="flex items-center justify-between text-sm">
-        <span className={`${serif} text-2xl`}>Larch Hut</span>
-        <span className="hidden gap-8 sm:flex">
-          <span>The rooms</span>
-          <span>The way up</span>
-          <span>Supper</span>
+    <div className={`${chatSans.className} h-full text-[14px] leading-5 font-[435] tracking-[0.015em] text-white/93`}>
+      <header className="absolute inset-x-0 top-0 flex h-11 items-center justify-end gap-1 px-2.5">
+        <span className="grid size-7 place-items-center">
+          <Snowflake aria-hidden className="size-[18px]" strokeWidth={1.5} />
+        </span>
+        <span className="grid size-7 place-items-center">
+          <Ghost aria-hidden className="size-[18px]" strokeWidth={1.5} />
         </span>
       </header>
-      <div className="m-auto w-full max-w-2xl text-center">
-        <h1 className={`${serif} text-5xl leading-none text-balance sm:text-7xl`}>Snowed in, on purpose</h1>
-        <p className="mt-4 text-lg text-[#c9ccd6]">Nine beds, one stove, and no road for four miles.</p>
-        <SnowCatcher className="mt-20 sm:mt-24 rounded-2xl bg-[#23262e] p-6 text-left sm:p-8">
-          <div className="grid gap-3 sm:grid-cols-3">
-            {stay.map(([label, value]) => (
-              <p key={label} className="flex items-baseline justify-between sm:block">
-                <span className="block text-sm text-[#a3a8b8]">{label}</span>
-                <span className="font-medium">{value}</span>
-              </p>
+      <div className="mx-auto w-full max-w-[688px] px-4 pt-[calc(28dvh+65.6px)] pb-3">
+        <h1
+          className={`${chatSerif.className} mb-6 flex min-h-[39px] items-center justify-center gap-2.5 px-2 text-[33px] leading-[38.4px] font-[380] tracking-[0.01em] max-sm:text-[26px]`}
+        >
+          <svg viewBox="-50 -50 100 100" stroke="#d97757" strokeWidth={8} aria-hidden className="size-8 shrink-0">
+            {rayAngles.map((angle, i) => (
+              <line key={angle} x2={rays[i]} transform={`rotate(${angle})`} />
             ))}
+          </svg>
+          Season’s greetings
+        </h1>
+        <SnowCard className="rounded-[14px] bg-[#303030] p-2 shadow-[0_4px_20px_rgb(0_0_0/0.075),inset_0_0_0_1px_rgb(255_255_255/0.08)]">
+          <textarea
+            aria-label="Message"
+            placeholder="How can I help you today?"
+            className="block field-sizing-content max-h-72 min-h-[50px] w-full resize-none bg-transparent px-2 pt-1 text-[15px] leading-[21px] font-normal outline-none placeholder:text-white/57"
+          />
+          <div className="mt-1.5 flex items-center gap-2">
+            <span className="grid size-7 place-items-center">
+              <Plus aria-hidden className="size-[18px]" strokeWidth={1.5} />
+            </span>
+            <span className="ml-auto grid size-7 place-items-center">
+              <Mic aria-hidden className="size-[18px]" strokeWidth={1.5} />
+            </span>
+            <span className="grid size-7 place-items-center">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.25} strokeLinecap="round" aria-hidden className="size-[18px]">
+                <path d="M3.6 9.6v.8M6.8 7.6v4.8M10 3.6v12.8M13.2 7.6v4.8M16.4 9.6v.8" />
+              </svg>
+            </span>
           </div>
-          <p className="mt-7 rounded-xl bg-[#f0b48a] py-3.5 text-center font-semibold text-[#2a1a1c]">
-            Ask for these nights
-          </p>
-        </SnowCatcher>
+        </SnowCard>
+        <div className="mt-2 flex items-center px-2">
+          <span className="flex h-7 items-center gap-2 px-2">
+            Project
+            <ChevronDown aria-hidden className="size-4 text-white/57" strokeWidth={1.5} />
+          </span>
+          <span className="ml-auto flex h-7 items-center gap-1 px-2">
+            Opus 5.6 <span className="text-white/57">Medium</span>
+          </span>
+          <span className="ml-3 flex h-7 items-center px-2">Auto</span>
+        </div>
       </div>
     </div>
   );

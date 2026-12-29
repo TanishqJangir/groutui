@@ -20,7 +20,8 @@ import {
   NightFlight,
   GrassSwing,
   WingedTree,
-  FreshSnow,
+  SnowCard,
+  SnowDay,
   DuneDusk,
   DawnMeadow,
   MarsPlain,
@@ -79,7 +80,7 @@ import {
   HighDairySite,
   HoneySite,
   HotelSite,
-  HutSite,
+  SeasonsGreetingsSite,
   JewellerSite,
   MusicMagazineSite,
   MakerSite,
@@ -577,10 +578,15 @@ export const previews: Record<string, ReactNode> = {
       <DemoContent content={<HoneySite />} />
     </WingedTree>
   ),
-  "/background/nature/fresh-snow": (
-    <FreshSnow className="h-dvh">
-      <DemoContent content={<HutSite />} />
-    </FreshSnow>
+  "/background/nature/snow-day": (
+    <SnowDay className="h-dvh">
+      <DemoContent content={<SeasonsGreetingsSite />}>
+        {/* Without a card there would be nothing for the snow to pile up on. */}
+        <div className="grid h-full place-items-center px-6">
+          <SnowCard className="h-28 w-full max-w-[41rem] rounded-[14px] border border-white/8 bg-[#303030]" />
+        </div>
+      </DemoContent>
+    </SnowDay>
   ),
   "/background/water/humpback": (
     <Humpback className="min-h-dvh">
