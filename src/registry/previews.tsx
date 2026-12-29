@@ -12,6 +12,7 @@ import {
   PlanetParade,
   SolarSystem,
   TreeOfLight,
+  EmberLotus,
   SaturnRings,
   SaturnEdge,
   SuccessPath,
@@ -81,6 +82,7 @@ import {
   HoneySite,
   HotelSite,
   JewellerSite,
+  LanternSite,
   MusicMagazineSite,
   MakerSite,
   LateRadioSite,
@@ -542,6 +544,11 @@ export const previews: Record<string, ReactNode> = {
     <TreeOfLight className="min-h-dvh">
       <DemoContent content={<FamilyTreeSite />} />
     </TreeOfLight>
+  ),
+  "/background/particles/ember-lotus": (
+    <EmberLotus className="min-h-dvh">
+      <DemoContent content={<LanternSite />} />
+    </EmberLotus>
   ),
   "/background/particles/saturn-rings": (
     <SaturnRings className="min-h-dvh">

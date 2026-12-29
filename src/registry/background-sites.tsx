@@ -461,6 +461,23 @@ export function FamilyTreeSite() {
   );
 }
 
+// Ember Lotus: a festival of lotus lanterns. The words stay left of the flower, or above it on a phone.
+export function LanternSite() {
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-7xl flex-col px-6 text-[#fff0dc] sm:px-10">
+      <header className="flex items-baseline gap-8 py-6 text-sm text-[#cdb5a4]">
+        <span className={`text-2xl text-[#fff0dc] ${serif}`}>Lantern River</span>
+        <span>Saturday 14 June</span>
+      </header>
+      <div className="mt-4 sm:my-auto sm:max-w-[36vw] sm:pb-[10svh] xl:max-w-md">
+        <h1 className={`text-6xl leading-[0.95] tracking-[-0.02em] text-balance sm:text-[min(6.4vw,6.5rem)] ${serif}`}>Float a light for someone</h1>
+        <p className="mt-5 max-w-xs leading-relaxed text-[#cdb5a4]">Give us a name. At dusk we set a lotus lantern on the river for them.</p>
+        <p className="mt-6 inline-block rounded-full bg-[#f3d3a6] px-6 py-3 text-[15px] font-medium text-[#24130c]">Add a name</p>
+      </div>
+    </div>
+  );
+}
+
 // Saturn Rings: a maker of wedding rings. Everything sits in the dark at the bottom left, clear of the opening.
 export function JewellerSite() {
   const metals = [

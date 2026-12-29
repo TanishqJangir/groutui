@@ -16,6 +16,7 @@ export const RingFlyby = dynamic(() => import("./ui/ring-flyby").then((m) => m.R
 export const PlanetParade = dynamic(() => import("./ui/planet-parade").then((m) => m.PlanetParade));
 export const SolarSystem = dynamic(() => import("./ui/solar-system").then((m) => m.SolarSystem));
 export const TreeOfLight = dynamic(() => import("./ui/tree-of-light").then((m) => m.TreeOfLight));
+export const EmberLotus = dynamic(() => import("./ui/ember-lotus").then((m) => m.EmberLotus));
 export const SaturnRings = dynamic(() => import("./ui/saturn-rings").then((m) => m.SaturnRings));
 export const SaturnEdge = dynamic(() => import("./ui/saturn-edge").then((m) => m.SaturnEdge));
 export const SuccessPath = dynamic(() => import("./ui/success-path").then((m) => m.SuccessPath));

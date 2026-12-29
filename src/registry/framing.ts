@@ -30,6 +30,7 @@ const framing: Record<string, Framing> = {
   "/background/particles/solar-system": { page: 1280 },
   "/background/particles/planet-parade": { page: 1280 },
   "/background/particles/tree-of-light": { page: 1280 },
+  "/background/particles/ember-lotus": { page: 1280 },
   "/background/particles/saturn-rings": { page: 1280 },
   "/background/particles/saturn-edge": { page: 1280 },
   "/background/particles/success-path": { page: 1280 },
