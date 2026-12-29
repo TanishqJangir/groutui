@@ -1,7 +1,6 @@
 import "@fontsource/instrument-serif";
 import "@fontsource/instrument-serif/400-italic.css";
-import { CalendarDays, MountainSnow, Users } from "lucide-react";
-import { LiquidGlass, SnowCard } from "./lazy-ui";
+import { LiquidGlass } from "./lazy-ui";
 
 // Made-up websites that show each background in use, one for each and no two alike. Only what goes on
 // top: the preview puts them inside the background. Links and buttons are plain text, as they lead nowhere.
@@ -601,44 +600,6 @@ export function HoneySite() {
         <br />
         <span className="border-b-2 border-current">old cherry tree</span>
       </h1>
-    </div>
-  );
-}
-
-// Snow Day: cabins for a winter weekend. The snow piles up on the search box, with room above it for a snowman.
-export function WinterCabinSite() {
-  return (
-    <div className="h-full text-sm text-white/93">
-      <div className="mx-auto w-full max-w-[688px] px-4 pt-[calc(28dvh-20px)] pb-3">
-        <div className="mb-16 text-center">
-          <MountainSnow aria-hidden className="mx-auto size-9 text-[#9cc9ea]" strokeWidth={1.5} />
-          <h1 className={`${serif} mt-3 text-5xl leading-none text-balance sm:text-6xl`}>Find a cabin in the snow</h1>
-        </div>
-        <SnowCard className="rounded-[14px] border border-white/8 bg-[#303030] p-4">
-          <input
-            type="text"
-            aria-label="Where to"
-            placeholder="A lake, a village, a mountain"
-            className="block w-full bg-transparent pt-1 text-base outline-none placeholder:text-white/57"
-          />
-          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <span className="flex items-center gap-2">
-              <CalendarDays aria-hidden className="size-4 text-white/57" strokeWidth={1.5} />
-              16 to 18 January
-            </span>
-            <span className="flex items-center gap-2">
-              <Users aria-hidden className="size-4 text-white/57" strokeWidth={1.5} />2 guests
-            </span>
-            <span className="ml-auto rounded-full bg-[#9cc9ea] px-5 py-2 font-medium text-[#10202c]">Search</span>
-          </div>
-        </SnowCard>
-        <p className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-white/57">
-          <span>Log fire</span>
-          <span>Hot tub</span>
-          <span>Near the slopes</span>
-          <span>Dogs welcome</span>
-        </p>
-      </div>
     </div>
   );
 }

@@ -24,7 +24,7 @@ export const BlackHole = dynamic(() => import("./ui/black-hole").then((m) => m.B
 export const NightFlight = dynamic(() => import("./ui/night-flight").then((m) => m.NightFlight));
 export const GrassSwing = dynamic(() => import("./ui/grass-swing").then((m) => m.GrassSwing));
 export const WingedTree = dynamic(() => import("./ui/winged-tree").then((m) => m.WingedTree));
-export const SnowDayDemo = dynamic(() => import("./snow-day-demo").then((m) => m.SnowDayDemo));
+export const SnowDay = dynamic(() => import("./ui/snow-day/snow-day").then((m) => m.SnowDay));
 export const DuneDusk = dynamic(() => import("./ui/dune-dusk").then((m) => m.DuneDusk));
 export const DawnMeadow = dynamic(() => import("./ui/dawn-meadow").then((m) => m.DawnMeadow));
 export const MarsPlain = dynamic(() => import("./ui/mars-plain").then((m) => m.MarsPlain));
@@ -71,4 +71,3 @@ export const AsciiSky = dynamic(() => import("./ui/ascii-sky").then((m) => m.Asc
 export const PetalsDemo = dynamic(() => import("./petals-demo").then((m) => m.PetalsDemo));
 export const SnowfallDemo = dynamic(() => import("./snowfall-demo").then((m) => m.SnowfallDemo));
 export const LiquidGlass = dynamic(() => import("./liquid-glass").then((m) => m.LiquidGlass));
-export const SnowCard = dynamic(() => import("./ui/snow-day/snow-day").then((m) => m.SnowCard));
