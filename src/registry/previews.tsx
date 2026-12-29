@@ -5,8 +5,6 @@ import {
   ProcessLineAbout,
   TakingANap,
   Ghosted,
-  CatMeadow,
-  GhostMeadow,
   Saturn,
   RingFlyby,
   PlanetParade,
@@ -117,7 +115,7 @@ import { PricingCards, type PricingPlan } from "./ui/pricing-cards";
 import type { ClutchItem } from "./ui/clutch";
 import type { Reel } from "./ui/reel-slider";
 import { CARDS } from "./ui/hanabi/festival";
-import { DemoContent } from "./demo-content";
+import { DemoContent, DemoPage } from "./demo-content";
 import { Playground, type Control } from "./playground";
 import { arcWaveTeam } from "./arc-wave-team";
 import { allDocs, componentHref } from "@/registry";
@@ -511,14 +509,10 @@ export const previews: Record<string, ReactNode> = {
     />
   ),
   "/background/painted/cat-meadow": (
-    <DemoContent content={<TakingANap />}>
-      <CatMeadow className="h-dvh" />
-    </DemoContent>
+    <DemoPage of={TakingANap} />
   ),
   "/background/painted/ghost-meadow": (
-    <DemoContent content={<Ghosted />}>
-      <GhostMeadow className="h-dvh" />
-    </DemoContent>
+    <DemoPage of={Ghosted} />
   ),
   "/background/particles/saturn": (
     <Saturn className="min-h-dvh">

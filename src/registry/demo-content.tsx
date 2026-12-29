@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore, type ReactNode } from "react";
+import { useSyncExternalStore, type ComponentType, type ReactNode } from "react";
 
 const subscribe = (onChange: () => void) => {
   const observer = new MutationObserver(onChange);
@@ -8,13 +8,21 @@ const subscribe = (onChange: () => void) => {
   return () => observer.disconnect();
 };
 
-// Shows `content` in place of `children` (inside a background: in place of nothing) while the docs toolbar's switch is on. It sets
-// data-content on the frame's <html>, for docs with `demoContent`. Swapped, not hidden, so that sound stops too.
-export function DemoContent({ content, children }: { content: ReactNode; children?: ReactNode }) {
-  const on = useSyncExternalStore(
+// Whether the docs toolbar's switch is on. It sets data-content on the frame's <html>, for docs with `demoContent`.
+const useContentOn = () =>
+  useSyncExternalStore(
     subscribe,
     () => document.documentElement.dataset.content === "on",
     () => false,
   );
-  return on ? content : children;
+
+// Shows `content` on a background while the switch is on. Longer content scrolls in a box of its own, with no scrollbar:
+// if it made the page longer or narrower, the background would change size and start over.
+export function DemoContent({ content }: { content: ReactNode }) {
+  return useContentOn() && <div className="relative h-dvh overflow-y-auto [scrollbar-width:none]">{content}</div>;
+}
+
+// For a page that draws its own background: the same page stays, `bare` while the switch is off, so the scene carries on.
+export function DemoPage({ of: Page }: { of: ComponentType<{ bare?: boolean }> }) {
+  return <Page bare={!useContentOn()} />;
 }

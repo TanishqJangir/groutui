@@ -109,6 +109,7 @@ export function createLullaby() {
 
   return {
     play(next: boolean) {
+      if (!audio && !next) return
       if (!audio) {
         audio = new AudioContext()
         const buffer = audio.createBuffer(2, RATE * LOOP, RATE)

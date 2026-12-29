@@ -885,6 +885,7 @@ export function KoiPond({
       const cols = Math.ceil(width / pixel)
       const rows = Math.ceil(height / pixel)
       // About 1500 units across a wide pond, or down a tall one, whatever its size on screen.
+      const [oldW, oldH] = [W, H]
       const unit = width > height ? min(1500 / width, 940 / height) : min(940 / width, 1500 / height)
       W = cols * pixel * unit
       H = rows * pixel * unit
@@ -899,9 +900,16 @@ export function KoiPond({
       scale = life.width / W
       garden = paintGarden(W, H, scale, k)
       ripples = []
-      // Let them settle into a swim before anyone sees them.
-      shoal = makeShoal(W, H, fish)
-      for (let i = 0; i < 240; i++) swim(shoal, 1 / 40, clock + i / 40 - 6, W, H, fish)
+      if (shoal.length) {
+        // A new size moves the koi along with the pond, so they swim on instead of starting over.
+        for (const koi of shoal) koi.spine = koi.spine.map(([x, y]): Point => [(x * W) / oldW, (y * H) / oldH])
+        // Takes no time, only pulls their bodies back to length.
+        swim(shoal, 0, clock, W, H, fish)
+      } else {
+        // Let them settle into a swim before anyone sees them.
+        shoal = makeShoal(W, H, fish)
+        for (let i = 0; i < 240; i++) swim(shoal, 1 / 40, clock + i / 40 - 6, W, H, fish)
+      }
       upload()
       draw()
     }

@@ -253,7 +253,7 @@ export function TeaHouseSite() {
   ];
   return (
     <div className="flex min-h-dvh items-center p-5 sm:p-10">
-      <div className="w-full max-w-sm bg-[#f6efdc] p-8 text-[#26352c] shadow-2xl shadow-black/40">
+      <div className="pointer-events-auto w-full max-w-sm bg-[#f6efdc] p-8 text-[#26352c] shadow-2xl shadow-black/40">
         <p className="text-sm font-medium">The pond is open 9 to 6</p>
         <h1 className={`mt-4 text-6xl leading-none ${serif}`}>Moss &amp; Kettle</h1>
         <p className="mt-4 leading-relaxed">A tea house with six tables, one garden and five very spoiled koi.</p>
