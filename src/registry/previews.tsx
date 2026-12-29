@@ -80,7 +80,7 @@ import {
   HighDairySite,
   HoneySite,
   HotelSite,
-  SeasonsGreetingsSite,
+  WinterCabinSite,
   JewellerSite,
   MusicMagazineSite,
   MakerSite,
@@ -580,7 +580,7 @@ export const previews: Record<string, ReactNode> = {
   ),
   "/background/nature/snow-day": (
     <SnowDayDemo>
-      <DemoContent content={<SeasonsGreetingsSite />}>
+      <DemoContent content={<WinterCabinSite />}>
         {/* Without a card there would be nothing for the snow to pile up on. */}
         <div className="grid h-full place-items-center px-6">
           <SnowCard className="h-28 w-full max-w-[41rem] rounded-[14px] border border-white/8 bg-[#303030]" />

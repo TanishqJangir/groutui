@@ -1,7 +1,6 @@
 import "@fontsource/instrument-serif";
 import "@fontsource/instrument-serif/400-italic.css";
-import { ChevronDown, Mic, Plus } from "lucide-react";
-import { Hanken_Grotesk, Source_Serif_4 } from "next/font/google";
+import { CalendarDays, MountainSnow, Users } from "lucide-react";
 import { LiquidGlass, SnowCard } from "./lazy-ui";
 
 // Made-up websites that show each background in use, one for each and no two alike. Only what goes on
@@ -606,56 +605,39 @@ export function HoneySite() {
   );
 }
 
-// Snow Day: a chat page at the start of the holidays. The snow piles up on the message box, over the greeting.
-const chatSans = Hanken_Grotesk({ subsets: ["latin"], preload: false });
-const chatSerif = Source_Serif_4({ subsets: ["latin"], axes: ["opsz"], preload: false });
-const rays = [46, 43, 47, 44, 47, 42, 46, 44, 47, 45, 46, 43];
-const rayAngles = [0, 31, 58, 92, 121, 150, 182, 210, 242, 270, 299, 331];
-
-export function SeasonsGreetingsSite() {
+// Snow Day: cabins for a winter weekend. The snow piles up on the search box, with room above it for a snowman.
+export function WinterCabinSite() {
   return (
-    <div className={`${chatSans.className} h-full text-[14px] leading-5 font-[435] tracking-[0.015em] text-white/93`}>
-      <div className="mx-auto w-full max-w-[688px] px-4 pt-[calc(28dvh+65.6px)] pb-3">
-        <h1
-          className={`${chatSerif.className} mb-6 flex min-h-[39px] items-center justify-center gap-2.5 px-2 text-[33px] leading-[38.4px] font-[380] tracking-[0.01em] max-sm:text-[26px]`}
-        >
-          <svg viewBox="-50 -50 100 100" stroke="#d97757" strokeWidth={8} aria-hidden className="size-8 shrink-0">
-            {rayAngles.map((angle, i) => (
-              <line key={angle} x2={rays[i]} transform={`rotate(${angle})`} />
-            ))}
-          </svg>
-          Season’s greetings
-        </h1>
-        <SnowCard className="rounded-[14px] bg-[#303030] p-2 shadow-[0_4px_20px_rgb(0_0_0/0.075),inset_0_0_0_1px_rgb(255_255_255/0.08)]">
-          <textarea
-            aria-label="Message"
-            placeholder="How can I help you today?"
-            className="block field-sizing-content max-h-72 min-h-[50px] w-full resize-none bg-transparent px-2 pt-1 text-[15px] leading-[21px] font-normal outline-none placeholder:text-white/57"
+    <div className="h-full text-sm text-white/93">
+      <div className="mx-auto w-full max-w-[688px] px-4 pt-[calc(28dvh-20px)] pb-3">
+        <div className="mb-16 text-center">
+          <MountainSnow aria-hidden className="mx-auto size-9 text-[#9cc9ea]" strokeWidth={1.5} />
+          <h1 className={`${serif} mt-3 text-5xl leading-none text-balance sm:text-6xl`}>Find a cabin in the snow</h1>
+        </div>
+        <SnowCard className="rounded-[14px] border border-white/8 bg-[#303030] p-4">
+          <input
+            type="text"
+            aria-label="Where to"
+            placeholder="A lake, a village, a mountain"
+            className="block w-full bg-transparent pt-1 text-base outline-none placeholder:text-white/57"
           />
-          <div className="mt-1.5 flex items-center gap-2">
-            <span className="grid size-7 place-items-center">
-              <Plus aria-hidden className="size-[18px]" strokeWidth={1.5} />
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <span className="flex items-center gap-2">
+              <CalendarDays aria-hidden className="size-4 text-white/57" strokeWidth={1.5} />
+              16 to 18 January
             </span>
-            <span className="ml-auto grid size-7 place-items-center">
-              <Mic aria-hidden className="size-[18px]" strokeWidth={1.5} />
+            <span className="flex items-center gap-2">
+              <Users aria-hidden className="size-4 text-white/57" strokeWidth={1.5} />2 guests
             </span>
-            <span className="grid size-7 place-items-center">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.25} strokeLinecap="round" aria-hidden className="size-[18px]">
-                <path d="M3.6 9.6v.8M6.8 7.6v4.8M10 3.6v12.8M13.2 7.6v4.8M16.4 9.6v.8" />
-              </svg>
-            </span>
+            <span className="ml-auto rounded-full bg-[#9cc9ea] px-5 py-2 font-medium text-[#10202c]">Search</span>
           </div>
         </SnowCard>
-        <div className="mt-2 flex items-center px-2">
-          <span className="flex h-7 items-center gap-2 px-2">
-            Project
-            <ChevronDown aria-hidden className="size-4 text-white/57" strokeWidth={1.5} />
-          </span>
-          <span className="ml-auto flex h-7 items-center gap-1 px-2">
-            Opus 5.6 <span className="text-white/57">Medium</span>
-          </span>
-          <span className="ml-3 flex h-7 items-center px-2">Auto</span>
-        </div>
+        <p className="mt-5 flex flex-wrap justify-center gap-x-6 gap-y-2 text-white/57">
+          <span>Log fire</span>
+          <span>Hot tub</span>
+          <span>Near the slopes</span>
+          <span>Dogs welcome</span>
+        </p>
       </div>
     </div>
   );
