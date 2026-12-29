@@ -626,24 +626,35 @@ export function DesertCampSite() {
   );
 }
 
-// Humpback: a station that records whale song. On the left in the dark water, and below the whale on a narrow page.
-export function WhaleSongSite() {
+// Deep Current: a film about one dive. The title is lit from above like the water, and sinks into the dark at its foot.
+export function DiveFilmSite() {
   return (
-    <div className="flex min-h-dvh flex-col p-6 text-[#e8f1f5] sm:p-10">
-      <header className="flex items-center gap-8">
-        <span className={`text-2xl ${serif}`}>Longsong</span>
-        <span className="hidden gap-8 text-sm lg:flex">
-          <span>Recordings</span>
-          <span>The station</span>
-          <span>Join a boat</span>
+    <div className="flex min-h-dvh flex-col items-center px-5 pt-5 pb-8 text-center text-[#eaf7fa]">
+      <header className="flex w-full max-w-2xl items-center justify-between rounded-full bg-[#02131d]/75 py-1.5 pr-1.5 pl-6 text-sm">
+        <span className={`text-xl ${serif}`}>Calder Pictures</span>
+        <span className="hidden gap-7 sm:flex">
+          <span>The film</span>
+          <span>The dive</span>
+          <span>The crew</span>
         </span>
+        <span className="rounded-full bg-[#eaf7fa] px-5 py-2.5 font-medium text-[#03202f]">Tickets</span>
       </header>
-      <div className="mt-auto max-w-sm lg:my-auto">
-        <h1 className={`text-6xl leading-[0.95] lg:text-7xl xl:text-8xl ${serif}`}>
-          Hear them <em className="text-[#6fb9d0]">sing</em>
+      <div className="my-auto flex flex-col items-center py-8">
+        <h1
+          className={`bg-linear-to-b from-white from-25% via-[#8fdcea] via-55% to-[#8fdcea]/10 to-90% bg-clip-text px-[0.06em] text-[min(31vw,52svh)] leading-[0.95] tracking-tight text-transparent ${serif}`}
+        >
+          Fathom
         </h1>
-        <p className="mt-5 max-w-xs text-lg leading-snug text-[#b4c8d2]">One microphone, forty metres down, on the path the humpbacks take each winter.</p>
-        <span className="mt-7 inline-block rounded-full bg-[#e8f1f5] px-7 py-3.5 font-medium text-[#03202f]">Listen live</span>
+        <p className="mt-1 max-w-md text-lg leading-snug text-balance sm:text-xl">One woman, one breath, and a hundred metres of dark water. A film by Ines Calder.</p>
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-4 font-medium">
+          <span className="flex items-center gap-3 rounded-full bg-[#eaf7fa] py-3.5 pr-7 pl-6 text-[#03202f]">
+            <svg viewBox="0 0 12 14" className="h-3.5 fill-current" aria-hidden="true">
+              <path d="M0 0v14l12-7z" />
+            </svg>
+            Watch the trailer
+          </span>
+          <span>In cinemas 14 March</span>
+        </div>
       </div>
     </div>
   );

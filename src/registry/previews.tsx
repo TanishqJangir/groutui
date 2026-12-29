@@ -38,7 +38,7 @@ import {
   GlassBlocks,
   Ferrofluid,
   StillWater,
-  Humpback,
+  DeepCurrent,
   Jellyfish,
   PixelWeather,
   GlassDrops,
@@ -101,7 +101,7 @@ import {
   TeaHouseSite,
   TerminalSite,
   TranslationSite,
-  WhaleSongSite,
+  DiveFilmSite,
   DataEraserSite,
   LateAquariumSite,
   TravelSite,
@@ -577,10 +577,10 @@ export const previews: Record<string, ReactNode> = {
     </WingedTree>
   ),
   "/background/nature/snow-day": <SnowDay />,
-  "/background/water/humpback": (
-    <Humpback className="min-h-dvh">
-      <DemoContent content={<WhaleSongSite />} />
-    </Humpback>
+  "/background/water/deep-current": (
+    <DeepCurrent className="min-h-dvh">
+      <DemoContent content={<DiveFilmSite />} />
+    </DeepCurrent>
   ),
   "/background/particles/black-hole": (
     <BlackHole className="min-h-dvh">

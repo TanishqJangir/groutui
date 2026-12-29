@@ -47,7 +47,7 @@ const framing: Record<string, Framing> = {
   "/background/liquid/ink-flow": { page: 1280 },
   "/background/gradients/gradient-drift": { page: 1280 },
   "/background/water/still-water": { page: 1280 },
-  "/background/water/humpback": { page: 1280 },
+  "/background/water/deep-current": { page: 1280 },
   "/background/water/jellyfish": { page: 1280 },
   "/background/city/night-flight": { page: 1280 },
   "/background/painted/autumn-sun": { page: 1280 },
