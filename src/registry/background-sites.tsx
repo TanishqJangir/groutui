@@ -1386,6 +1386,23 @@ export function PianoSite() {
   );
 }
 
+// Diamond Ring: a jeweller who sets one stone at a time. On the dark face of the moon.
+export function RingSite() {
+  return (
+    <div className="relative grid h-full place-items-center px-5 text-center">
+      <header className="absolute inset-x-0 top-0 mx-auto flex max-w-[88rem] items-center justify-between px-5 py-6 text-[15px] sm:px-10">
+        <span className={`text-2xl ${serif}`}>Ferrant</span>
+        <span>Book a fitting</span>
+      </header>
+      <div className="flex max-w-[min(19rem,62svh)] flex-col items-center pt-[4svh] sm:max-w-[min(32rem,70svh)]">
+        <h1 className={`text-[clamp(2.75rem,min(6.4vw,11svh),6rem)] leading-[0.94] tracking-[-0.02em] text-balance ${serif}`}>One stone, nothing else</h1>
+        <p className="mt-5 max-w-[17rem] text-[17px] leading-snug text-balance text-white/80 [@media(max-height:480px)]:hidden">Engagement rings, cut and set to order in Antwerp.</p>
+        <span className="mt-6 rounded-full border border-white/35 px-6 py-2.5 text-[15px] [@media(max-height:480px)]:mt-3">Start with the stone</span>
+      </div>
+    </div>
+  );
+}
+
 // Wash Day: a small shop for second-hand books. It keeps to the bare wall above the line.
 export function DogEaredSite() {
   return (

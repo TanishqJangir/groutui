@@ -11,6 +11,7 @@ import {
   IslandUniverse,
   LongShot,
   ThousandStrings,
+  DiamondRing,
   Ghosted,
   Saturn,
   RingFlyby,
@@ -135,6 +136,7 @@ import {
   LetterSite,
   SlimOddsSite,
   PianoSite,
+  RingSite,
   DogEaredSite,
   AroundTownSite,
   WoolSite,
@@ -638,6 +640,22 @@ export const previews: Record<string, ReactNode> = {
         brightness: { type: "range", value: 1, min: 0.3, max: 2, step: 0.1 },
         speed: { type: "range", value: 1, min: 0, max: 3, step: 0.25 },
         pluck: { type: "toggle", value: true },
+      }}
+    />
+  ),
+  "/background/space/diamond-ring": (
+    <Playground
+      of={DiamondRing}
+      props={{ children: <DemoContent content={<RingSite />} />, className: "min-h-dvh" }}
+      controls={{
+        follow: { type: "toggle", value: true },
+        angle: { type: "range", value: 52, min: 0, max: 360, step: 1 },
+        diamond: { type: "range", value: 1, min: 0, max: 2, step: 0.1 },
+        corona: { type: "range", value: 1, min: 0, max: 2, step: 0.1 },
+        size: { type: "range", value: 1, min: 0.4, max: 1.4, step: 0.05 },
+        colour: { type: "color", value: "#dfe6ff" },
+        sky: { type: "color", value: "#0a1233" },
+        speed: { type: "range", value: 1, min: 0, max: 4, step: 0.5 },
       }}
     />
   ),
