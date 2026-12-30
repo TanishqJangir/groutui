@@ -73,6 +73,7 @@ const framing: Record<string, Framing> = {
   "/component/elements/card-orbit": { zoom: 3 },
   "/component/cards/stretchable-id-card": { zoom: 1.25, y: 60 },
   "/component/cards/pricing-cards": { page: 1040 },
+  "/component/charts/tile-chart": { page: 1080 },
   "/component/sections/project-stack": { page: 768 },
   "/component/sections/project-showcase": { page: 640 },
   "/section/hero/photo-ring": { page: 1280 },

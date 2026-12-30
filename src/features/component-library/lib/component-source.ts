@@ -27,7 +27,7 @@ export type DocProp = PropInfo & { about: string };
 // Types and defaults come from the source; only descriptions come from the registry.
 // A prop without a description, or a description without a prop, fails the build.
 export function documentedProps(doc: ComponentDoc, sources: ComponentSource[]): DocProp[] {
-  const source = sources.find(({ code }) => code.includes(`function ${doc.component}(`));
+  const source = sources.find(({ code }) => new RegExp(`function ${doc.component}[(<]`).test(code));
   if (!source) throw new Error(`${doc.slug}: no file defines ${doc.component}`);
   const props = readProps(source.code, doc.component);
   const about = new Map(doc.props.map((prop) => [prop.name, prop.about]));

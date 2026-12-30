@@ -5,6 +5,7 @@ export const categoryDescriptions = {
   Elements: "Small living marks to place anywhere.",
   Effects: "Texture that answers the cursor.",
   Cards: "Self-contained pieces with motion built in.",
+  Charts: "Data you can ask questions of.",
   "3D": "Depth you can turn, drag and look into.",
   Sections: "Whole page sections for showing your work.",
 };
