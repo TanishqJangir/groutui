@@ -4,6 +4,7 @@ import {
   PhotoRing,
   ProcessLineAbout,
   TakingANap,
+  LooseThread,
   Ghosted,
   Saturn,
   RingFlyby,
@@ -92,6 +93,7 @@ import {
   ObservatorySite,
   OpenAirTheatreSite,
   PayrollSite,
+  MendingSite,
   PerfumeSite,
   PlanetariumSite,
   RailwaySite,
@@ -510,6 +512,11 @@ export const previews: Record<string, ReactNode> = {
   ),
   "/background/painted/cat-meadow": (
     <DemoPage of={TakingANap} />
+  ),
+  "/background/painted/loose-thread": (
+    <LooseThread className="min-h-dvh">
+      <DemoContent content={<MendingSite />} />
+    </LooseThread>
   ),
   "/background/painted/ghost-meadow": (
     <DemoPage of={Ghosted} />

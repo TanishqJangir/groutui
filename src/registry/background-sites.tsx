@@ -1,5 +1,6 @@
 import "@fontsource/instrument-serif";
 import "@fontsource/instrument-serif/400-italic.css";
+import "@fontsource/zen-maru-gothic/latin-500.css";
 import { LiquidGlass } from "./lazy-ui";
 
 // Made-up websites that show each background in use, one for each and no two alike. Only what goes on
@@ -1226,6 +1227,34 @@ export function NotesSite() {
           </div>
         ))}
       </section>
+    </div>
+  );
+}
+
+// Loose Thread: clothes mended by post. The words stay above the thread, on the plain cloth.
+export function MendingSite() {
+  return (
+    <div className="mx-auto flex h-full max-w-6xl flex-col items-center px-5 text-center font-['Zen_Maru_Gothic'] font-medium text-[#fdeedd] sm:px-8">
+      <header className="flex w-full items-center justify-between py-[2.4svh] text-[15px]">
+        <span className="text-xl">Darn It</span>
+        <span className="hidden gap-8 sm:flex">
+          <span>What we mend</span>
+          <span>Prices</span>
+          <span>Before and after</span>
+        </span>
+        <span>Track a parcel</span>
+      </header>
+      <h1 className="mt-[2.5svh] text-[min(9.4vw,5.2svh)] leading-[1.12] tracking-[-0.03em] sm:mt-[3svh] sm:text-[min(5.4vw,8.6svh)] sm:leading-[1.08]">
+        Your favourite jumper <br />
+        isn’t finished yet
+      </h1>
+      <p className="mt-[1.6svh] max-w-[29rem] text-[15px] leading-relaxed text-balance sm:text-[17px]">
+        Post us the hole, the snag or the lost button. We mend it by hand and send it back within two weeks.
+      </p>
+      <div className="mt-[2.2svh] flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[15px]">
+        <span className="rounded-full bg-[#fdeedd] px-5 py-2.5 text-[#5a1424]">Send something in</span>
+        <span className="hidden sm:inline">Mending starts at $12</span>
+      </div>
     </div>
   );
 }
