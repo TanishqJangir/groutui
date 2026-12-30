@@ -53,7 +53,6 @@ export function Woodpile() {
     { name: "hill", about: "The colour of what came in. Any CSS colour." },
     { name: "water", about: "The colour of what went out. Any CSS colour." },
     { name: "format", about: "Writes an amount, for a currency or a unit. By default a number with commas." },
-    { name: "height", about: "Height of the hills and their reflections, in pixels. The width follows the parent." },
     { name: "className", about: "Extra classes for the wrapper." },
   ],
   notes: [

@@ -16,6 +16,8 @@ export type HillView = {
   data: Hill[];
 };
 
+// Of the hills and their reflections, in pixels.
+const HEIGHT = 360;
 // The strip between the hills and their reflections, where the names stand.
 const SHORE = 34;
 // Room for a number above the highest hill and below the deepest reflection.
@@ -35,7 +37,6 @@ export function MirrorHills({
   hill = "#e0561a",
   water = "#7a5bb5",
   format = plain,
-  height = 360,
   className = "",
 }: {
   title: string;
@@ -44,7 +45,6 @@ export function MirrorHills({
   hill?: string;
   water?: string;
   format?: (amount: number) => string;
-  height?: number;
   className?: string;
 }) {
   const range = useRef<HTMLDivElement>(null);
@@ -57,7 +57,7 @@ export function MirrorHills({
   const hills = (views[at]?.data ?? []).map((row) => ({ label: row.label, up: amount(row.in), down: amount(row.out) }));
   if (!hills.length)
     return (
-      <div className={cn("grid place-items-center text-sm text-muted-foreground", className)} style={{ height }}>
+      <div className={cn("grid place-items-center text-sm text-muted-foreground", className)} style={{ height: HEIGHT }}>
         {title} has no entries yet.
       </div>
     );
@@ -68,7 +68,7 @@ export function MirrorHills({
   const shown = Math.min(hover ?? picked, last);
   const [highest, deepest] = [Math.max(...hills.map(({ up }) => up)), Math.max(...hills.map(({ down }) => down))];
   // Both sides share one scale.
-  const scale = Math.max(0, height - SHORE - ROOM * 2) / (highest + deepest || 1);
+  const scale = (HEIGHT - SHORE - ROOM * 2) / (highest + deepest || 1);
   const shore = ROOM + highest * scale;
   // Each hill reaches the middle of its neighbours, and the outer ones end at the edges.
   const pitch = 100 / (hills.length + 1);
@@ -120,7 +120,7 @@ export function MirrorHills({
         role="group"
         aria-label={`${title}, ${views[at].name}`}
         className="relative mt-4 cursor-pointer touch-pan-y select-none"
-        style={{ height }}
+        style={{ height: HEIGHT }}
         onKeyDown={onKeyDown}
         onPointerDown={(e) => !e.button && pick(under(e))}
         onPointerMove={onPointerMove}
@@ -136,7 +136,7 @@ export function MirrorHills({
               className={cn("pointer-events-none absolute inset-y-0 transition-[left,width]", glide, lit && "z-10")}
               style={{ left: `${i * pitch}%`, width: `${pitch * 2}%` }}
             >
-              <Slope size={up * scale} solid={Math.max(0, kept) * scale} color={hill} lit={lit} style={{ bottom: height - shore }} />
+              <Slope size={up * scale} solid={Math.max(0, kept) * scale} color={hill} lit={lit} style={{ bottom: HEIGHT - shore }} />
               <Slope size={down * scale} solid={Math.max(0, -kept) * scale} color={water} lit={lit} style={{ top: shore + SHORE }} mirrored />
               <button
                 type="button"

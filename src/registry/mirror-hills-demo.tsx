@@ -42,7 +42,6 @@ export function MirrorHillsDemo() {
         controls={{
           hill: { type: "color", value: "#e0561a" },
           water: { type: "color", value: "#7a5bb5" },
-          height: { type: "range", min: 240, max: 520, step: 20, value: 360 },
         }}
       />
     </div>
