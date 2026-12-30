@@ -1258,3 +1258,27 @@ export function MendingSite() {
     </div>
   );
 }
+
+// Wash Day: a small shop for second-hand books. It keeps to the bare wall above the line.
+export function DogEaredSite() {
+  return (
+    <div className="mx-auto flex h-full max-w-6xl flex-col items-center px-5 text-center sm:px-8">
+      <header className="flex w-full items-center justify-between py-6 text-[15px] font-medium">
+        <span className="text-lg font-semibold tracking-tight">Dog-Eared</span>
+        <span className="hidden gap-8 sm:flex">
+          <span>Shelves</span>
+          <span>Sell a book</span>
+          <span>Visit</span>
+        </span>
+        <span>Basket</span>
+      </header>
+      <h1 className="mt-[min(6svh,4rem)] max-w-5xl text-[clamp(2.7rem,min(6vw,9.5svh),5.2rem)] leading-[1] font-medium tracking-[-0.045em] text-balance">
+        Good as new, only better
+      </h1>
+      <p className="mt-5 max-w-md text-lg leading-snug text-balance">
+        Second-hand books, checked by people who read them. From two pounds.
+      </p>
+      <span className={`mt-6 rounded-full px-6 py-3 text-[15px] font-medium ${solid}`}>Browse the shelves</span>
+    </div>
+  );
+}

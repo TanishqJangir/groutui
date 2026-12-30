@@ -67,6 +67,7 @@ import {
   AsciiSky,
   PetalsDemo,
   SnowfallDemo,
+  WashDay,
 } from "./lazy-ui";
 import {
   AlbumSite,
@@ -111,6 +112,7 @@ import {
   TravelSite,
   TurntableSite,
   WalletSite,
+  DogEaredSite,
 } from "./background-sites";
 import { TOOLS } from "./about-tools";
 import { PricingCards, type PricingPlan } from "./ui/pricing-cards";
@@ -517,6 +519,24 @@ export const previews: Record<string, ReactNode> = {
     <LooseThread className="min-h-dvh">
       <DemoContent content={<MendingSite />} />
     </LooseThread>
+  ),
+  "/background/painted/wash-day": (
+    <Playground
+      of={WashDay}
+      props={{ children: <DemoContent content={<DogEaredSite />} />, className: "min-h-dvh" }}
+      controls={{
+        wall: {
+          type: "select",
+          value: "light-dark(#f3d9c6, #1f2a37)",
+          options: [
+            ["light-dark(#f3d9c6, #1f2a37)", "Peach, slate"],
+            ["light-dark(#f5d565, #3a2a1c)", "Butter, brown"],
+            ["light-dark(#cfe0d2, #15302b)", "Mint, pine"],
+            ["light-dark(#ffffff, #0b0b0d)", "White, black"],
+          ],
+        },
+      }}
+    />
   ),
   "/background/painted/ghost-meadow": (
     <DemoPage of={Ghosted} />

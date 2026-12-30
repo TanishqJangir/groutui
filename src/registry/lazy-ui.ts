@@ -9,6 +9,7 @@ export const PhotoRing = dynamic(() => import("./ui/photo-ring").then((m) => m.P
 export const ProcessLineAbout = dynamic(() => import("./ui/process-line-about").then((m) => m.ProcessLineAbout));
 export const TakingANap = dynamic(() => import("./ui/taking-a-nap/taking-a-nap").then((m) => m.TakingANap));
 export const LooseThread = dynamic(() => import("./ui/loose-thread/loose-thread").then((m) => m.LooseThread));
+export const WashDay = dynamic(() => import("./ui/wash-day").then((m) => m.WashDay));
 export const Ghosted = dynamic(() => import("./ui/ghosted/ghosted").then((m) => m.Ghosted));
 export const Saturn = dynamic(() => import("./ui/saturn").then((m) => m.Saturn));
 export const RingFlyby = dynamic(() => import("./ui/ring-flyby").then((m) => m.RingFlyby));
