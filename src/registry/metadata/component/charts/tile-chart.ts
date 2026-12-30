@@ -75,9 +75,6 @@ export function Orders() {
     { name: "colors", about: "A CSS colour for each group, by name; also sets their order. Without it, six built-in glazes are used and further groups are grey." },
     { name: "describe", about: "Writes the note shown on a tile under the cursor." },
     { name: "noun", about: "What the records are, in the plural." },
-    { name: "height", about: "Height of the tiles and their labels, in pixels. The width follows the parent." },
-    { name: "grout", about: "The gap between tiles, as a share of a tile, from 0 to 0.6." },
-    { name: "glaze", about: "How handmade the tiles look, from 0 for flat squares to 1." },
     { name: "className", about: "Extra classes for the wrapper." },
   ],
   notes: [

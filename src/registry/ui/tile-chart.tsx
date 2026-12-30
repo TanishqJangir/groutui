@@ -218,6 +218,9 @@ function readColour(css: string) {
   return [...pixel.getImageData(0, 0, 1, 1).data.slice(0, 3)];
 }
 
+// The gap between tiles, as a share of a tile.
+const GROUT = 0.12;
+
 // One tile, as if made by hand: corners a little off, glaze pooled on one side, a lit edge.
 function fire(rgb: number[], side: number, seed: number, glaze: number) {
   const canvas = document.createElement("canvas");
@@ -273,7 +276,7 @@ class Floor {
   private still = window.matchMedia("(prefers-reduced-motion: reduce)");
   private held = -1;
 
-  constructor(private canvas: HTMLCanvasElement, private grout: number, private glaze: number) {
+  constructor(private canvas: HTMLCanvasElement) {
     this.pen = canvas.getContext("2d")!;
   }
 
@@ -282,13 +285,6 @@ class Floor {
     this.canvas.width = Math.round(width * ratio);
     this.canvas.height = Math.round(height * ratio);
     this.pen.setTransform(ratio, 0, 0, ratio, 0, 0);
-  }
-
-  finish(grout: number, glaze: number) {
-    this.grout = grout;
-    this.glaze = glaze;
-    this.kiln.clear();
-    this.wake();
   }
 
   colour(swatches: Element[]) {
@@ -343,7 +339,7 @@ class Floor {
     const key = `${paint} ${variant} ${side}`;
     let tile = this.kiln.get(key);
     if (!tile) {
-      tile = fire(paint < 0 ? readColour(this.ink) : this.paints[paint], side, variant + 1, paint < 0 ? this.glaze * 0.5 : this.glaze);
+      tile = fire(paint < 0 ? readColour(this.ink) : this.paints[paint], side, variant + 1, paint < 0 ? 0.5 : 1);
       this.kiln.set(key, tile);
     }
     return tile;
@@ -355,7 +351,7 @@ class Floor {
     if (!scene || !this.paints.length) return;
     const { layout, colours, lit } = scene;
     const ratio = pen.getTransform().a;
-    const side = Math.max(2, Math.ceil(layout.size * (1 - this.grout) * ratio));
+    const side = Math.max(2, Math.ceil(layout.size * (1 - GROUT) * ratio));
     let moving = false;
     pen.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
@@ -363,7 +359,7 @@ class Floor {
       // Under the cursor a tile shows its colour, picked or not.
       const light = held ? 1 : now.lit[i];
       const angle = now.turn[i];
-      const drawn = size * (1 - this.grout);
+      const drawn = size * (1 - GROUT);
       pen.save();
       pen.translate(now.x[i], now.y[i]);
       pen.rotate(angle);
@@ -404,6 +400,9 @@ class Floor {
 
 const percent = (share: number) => `${Math.round(share * 100)}%`;
 
+// Of the tiles and their labels, in pixels.
+const HEIGHT = 500;
+
 // Every record is one tile. Each question lays the same tiles out again, and the ones you pick stay lit throughout.
 export function TileChart<T extends object>({
   data,
@@ -412,9 +411,6 @@ export function TileChart<T extends object>({
   colors,
   describe,
   noun = "records",
-  height = 440,
-  grout = 0.12,
-  glaze = 1,
   className = "",
 }: {
   data: T[];
@@ -423,16 +419,13 @@ export function TileChart<T extends object>({
   colors?: Record<string, string>;
   describe?: (record: T) => string;
   noun?: string;
-  height?: number;
-  grout?: number;
-  glaze?: number;
   className?: string;
 }) {
   const plot = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const legend = useRef<HTMLDivElement>(null);
   const floor = useRef<Floor>(null);
-  const shown = useRef<{ view: unknown; data: unknown; pick: Pick | null; width: number; height: number }>(null);
+  const shown = useRef<{ view: unknown; data: unknown; pick: Pick | null; width: number }>(null);
   const press = useRef<{ x: number; y: number; dragging: boolean } | null>(null);
 
   const [width, setWidth] = useState(0);
@@ -464,11 +457,11 @@ export function TileChart<T extends object>({
     // Picked tiles sink to the base, so they can be compared like bars of their own. Not while still dragging, though.
     const first = (i: number) => (pick && !pick.dragging && !pick.ids.has(i) ? 1 : 0);
     const sorted = (group: number[]) => [...group].sort((a, b) => first(a) - first(b) || kinds.of[a] - kinds.of[b] || a - b);
-    return arrange(view.shape, across, down, sorted, data.length, width, height);
-  }, [width, height, across, down, data, view, kinds, pick]);
+    return arrange(view.shape, across, down, sorted, data.length, width, HEIGHT);
+  }, [width, across, down, data, view, kinds, pick]);
 
   useEffect(() => {
-    floor.current = new Floor(canvas.current!, 0, 0);
+    floor.current = new Floor(canvas.current!);
     const watch = new ResizeObserver(([entry]) => setWidth(Math.floor(entry.contentRect.width)));
     watch.observe(plot.current!);
     return () => {
@@ -477,8 +470,6 @@ export function TileChart<T extends object>({
       shown.current = null;
     };
   }, []);
-
-  useEffect(() => floor.current!.finish(clamp(grout, 0, 0.6), clamp(glaze, 0, 1)), [grout, glaze]);
 
   // The swatches of the legend carry the colours, so any CSS colour works. Read again when the theme changes.
   useEffect(() => {
@@ -497,14 +488,14 @@ export function TileChart<T extends object>({
   useEffect(() => {
     if (!layout) return;
     const before = shown.current;
-    const sized = before?.width !== width || before?.height !== height;
+    const sized = before?.width !== width;
     // While dragging the tiles stay put and only their light changes, at once.
     const move: Move =
       before && (sized || pick?.dragging) ? "snap" : before?.view !== view || before?.data !== data ? "deal" : "settle";
-    if (sized) floor.current!.resize(width, height);
+    if (sized) floor.current!.resize(width, HEIGHT);
     floor.current!.show({ layout, colours: kinds.of, lit: (i) => !pick || pick.ids.has(i), move });
-    shown.current = { view, data, pick, width, height };
-  }, [layout, width, height, view, data, kinds, pick]);
+    shown.current = { view, data, pick, width };
+  }, [layout, width, view, data, kinds, pick]);
 
   useEffect(() => floor.current!.hold(hover ?? -1), [hover]);
 
@@ -573,7 +564,7 @@ export function TileChart<T extends object>({
       e.currentTarget.setPointerCapture(e.pointerId);
       setHover(null);
     }
-    const [x, y] = [clamp(here.x, 0, width), clamp(here.y, 0, height)];
+    const [x, y] = [clamp(here.x, 0, width), clamp(here.y, 0, HEIGHT)];
     const [left, top] = [Math.min(start.x, x), Math.min(start.y, y)];
     const [right, bottom] = [Math.max(start.x, x), Math.max(start.y, y)];
     setBox({ left, top, width: right - left, height: bottom - top });
@@ -607,7 +598,7 @@ export function TileChart<T extends object>({
 
   if (!data.length || !view)
     return (
-      <div className={cn("grid place-items-center text-sm text-muted-foreground", className)} style={{ height }}>
+      <div className={cn("grid place-items-center text-sm text-muted-foreground", className)} style={{ height: HEIGHT }}>
         No {noun} to show yet.
       </div>
     );
@@ -670,7 +661,7 @@ export function TileChart<T extends object>({
         )}
       </div>
 
-      <div ref={plot} className="relative mt-6" style={{ height }}>
+      <div ref={plot} className="relative mt-6" style={{ height: HEIGHT }}>
         <canvas
           ref={canvas}
           aria-hidden
@@ -732,7 +723,7 @@ export function TileChart<T extends object>({
             style={{
               left: clamp(layout.x[hover], 120, Math.max(120, width - 120)),
               top: layout.y[hover],
-              translate: layout.y[hover] < 90 || (view.shape === "clock" && layout.y[hover] > height / 2) ? "-50% 18px" : "-50% calc(-100% - 16px)",
+              translate: layout.y[hover] < 90 || (view.shape === "clock" && layout.y[hover] > HEIGHT / 2) ? "-50% 18px" : "-50% calc(-100% - 16px)",
             }}
           >
             {describe ? describe(data[hover]) : `${kinds.labels[kinds.of[hover]]}, ${across.labels[hoveredGroup]}`}
