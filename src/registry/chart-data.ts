@@ -2,6 +2,7 @@ import type { AreaView } from "./ui/area-chart";
 import type { BarView } from "./ui/bar-chart";
 import type { DonutView } from "./ui/donut-chart";
 import type { LineView } from "./ui/line-chart";
+import type { PieView } from "./ui/pie-chart";
 import type { PointView } from "./ui/point-chart";
 
 // Made-up numbers for the previews of the simple charts. Preview only.
@@ -90,4 +91,11 @@ const day = (values: number[]) => ["Sleep", "Work", "Family", "Chores", "Reading
 export const hours: DonutView[] = [
   { name: "Weekday", data: day([7.5, 8, 3.5, 2.5, 1, 1.5]) },
   { name: "Weekend", data: day([9, 0.5, 6, 3, 2, 3.5]) },
+];
+
+// Cents of the price of one cup.
+const price = (cents: number[]) => ["Wages", "Rent", "Beans", "Milk", "Cup", "Profit"].map((label, i) => ({ label, value: cents[i] }));
+export const coffee: PieView[] = [
+  { name: "Flat white", data: price([126, 92, 64, 71, 38, 29]) },
+  { name: "Filter", data: price([96, 80, 62, 12, 30, 20]) },
 ];

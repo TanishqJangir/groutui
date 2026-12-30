@@ -66,6 +66,7 @@ import {
   AreaChart,
   PointChart,
   DonutChart,
+  PieChart,
   ArcWave,
   ReelSlider,
   RingIntro,
@@ -135,7 +136,7 @@ import { CARDS } from "./ui/hanabi/festival";
 import { DemoContent, DemoPage } from "./demo-content";
 import { Playground, type Control } from "./playground";
 import { arcWaveTeam } from "./arc-wave-team";
-import { cups, flats, hours, letterReaders, rooms } from "./chart-data";
+import { coffee, cups, flats, hours, letterReaders, rooms } from "./chart-data";
 import { allDocs, componentHref } from "@/registry";
 
 // Where the simple charts stand in their previews.
@@ -1132,6 +1133,17 @@ export const previews: Record<string, ReactNode> = {
   "/component/charts/donut-chart": (
     <ChartStage>
       <DonutChart title="Where the day goes" views={hours} suffix=" h" />
+    </ChartStage>
+  ),
+  "/component/charts/pie-chart": (
+    <ChartStage>
+      <Playground
+        of={PieChart}
+        props={{ title: "What a coffee pays for", views: coffee, suffix: "¢" }}
+        controls={{
+          color: { type: "color", value: "#5e3c28" },
+        }}
+      />
     </ChartStage>
   ),
   "/component/cards/pricing-cards": (

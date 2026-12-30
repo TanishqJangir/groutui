@@ -72,6 +72,7 @@ export const LineChart = dynamic(() => import("./ui/line-chart").then((m) => m.L
 export const AreaChart = dynamic(() => import("./ui/area-chart").then((m) => m.AreaChart));
 export const PointChart = dynamic(() => import("./ui/point-chart").then((m) => m.PointChart));
 export const DonutChart = dynamic(() => import("./ui/donut-chart").then((m) => m.DonutChart));
+export const PieChart = dynamic(() => import("./ui/pie-chart").then((m) => m.PieChart));
 export const ArcWave = dynamic(() => import("./ui/arc-wave").then((m) => m.ArcWave));
 export const ReelSlider = dynamic(() => import("./ui/reel-slider").then((m) => m.ReelSlider));
 export const RingIntro = dynamic(() => import("./ui/ring-intro").then((m) => m.RingIntro));
