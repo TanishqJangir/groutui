@@ -42,7 +42,7 @@ export function Account() {
 }`,
   },
   usageNote:
-    "It suits anything with a balance: money, stock, members, open tickets. Render it from a client component when you pass format or onPick, as they are functions. Keep data outside the component or memoised: a new array clears the pick. On a phone it reads best with up to about 20 rows.",
+    "It suits anything with a balance: money, stock, members, open tickets. Render it from a client component when you pass format, as it is a function. Keep data outside the component or memoised: a new array clears the pick. On a phone it reads best with up to about 20 rows.",
   props: [
     { name: "data", about: "One row each: label, in and out, plus an optional note shown while it is picked and an optional group." },
     { name: "title", about: "What the balance is of." },
@@ -52,8 +52,6 @@ export function Account() {
     { name: "front", about: "The side of the paper that climbs. Any CSS colour." },
     { name: "back", about: "The side of the paper that falls. Any CSS colour." },
     { name: "format", about: "Writes an amount, for a currency or a unit. By default a number with commas." },
-    { name: "height", about: "Height of the strip and its labels, in pixels. The width follows the parent." },
-    { name: "onPick", about: "Called with the first and last row picked, or null when the pick is cleared." },
     { name: "className", about: "Extra classes for the wrapper." },
   ],
   notes: [

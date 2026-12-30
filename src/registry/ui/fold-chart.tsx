@@ -81,6 +81,9 @@ function crease(ins: number[], outs: number[], opening: number, bends: Bend[], w
   return { strips, of, pitch, paper, levels: open.map((value) => ({ value, y: y(value) })) };
 }
 
+// Of the strip and its labels, in pixels.
+const HEIGHT = 380;
+
 // One strip of two-sided paper. It climbs by what came in, turns over, and falls by what went out,
 // so it lands on the new balance. Drag along it to read any stretch of time.
 export function FoldChart({
@@ -92,8 +95,6 @@ export function FoldChart({
   front = "#0b8457",
   back = "#e56f95",
   format = plain,
-  height = 320,
-  onPick,
   className = "",
 }: {
   data: Fold[];
@@ -104,8 +105,6 @@ export function FoldChart({
   front?: string;
   back?: string;
   format?: (amount: number) => string;
-  height?: number;
-  onPick?: (rows: [from: number, to: number] | null) => void;
   className?: string;
 }) {
   const id = useId();
@@ -113,7 +112,7 @@ export function FoldChart({
   const drawing = useRef<SVGSVGElement>(null);
   const buttons = useRef<HTMLDivElement>(null);
   const now = useRef<Float32Array | null>(null);
-  const laid = useRef({ width: 0, height: 0 });
+  const laid = useRef(0);
   const press = useRef<{ anchor: number; before: Span | null; moved: boolean } | null>(null);
   const anchor = useRef(0);
 
@@ -146,8 +145,8 @@ export function FoldChart({
   const gutter = Math.max(...[opening, opening + total(ins, [0, data.length]) - total(outs, [0, data.length])].map((n) => format(n).length)) * 7 + 48;
   const room = width - gutter;
   const layout = useMemo(
-    () => (room > 40 && data.length ? crease(ins, outs, opening, bends, room, height) : null),
-    [room, height, data, ins, outs, opening, bends],
+    () => (room > 40 && data.length ? crease(ins, outs, opening, bends, room, HEIGHT) : null),
+    [room, data, ins, outs, opening, bends],
   );
 
   useEffect(() => {
@@ -166,8 +165,8 @@ export function FoldChart({
     const parts: Element[][] = [];
     for (const g of drawing.current!.querySelectorAll<SVGGElement>("[data-strip]")) parts[Number(g.dataset.strip)] = [...g.children];
     const fresh = now.current?.length !== strips.length;
-    const resized = !fresh && (laid.current.width !== room || laid.current.height !== height);
-    laid.current = { width: room, height };
+    const resized = !fresh && laid.current !== room;
+    laid.current = room;
     // New paper starts out flat, at the opening balance.
     if (fresh) now.current = strips.map((value, i) => (i % 5 === 1 || i % 5 === 3 ? layout.levels[0].y : value));
     const at = now.current!;
@@ -200,17 +199,13 @@ export function FoldChart({
     };
     frame = requestAnimationFrame(draw);
     return () => cancelAnimationFrame(frame);
-  }, [layout, room, height]);
+  }, [layout, room]);
 
   const last = data.length - 1;
   const shown = hover ?? pin;
   const active: Span = shown ?? [0, last];
   const bendAt = (row: number) => bends.findIndex(({ span }) => row <= span[1]);
 
-  const choose = (span: Span | null) => {
-    setPin(span);
-    onPick?.(span);
-  };
   const across = (a: number, b: number): Span => [bends[Math.min(a, b)].span[0], bends[Math.max(a, b)].span[1]];
   const same = (a: Span | null, b: Span | null) => a?.[0] === b?.[0] && a?.[1] === b?.[1];
 
@@ -242,14 +237,14 @@ export function FoldChart({
     anchor.current = from.anchor;
     setStop(bend);
     // Pressing the picked one again lets it go.
-    choose(!from.moved && same(span, from.before) ? null : span);
+    setPin(!from.moved && same(span, from.before) ? null : span);
     if (e.pointerType === "touch" || same(span, from.before)) setHover(null);
   };
 
   const step = (e: KeyboardEvent) => {
     if (e.key === "Escape") {
       setHover(null);
-      return choose(null);
+      return setPin(null);
     }
     const next = { ArrowRight: stop + 1, ArrowLeft: stop - 1, Home: 0, End: bends.length - 1 }[e.key];
     if (next === undefined) return;
@@ -259,7 +254,7 @@ export function FoldChart({
     else if (!pin) anchor.current = stop;
     setStop(bend);
     setHover(null);
-    choose(across(anchor.current, bend));
+    setPin(across(anchor.current, bend));
     buttons.current?.querySelectorAll("button")[bend].focus();
   };
 
@@ -276,13 +271,13 @@ export function FoldChart({
         return row;
       };
       const span: Span = [whole(pin[0], -1), whole(pin[1], 1)];
-      if (!same(span, pin)) choose(span);
+      if (!same(span, pin)) setPin(span);
     }
   };
 
   if (!data.length)
     return (
-      <div className={cn("grid place-items-center text-sm text-muted-foreground", className)} style={{ height }}>
+      <div className={cn("grid place-items-center text-sm text-muted-foreground", className)} style={{ height: HEIGHT }}>
         {title} has no entries yet.
       </div>
     );
@@ -323,7 +318,7 @@ export function FoldChart({
     <section className={cn("@container w-full font-sans text-foreground", className)} aria-label={title}>
       <h3 className="text-sm font-medium">{title}</h3>
 
-      <div ref={plot} className="relative mt-6 select-none" style={{ height }}>
+      <div ref={plot} className="relative mt-6 select-none" style={{ height: HEIGHT }}>
         {layout && start && end && (
           <>
             <div aria-hidden className="pointer-events-none absolute inset-0 text-xs whitespace-nowrap tabular-nums">
@@ -358,7 +353,7 @@ export function FoldChart({
               ))}
             </div>
 
-            <svg ref={drawing} aria-hidden width={room} height={height} className="absolute inset-0 overflow-visible">
+            <svg ref={drawing} aria-hidden width={room} height={HEIGHT} className="absolute inset-0 overflow-visible">
               <defs>
                 <linearGradient id={`${id}rise`} x1="0" y1="1" x2="0" y2="0">
                   <stop offset="0" stopOpacity="0.24" />
@@ -401,7 +396,7 @@ export function FoldChart({
                       if (!e.shiftKey || !pin) anchor.current = b;
                       const next = across(anchor.current, b);
                       setStop(b);
-                      choose(same(next, pin) ? null : next);
+                      setPin(same(next, pin) ? null : next);
                     }}
                     className={cn(
                       "absolute bottom-0 h-6 -translate-x-1/2 cursor-pointer rounded-xs px-0.5 text-xs transition-colors hover:text-foreground focus-visible:z-10 focus-visible:bg-background focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-foreground/50 max-sm:text-[11px]",
@@ -449,7 +444,7 @@ export function FoldChart({
         <p className="min-h-5">
           {note || (shown ? "" : "Press a fold, or drag across several.")}
           {pin && (
-            <button type="button" onClick={() => choose(null)} className={cn("cursor-pointer text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground", focus, note && "ml-3")}>
+            <button type="button" onClick={() => setPin(null)} className={cn("cursor-pointer text-foreground underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground", focus, note && "ml-3")}>
               Show all
             </button>
           )}

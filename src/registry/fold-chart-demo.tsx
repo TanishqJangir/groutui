@@ -33,13 +33,11 @@ export function FoldChartDemo() {
           opening: 9400,
           units: ["Months", "Quarters"],
           format: dollars,
-          height: 380,
         }}
         controls={{
           front: { type: "color", value: "#0b8457" },
           back: { type: "color", value: "#e56f95" },
           data: { type: "items", min: 1, label: "Months" },
-          height: { type: "range", min: 220, max: 520, step: 20, value: 380 },
         }}
       />
     </div>
