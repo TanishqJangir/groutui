@@ -68,6 +68,8 @@ const framing: Record<string, Framing> = {
   "/background/nature/flock-home": { page: 1280 },
   "/background/space/long-exposure": { page: 1280 },
   "/background/space/island-universe": { page: 1280 },
+  "/background/space/long-shot": { page: 1280 },
+  "/background/space/thousand-strings": { page: 1280 },
   "/background/space/mars-plain": { page: 1280 },
   "/component/cards/clutch": { zoom: 1.15, x: 60 },
   "/component/elements/globe-orb": { zoom: 5.5 },

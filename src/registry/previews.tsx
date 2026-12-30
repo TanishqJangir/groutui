@@ -9,6 +9,8 @@ import {
   LongShadows,
   LongExposure,
   IslandUniverse,
+  LongShot,
+  ThousandStrings,
   Ghosted,
   Saturn,
   RingFlyby,
@@ -131,6 +133,8 @@ import {
   WakeLampSite,
   DarkSkySite,
   LetterSite,
+  SlimOddsSite,
+  PianoSite,
   DogEaredSite,
   AroundTownSite,
   WoolSite,
@@ -597,6 +601,43 @@ export const previews: Record<string, ReactNode> = {
         distance: { type: "range", value: 1, min: 0.6, max: 2, step: 0.05 },
         speed: { type: "range", value: 1, min: 0, max: 10, step: 0.5 },
         brightness: { type: "range", value: 1, min: 0.4, max: 1.8, step: 0.1 },
+      }}
+    />
+  ),
+  "/background/space/long-shot": (
+    <Playground
+      of={LongShot}
+      props={{ children: <DemoContent content={<SlimOddsSite />} />, className: "min-h-dvh", colours: ["#03100c", "#14602f", "#b4dc3c", "#f0742a"] }}
+      controls={{
+        colours: {
+          type: "colors",
+          palettes: [
+            { name: "Marbled green", colors: ["#03100c", "#14602f", "#b4dc3c", "#f0742a"] },
+            { name: "Home", colors: ["#030b18", "#175a86", "#e8f1f4", "#7fb7a8"] },
+            { name: "Rust", colors: ["#120604", "#8a3a1e", "#f2c48c", "#e9e0d2"] },
+            { name: "Ash", colors: ["#08090b", "#454a52", "#dcdad4", "#b98a5a"] },
+          ],
+        },
+        size: { type: "range", value: 1, min: 0.5, max: 1.6, step: 0.05 },
+        sun: { type: "range", value: 1, min: 0, max: 2, step: 0.1 },
+        glow: { type: "range", value: 1, min: 0, max: 2, step: 0.1 },
+        shade: { type: "range", value: 1, min: 0, max: 1, step: 0.05 },
+        speed: { type: "range", value: 1, min: 0, max: 6, step: 0.5 },
+      }}
+    />
+  ),
+  "/background/space/thousand-strings": (
+    <Playground
+      of={ThousandStrings}
+      props={{ children: <DemoContent content={<PianoSite />} />, className: "min-h-dvh" }}
+      controls={{
+        colour: { type: "color", value: "#ffa64a" },
+        turn: { type: "range", value: 34, min: -90, max: 90, step: 1 },
+        rise: { type: "range", value: 5, min: -60, max: 60, step: 1 },
+        distance: { type: "range", value: 1, min: 0.5, max: 2.5, step: 0.05 },
+        brightness: { type: "range", value: 1, min: 0.3, max: 2, step: 0.1 },
+        speed: { type: "range", value: 1, min: 0, max: 3, step: 0.25 },
+        pluck: { type: "toggle", value: true },
       }}
     />
   ),

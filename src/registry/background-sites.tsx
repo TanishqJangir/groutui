@@ -1334,6 +1334,58 @@ export function LetterSite() {
   );
 }
 
+// Long Shot: a fund for ideas that will probably fail. Everything on the left, over the night side of the clouds.
+export function SlimOddsSite() {
+  return (
+    <div className="mx-auto flex h-full max-w-[88rem] flex-col px-5 sm:px-10">
+      <header className="flex items-center justify-between py-6 text-[15px] sm:justify-start sm:gap-10">
+        <span className="text-lg font-semibold tracking-tight">Slim Odds</span>
+        <span className="hidden gap-7 text-white/75 sm:flex">
+          <span>What we fund</span>
+          <span>What failed</span>
+          <span>What didn’t</span>
+        </span>
+      </header>
+      <div className="flex max-w-[34rem] flex-1 flex-col pt-[9svh] pb-16 landscape:justify-center landscape:pt-0">
+        <h1 className="text-[clamp(2.75rem,min(5.6vw,11svh),5.5rem)] leading-[0.95] font-medium tracking-[-0.045em] text-balance">
+          Money for ideas that probably won’t work
+        </h1>
+        <p className="mt-6 max-w-sm text-lg leading-snug text-white/85">
+          One in forty does. We pay for all forty, for three years, with no reports to write.
+        </p>
+        <div className="mt-8 flex items-center gap-6 text-[15px] font-medium">
+          <span className="rounded-full bg-[#eef6df] px-6 py-3 text-[#0c1a10]">Send us yours</span>
+          <span className="underline decoration-white/40 underline-offset-4">See the odds</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Thousand Strings: a workshop that restores pianos. In the centre, in the dark above the ship.
+export function PianoSite() {
+  return (
+    <div className="mx-auto flex h-full max-w-6xl flex-col items-center px-5 text-center sm:px-8">
+      <header className="flex w-full items-center justify-between py-6 text-[15px]">
+        <span className={`text-2xl ${serif}`}>Halloran &amp; Daughter</span>
+        <span className="hidden gap-8 sm:flex">
+          <span>Restoration</span>
+          <span>Tuning</span>
+          <span>The workshop</span>
+        </span>
+        <span>Book a visit</span>
+      </header>
+      <h1 className={`mt-[min(4svh,2.5rem)] max-w-3xl text-[clamp(2.9rem,min(6.4vw,11svh),6rem)] leading-[0.95] tracking-[-0.02em] text-balance ${serif}`}>
+        Your piano remembers how it sounded
+      </h1>
+      <p className="mt-4 max-w-md text-lg leading-snug text-balance [@media(max-height:480px)]:hidden">
+        Two hundred and thirty strings, brought back one at a time, by ear.
+      </p>
+      <span className="mt-5 rounded-full bg-[#f3dcbc] px-6 py-3 text-[15px] font-medium text-[#1d1208]">Tell us about yours</span>
+    </div>
+  );
+}
+
 // Wash Day: a small shop for second-hand books. It keeps to the bare wall above the line.
 export function DogEaredSite() {
   return (
