@@ -1286,6 +1286,30 @@ export function WakeLampSite() {
   );
 }
 
+// Long Exposure: cabins far from any lamp. The words stay at the top left, in the emptiest part of the sky.
+export function DarkSkySite() {
+  return (
+    <div className="mx-auto flex h-full max-w-7xl flex-col px-5 sm:px-10">
+      <header className="flex items-center justify-between py-6 text-[15px]">
+        <span className="text-lg font-medium tracking-tight">Lampless</span>
+        <span className="hidden gap-8 sm:flex">
+          <span>Cabins</span>
+          <span>Moon calendar</span>
+          <span>Getting here</span>
+        </span>
+        <span>Your stay</span>
+      </header>
+      <h1 className="mt-[min(8svh,5rem)] max-w-3xl text-[clamp(2.9rem,min(6.6vw,12svh),6rem)] leading-[0.98] font-normal tracking-[-0.045em] text-balance">
+        Forty miles from the nearest lamp
+      </h1>
+      <p className="mt-6 max-w-sm text-lg leading-snug text-pretty">
+        Nine cabins on a dark plateau. Come on a night with no moon, and bring a warm coat.
+      </p>
+      <span className={`mt-7 self-start rounded-full px-6 py-3 text-[15px] font-medium ${solid}`}>Find a moonless night</span>
+    </div>
+  );
+}
+
 // Wash Day: a small shop for second-hand books. It keeps to the bare wall above the line.
 export function DogEaredSite() {
   return (

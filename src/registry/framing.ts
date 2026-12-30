@@ -66,6 +66,7 @@ const framing: Record<string, Framing> = {
   "/background/nature/dune-dusk": { page: 1280 },
   "/background/nature/dawn-meadow": { page: 1280 },
   "/background/nature/flock-home": { page: 1280 },
+  "/background/space/long-exposure": { page: 1280 },
   "/background/space/mars-plain": { page: 1280 },
   "/component/cards/clutch": { zoom: 1.15, x: 60 },
   "/component/elements/globe-orb": { zoom: 5.5 },

@@ -5,6 +5,9 @@ import {
   ProcessLineAbout,
   LooseThread,
   PaperBlush,
+  WashDay,
+  LongShadows,
+  LongExposure,
   Ghosted,
   Saturn,
   RingFlyby,
@@ -80,8 +83,6 @@ import {
   AsciiSky,
   PetalsDemo,
   SnowfallDemo,
-  WashDay,
-  LongShadows,
 } from "./lazy-ui";
 import {
   AlbumSite,
@@ -127,6 +128,7 @@ import {
   TurntableSite,
   WalletSite,
   WakeLampSite,
+  DarkSkySite,
   DogEaredSite,
   AroundTownSite,
   WoolSite,
@@ -580,6 +582,17 @@ export const previews: Record<string, ReactNode> = {
             ["light-dark(#ffffff, #0b0b0d)", "White, black"],
           ],
         },
+      }}
+    />
+  ),
+  "/background/space/long-exposure": (
+    <Playground
+      of={LongExposure}
+      props={{ children: <DemoContent content={<DarkSkySite />} />, className: "min-h-dvh" }}
+      controls={{
+        look: { type: "select", value: "", options: [["", "With the page"], ["sky", "Night sky"], ["plate", "Glass plate"]] },
+        tilt: { type: "range", value: 20, min: -60, max: 60, step: 5 },
+        exposure: { type: "range", value: 1, min: 0.4, max: 1.8, step: 0.1 },
       }}
     />
   ),
