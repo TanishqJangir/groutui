@@ -19,6 +19,7 @@ export const backgroundGroupDescriptions = {
   "Pixel art": "Living scenes drawn in square pixels.",
   ASCII: "Scenes typed out in characters.",
   Painted: "Soft, storybook scenes and painted portraits.",
+  Paper: "Cut paper, and the light that plays on it.",
   Particles: "Scenes built from thousands of points of light.",
   Liquid: "Glass and other fluids that flow, fold and melt.",
   Gradients: "Colours that melt into each other and drift.",

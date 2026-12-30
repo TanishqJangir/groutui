@@ -1259,6 +1259,33 @@ export function MendingSite() {
   );
 }
 
+// Paper Blush: a lamp that wakes you with light, as the paper is lit by a colour that stays out of sight. All in the centre.
+export function WakeLampSite() {
+  return (
+    <div className="mx-auto flex h-full max-w-6xl flex-col items-center px-5 text-center sm:px-8">
+      <header className="flex w-full items-center justify-between py-6 text-[15px] font-medium">
+        <span className="text-lg font-semibold tracking-tight">Halva</span>
+        <span className="hidden gap-8 sm:flex">
+          <span>The lamp</span>
+          <span>How it works</span>
+          <span>Reviews</span>
+        </span>
+        <span>Basket</span>
+      </header>
+      <h1 className="mt-[13svh] max-w-4xl text-[clamp(2.9rem,7vw,6rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance">
+        Wake up to light, not to noise
+      </h1>
+      <p className="mt-6 max-w-md text-lg leading-snug font-medium text-balance">
+        A bedside lamp that brightens over half an hour, so your morning starts before your alarm would.
+      </p>
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[15px] font-medium">
+        <span className={`rounded-full px-6 py-3 ${solid}`}>Buy the lamp, $89</span>
+        <span>Try it for 30 nights</span>
+      </div>
+    </div>
+  );
+}
+
 // Wash Day: a small shop for second-hand books. It keeps to the bare wall above the line.
 export function DogEaredSite() {
   return (

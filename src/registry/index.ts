@@ -18,6 +18,7 @@ import { pixelValley } from "./metadata/background/pixel-art/pixel-valley";
 import { seaTrain } from "./metadata/background/pixel-art/sea-train";
 import { looseThread } from "./metadata/background/painted/loose-thread";
 import { washDay } from "./metadata/background/painted/wash-day";
+import { paperBlush } from "./metadata/background/paper/paper-blush";
 import { ghostMeadow } from "./metadata/background/painted/ghost-meadow";
 import { saturn } from "./metadata/background/particles/saturn";
 import { ringFlyby } from "./metadata/background/particles/ring-flyby";
@@ -130,7 +131,7 @@ export const registry: ComponentDoc[] = [
 ];
 
 // Backgrounds, shown under /background in the same order.
-export const backgrounds: ComponentDoc[] = [seaTrain, koiPond, pixelValley, asciiSky, looseThread, washDay, ghostMeadow, saturn, ringFlyby, solarSystem, planetParade, treeOfLight, emberLotus, saturnRings, saturnEdge, successPath, starFalls, blackHole, glassFolds, glassWisps, glassLoop, flutedGlass, glassRings, chromeRibbons, glassBlocks, ferrofluid, glassDrops, inkFlow, gradientDrift, pearlRibbon, stillWater, deepCurrent, jellyfish, longShadows, nightFlight, grassSwing, wingedTree, snowDay, duneDusk, flockHome, dawnMeadow, marsPlain, autumnSun, halfUnder, redFringe, blueCurls, hilltopSunset];
+export const backgrounds: ComponentDoc[] = [seaTrain, koiPond, pixelValley, asciiSky, looseThread, washDay, paperBlush, ghostMeadow, saturn, ringFlyby, solarSystem, planetParade, treeOfLight, emberLotus, saturnRings, saturnEdge, successPath, starFalls, blackHole, glassFolds, glassWisps, glassLoop, flutedGlass, glassRings, chromeRibbons, glassBlocks, ferrofluid, glassDrops, inkFlow, gradientDrift, pearlRibbon, stillWater, deepCurrent, jellyfish, longShadows, nightFlight, grassSwing, wingedTree, snowDay, duneDusk, flockHome, dawnMeadow, marsPlain, autumnSun, halfUnder, redFringe, blueCurls, hilltopSunset];
 
 // Whole page sections, shown under /section in the same order.
 export const sections: ComponentDoc[] = [unfoldingRing, photoRing, pageWheelHero, processLineAbout];

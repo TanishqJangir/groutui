@@ -4,6 +4,7 @@ import {
   PhotoRing,
   ProcessLineAbout,
   LooseThread,
+  PaperBlush,
   Ghosted,
   Saturn,
   RingFlyby,
@@ -125,6 +126,7 @@ import {
   TravelSite,
   TurntableSite,
   WalletSite,
+  WakeLampSite,
   DogEaredSite,
   AroundTownSite,
   WoolSite,
@@ -446,6 +448,12 @@ const inks = [
   { name: "Sunset", colors: ["#ff3d5a", "#ff9d1f", "#8b2eff", "#ff5fb0"] },
 ];
 
+const paints = [
+  { name: "Dusk", colors: ["#ff8a00", "#ff3a2f", "#ff2f92", "#4a3dff"] },
+  { name: "Lagoon", colors: ["#00c2a8", "#0a7dff", "#6a3dff"] },
+  { name: "Garden", colors: ["#ffb300", "#19b34a", "#00a3c7"] },
+];
+
 // Only components and backgrounds get a Playground: sections and landing pages show no props bar.
 export const previews: Record<string, ReactNode> = {
   "/component/banners/ascii-banner": (
@@ -573,6 +581,13 @@ export const previews: Record<string, ReactNode> = {
           ],
         },
       }}
+    />
+  ),
+  "/background/paper/paper-blush": (
+    <Playground
+      of={PaperBlush}
+      props={{ children: <DemoContent content={<WakeLampSite />} />, className: "min-h-dvh", colors: paints[0].colors }}
+      controls={{ colors: { type: "colors", palettes: paints } }}
     />
   ),
   "/background/painted/ghost-meadow": (
