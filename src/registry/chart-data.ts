@@ -1,5 +1,6 @@
 import type { AreaView } from "./ui/area-chart";
 import type { BarView } from "./ui/bar-chart";
+import type { DonutView } from "./ui/donut-chart";
 import type { LineView } from "./ui/line-chart";
 import type { PointView } from "./ui/point-chart";
 
@@ -83,4 +84,10 @@ export const flats: PointView[] = [
       flat("Long Acre", 104, 1690),
     ],
   },
+];
+
+const day = (values: number[]) => ["Sleep", "Work", "Family", "Chores", "Reading", "Outdoors"].map((label, i) => ({ label, value: values[i] }));
+export const hours: DonutView[] = [
+  { name: "Weekday", data: day([7.5, 8, 3.5, 2.5, 1, 1.5]) },
+  { name: "Weekend", data: day([9, 0.5, 6, 3, 2, 3.5]) },
 ];
