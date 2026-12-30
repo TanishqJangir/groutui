@@ -6,7 +6,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 // The wall behind is a plain colour of your choice, and the upper part of it is left free for your words.
 export function WashDay({
   wall = "light-dark(#f3d9c6, #1f2a37)",
-  className = "h-96",
+  className = "min-h-[36rem]",
   children,
 }: {
   wall?: string;
@@ -51,6 +51,7 @@ const DAY = -0.19; // the middle of the noon sheet, which a narrow page keeps in
 const WEAVE = 0.0125; // from one point of the cloth to the next
 const SLACK = 0.955; // pegged a little closer than it is wide, so that it falls in folds
 const LINE_OFF = 0.06; // how far the line is from the wall
+const OPEN = 0.6; // how far a fold can close, 0 for all the way
 const STEP = 1 / 60;
 const GRAVITY = 1.7;
 
@@ -95,10 +96,12 @@ const breeze = (x: number, time: number) =>
 
 type Puff = { x: number; y: number; vx: number; vy: number };
 
-function blow(sheet: Sheet, time: number, puff: Puff) {
+function blow(sheet: Sheet, time: number, puff: Puff, keep = 0.992) {
   const { nx, ny, count, at, before, facing, reach, nearest, held, heldX, dx, dy } = sheet;
   const dt2 = STEP * STEP;
   const stirred = abs(puff.vx) + abs(puff.vy) > 0.02;
+  // One gust for each column of points: it changes far too little from row to row to notice.
+  const gusts = Array.from({ length: nx }, (_, i) => breeze(at[((ny >> 1) * nx + i) * 3], time));
   for (let k = 0; k < count; k++) {
     const a = k * 3,
       x = at[a],
@@ -107,13 +110,13 @@ function blow(sheet: Sheet, time: number, puff: Puff) {
     const vx = x - before[a],
       vy = y - before[a + 1],
       vz = z - before[a + 2];
-    const gust = breeze(x, time);
+    const gust = gusts[k % nx];
     let wx = 0.24 * gust,
       wy = 0,
       // The last part is there in still air too: it keeps the soft upright folds of cloth that hangs.
-      wz = gust * (0.32 + 0.45 * sin(x * 13 - time * 2.1 + y * 4) * cos(y * 6 - time * 1.5 + x * 3)) - 0.06 + 0.13 * sin(x * 38 + 2.4 + 1.6 * sin(y * 6 + x * 3) - time * 0.25) * min(1, y * 5);
+      wz = gust * (0.3 + 0.38 * sin(x * 13 - time * 2.1 + y * 4) * cos(y * 6 - time * 1.5 + x * 3)) - 0.06 + 0.13 * sin(x * 38 + 2.4 + 1.6 * sin(y * 6 + x * 3) - time * 0.25) * min(1, y * 5);
     if (stirred) {
-      const near = exp(-((x - puff.x) ** 2 + (y - puff.y) ** 2) / 0.022);
+      const near = exp(-((x - puff.x) ** 2 + (y - puff.y) ** 2) / 0.04) * 0.6;
       wx += puff.vx * near;
       wy += puff.vy * near;
       wz += (abs(puff.vx) + abs(puff.vy)) * near * 0.7;
@@ -126,9 +129,9 @@ function blow(sheet: Sheet, time: number, puff: Puff) {
     before[a] = x;
     before[a + 1] = y;
     before[a + 2] = z;
-    at[a] = x + vx * 0.992 + (push * n0 + wx * 0.25) * dt2;
-    at[a + 1] = y + vy * 0.992 + (push * n1 + GRAVITY) * dt2;
-    at[a + 2] = z + vz * 0.992 + push * n2 * dt2;
+    at[a] = x + vx * keep + (push * n0 + wx * 0.25) * dt2;
+    at[a + 1] = y + vy * keep + (push * n1 + GRAVITY) * dt2;
+    at[a + 2] = z + vz * keep + push * n2 * dt2;
   }
   for (let turn = 0; turn < 4; turn++) {
     for (let j = 0; j < ny; j++)
@@ -139,6 +142,10 @@ function blow(sheet: Sheet, time: number, puff: Puff) {
         // Two apart, which makes the cloth a little stiff and its folds round.
         if (i < nx - 2) tie(at, k, k + 2, dx * 2, 0.12);
         if (j < ny - 2) tie(at, k, k + nx * 2, dy * 2, 0.06);
+        // Cloth cannot pass through itself. Its points stay in order, across and down, so a sheet ripples and swings
+        // but never turns inside out.
+        if (i < nx - 1) part(at, k * 3, (k + 1) * 3, dx * OPEN);
+        if (j < ny - 1) part(at, k * 3 + 1, (k + nx) * 3 + 1, dy * OPEN);
       }
     held.forEach((k, i) => at.set([heldX[i], rope(heldX[i], time), LINE_OFF], k * 3));
   }
@@ -178,6 +185,14 @@ function blow(sheet: Sheet, time: number, puff: Puff) {
       facing[k + 1] = y * s;
       facing[k + 2] = z * s;
     }
+}
+
+// Pushes two points apart, along x or along y, where they come closer than `least`.
+function part(at: Float32Array, a: number, b: number, least: number) {
+  const short = (least - at[b] + at[a]) / 2;
+  if (short <= 0) return;
+  at[a] -= short;
+  at[b] += short;
 }
 
 // Pulls two points of the cloth back to their distance.
@@ -333,14 +348,13 @@ function hangOut(scene: HTMLDivElement) {
   // Made here, not in the markup: a context that was given back cannot be used again.
   const canvas = document.createElement("canvas");
   canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s ease-out";
-  const picture = new Image();
-  picture.src = PICTURE;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const sheets = SHEETS.map(cut);
   const puff: Puff = { x: 0, y: 0, vx: 0, vy: 0 };
   let paint: (() => void) | undefined;
+  let picture: ImageBitmap | undefined;
   let night = 0,
-    time = 8,
+    time = 9,
     owed = 0, // time that has passed but is not yet blown through the cloth
     last = 0,
     raf = 0,
@@ -350,13 +364,22 @@ function hangOut(scene: HTMLDivElement) {
     middle = 0,
     line = 0;
 
-  function step() {
+  function step(keep?: number) {
     time += STEP;
-    for (const sheet of sheets) blow(sheet, time, puff);
+    for (const sheet of sheets) blow(sheet, time, puff, keep);
     puff.vx *= 0.93;
     puff.vy *= 0.93;
   }
-  for (let i = 0; i < 100; i++) step(); // hang for a moment first, so that the cloth has its folds when it appears
+  // The cloth falls into its folds before it is shown: a few steps at a time while the picture loads, so that the page
+  // never has to wait for it, and through thick air, so that it comes to rest sooner.
+  const settled = (async () => {
+    for (let left = 40; left > 0 && !stopped; ) {
+      const until = performance.now() + 5;
+      do step(0.85);
+      while (--left > 0 && performance.now() < until);
+      await new Promise((next) => setTimeout(next));
+    }
+  })();
 
   function loop(now: number) {
     raf = requestAnimationFrame(loop);
@@ -381,7 +404,9 @@ function hangOut(scene: HTMLDivElement) {
     if (!W || !H) return;
     unit = min(H * 0.92, max(W / 1.6, H * 0.7));
     middle = W / 2 - DAY * unit * min(1, max(0, (1.45 - W / unit) / 0.6));
-    line = H * 0.53 + max(0, H * 0.92 - unit) * 0.12;
+    // On a low page the line goes down, and the sheets run off the foot, to leave 380 pixels for a heading, a line or
+    // two and a button.
+    line = max(H * 0.53 + max(0, H * 0.92 - unit) * 0.12, min(H * 0.79, 380));
     // shortcut: caps the pixels so an integrated GPU keeps up; raise it if the cloth looks soft on a very large screen.
     const ratio = min(devicePixelRatio || 1, 2, sqrt(4200000 / (W * H)));
     canvas.width = round(W * ratio);
@@ -400,7 +425,7 @@ function hangOut(scene: HTMLDivElement) {
   }
 
   function start() {
-    if (stopped) return;
+    if (stopped || !picture) return;
     const context = canvas.getContext("webgl2", { antialias: true });
     if (!context) return;
     const gl = context;
@@ -585,7 +610,7 @@ function hangOut(scene: HTMLDivElement) {
         y = (event.clientY - box.top - line) / unit;
       const passed = hand ? (event.timeStamp - hand.t) / 1000 : 0;
       if (hand && passed > 0 && passed < 0.1) {
-        const most = (v: number) => max(-3, min(3, v));
+        const most = (v: number) => max(-2, min(2, v));
         puff.vx += (most((x - hand.x) / passed) - puff.vx) * 0.3;
         puff.vy += (most((y - hand.y) / passed) * 0.6 - puff.vy) * 0.3;
       }
@@ -619,13 +644,24 @@ function hangOut(scene: HTMLDivElement) {
   seen.observe(scene);
   const resized = new ResizeObserver(size);
   resized.observe(scene);
-  picture.decode().then(start, () => {});
+  // As a bitmap, the picture is unpacked away from the page's own thread.
+  const loaded = fetch(PICTURE, { signal })
+    .then((answer) => (answer.ok ? answer.blob() : Promise.reject(new Error(`WashDay: no picture at ${PICTURE}`))))
+    .then((file) => createImageBitmap(file));
+  Promise.all([loaded, settled]).then(
+    ([bitmap]) => {
+      picture = bitmap;
+      start();
+    },
+    (error) => signal.aborted || console.error(error),
+  );
 
   const stop = () => {
     stopped = true;
     paint = undefined;
     cancelAnimationFrame(raf);
     events.abort();
+    picture?.close();
     theme.disconnect();
     seen.disconnect();
     resized.disconnect();
