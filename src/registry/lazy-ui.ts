@@ -66,6 +66,7 @@ export const GlobeOrb = dynamic(() => import("./ui/globe-orb").then((m) => m.Glo
 export const Clutch = dynamic(() => import("./ui/clutch").then((m) => m.Clutch));
 export const TileChartDemo = dynamic(() => import("./tile-chart-demo").then((m) => m.TileChartDemo));
 export const FoldChartDemo = dynamic(() => import("./fold-chart-demo").then((m) => m.FoldChartDemo));
+export const MirrorHillsDemo = dynamic(() => import("./mirror-hills-demo").then((m) => m.MirrorHillsDemo));
 export const ArcWave = dynamic(() => import("./ui/arc-wave").then((m) => m.ArcWave));
 export const ReelSlider = dynamic(() => import("./ui/reel-slider").then((m) => m.ReelSlider));
 export const RingIntro = dynamic(() => import("./ui/ring-intro").then((m) => m.RingIntro));

@@ -60,6 +60,7 @@ import {
   Clutch,
   TileChartDemo,
   FoldChartDemo,
+  MirrorHillsDemo,
   ArcWave,
   ReelSlider,
   RingIntro,
@@ -1075,6 +1076,7 @@ export const previews: Record<string, ReactNode> = {
   ),
   "/component/charts/tile-chart": <TileChartDemo />,
   "/component/charts/fold-chart": <FoldChartDemo />,
+  "/component/charts/mirror-hills": <MirrorHillsDemo />,
   "/component/cards/pricing-cards": (
     <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
       <PricingCards plans={pricingPlans} />
