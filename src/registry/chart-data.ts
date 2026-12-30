@@ -4,6 +4,7 @@ import type { DonutView } from "./ui/donut-chart";
 import type { LineView } from "./ui/line-chart";
 import type { PieView } from "./ui/pie-chart";
 import type { PointView } from "./ui/point-chart";
+import type { RankView } from "./ui/rank-chart";
 
 // Made-up numbers for the previews of the simple charts. Preview only.
 // Rows with the period before beside them.
@@ -91,6 +92,12 @@ const day = (values: number[]) => ["Sleep", "Work", "Family", "Chores", "Reading
 export const hours: DonutView[] = [
   { name: "Weekday", data: day([7.5, 8, 3.5, 2.5, 1, 1.5]) },
   { name: "Weekend", data: day([9, 0.5, 6, 3, 2, 3.5]) },
+];
+
+const SHELVES = ["Crime", "Travel", "Cooking", "Poetry", "History", "Gardening"];
+export const loans: RankView[] = [
+  { name: "Winter", names: ["this winter", "last winter"], data: beside(SHELVES, [412, 168, 297, 121, 254, 64], [374, 192, 241, 88, 263, 71]) },
+  { name: "Summer", names: ["this summer", "last summer"], data: beside(SHELVES, [318, 386, 174, 98, 143, 229], [335, 312, 189, 74, 151, 176]) },
 ];
 
 // Cents of the price of one cup.
