@@ -61,6 +61,7 @@ import {
   TileChartDemo,
   FoldChartDemo,
   MirrorHillsDemo,
+  BarChart,
   ArcWave,
   ReelSlider,
   RingIntro,
@@ -130,7 +131,13 @@ import { CARDS } from "./ui/hanabi/festival";
 import { DemoContent, DemoPage } from "./demo-content";
 import { Playground, type Control } from "./playground";
 import { arcWaveTeam } from "./arc-wave-team";
+import { cups } from "./chart-data";
 import { allDocs, componentHref } from "@/registry";
+
+// Where the simple charts stand in their previews.
+const ChartStage = ({ children }: { children: ReactNode }) => (
+  <div className="grid min-h-dvh place-items-center bg-canvas px-4 py-10 [&>section]:max-w-xl">{children}</div>
+);
 
 // The live demo of each component, by its URL, rendered alone under /preview
 // inside the docs iframe and the homepage tiles. Kept apart from the metadata so only the
@@ -1086,6 +1093,17 @@ export const previews: Record<string, ReactNode> = {
   "/component/charts/tile-chart": <TileChartDemo />,
   "/component/charts/fold-chart": <FoldChartDemo />,
   "/component/charts/mirror-hills": <MirrorHillsDemo />,
+  "/component/charts/bar-chart": (
+    <ChartStage>
+      <Playground
+        of={BarChart}
+        props={{ title: "Cups of coffee sold", views: cups }}
+        controls={{
+          color: { type: "color", value: "#1f9a83" },
+        }}
+      />
+    </ChartStage>
+  ),
   "/component/cards/pricing-cards": (
     <div className="mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
       <PricingCards plans={pricingPlans} />

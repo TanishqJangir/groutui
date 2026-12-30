@@ -76,6 +76,7 @@ const framing: Record<string, Framing> = {
   "/component/charts/tile-chart": { page: 1080 },
   "/component/charts/fold-chart": { page: 1120 },
   "/component/charts/mirror-hills": { page: 1000 },
+  "/component/charts/bar-chart": { page: 960 },
   "/component/sections/project-stack": { page: 768 },
   "/component/sections/project-showcase": { page: 640 },
   "/section/hero/photo-ring": { page: 1280 },

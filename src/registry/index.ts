@@ -73,6 +73,7 @@ import { pixelWeather } from "./metadata/component/cards/pixel-weather";
 import { tileChart } from "./metadata/component/charts/tile-chart";
 import { foldChart } from "./metadata/component/charts/fold-chart";
 import { mirrorHills } from "./metadata/component/charts/mirror-hills";
+import { barChart } from "./metadata/component/charts/bar-chart";
 import { arcWave } from "./metadata/component/3d/arc-wave";
 import { reelSlider } from "./metadata/component/3d/reel-slider";
 import { ringIntro } from "./metadata/component/3d/ring-intro";
@@ -107,6 +108,7 @@ export const registry: ComponentDoc[] = [
   tileChart,
   foldChart,
   mirrorHills,
+  barChart,
   arcWave,
   reelSlider,
   ringIntro,
