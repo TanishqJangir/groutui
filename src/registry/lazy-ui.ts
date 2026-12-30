@@ -71,6 +71,8 @@ export const ArcWave = dynamic(() => import("./ui/arc-wave").then((m) => m.ArcWa
 export const ReelSlider = dynamic(() => import("./ui/reel-slider").then((m) => m.ReelSlider));
 export const RingIntro = dynamic(() => import("./ui/ring-intro").then((m) => m.RingIntro));
 export const DealWheel = dynamic(() => import("./ui/deal-wheel").then((m) => m.DealWheel));
+export const PageWheelDemo = dynamic(() => import("./page-wheel-demo").then((m) => m.PageWheelDemo));
+export const PageWheelHeroDemo = dynamic(() => import("./page-wheel-demo").then((m) => m.PageWheelHeroDemo));
 export const Hanabi = dynamic(() => import("./ui/hanabi/hanabi").then((m) => m.Hanabi));
 export const Nanairo = dynamic(() => import("./ui/nanairo/nanairo").then((m) => m.Nanairo));
 export const AsciiSky = dynamic(() => import("./ui/ascii-sky").then((m) => m.AsciiSky));

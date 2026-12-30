@@ -65,6 +65,8 @@ import {
   ReelSlider,
   RingIntro,
   DealWheel,
+  PageWheelDemo,
+  PageWheelHeroDemo,
   Hanabi,
   Nanairo,
   AsciiSky,
@@ -946,6 +948,7 @@ export const previews: Record<string, ReactNode> = {
       />
     </div>
   ),
+  "/component/3d/page-wheel": <PageWheelDemo />,
   "/landing-page/immersive/hanabi": <Hanabi />,
   "/landing-page/immersive/nanairo": <Nanairo />,
   "/component/elements/card-orbit": (
@@ -1055,6 +1058,7 @@ export const previews: Record<string, ReactNode> = {
       }}
     />
   ),
+  "/section/hero/page-wheel-hero": <PageWheelHeroDemo />,
   "/section/process/process-line-about": (
     <ProcessLineAbout
       name="Luffy"

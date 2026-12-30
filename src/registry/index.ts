@@ -7,6 +7,7 @@ import {
 } from "./categories";
 import { unfoldingRing } from "./metadata/section/hero/unfolding-ring";
 import { photoRing } from "./metadata/section/hero/photo-ring";
+import { pageWheelHero } from "./metadata/section/hero/page-wheel-hero";
 import { processLineAbout } from "./metadata/section/process/process-line-about";
 import { asciiBanner } from "./metadata/component/banners/ascii-banner";
 import { asciiCard } from "./metadata/component/cards/ascii-card";
@@ -76,6 +77,7 @@ import { arcWave } from "./metadata/component/3d/arc-wave";
 import { reelSlider } from "./metadata/component/3d/reel-slider";
 import { ringIntro } from "./metadata/component/3d/ring-intro";
 import { dealWheel } from "./metadata/component/3d/deal-wheel";
+import { pageWheel } from "./metadata/component/3d/page-wheel";
 import { hanabi } from "./metadata/landing-page/immersive/hanabi";
 import { nanairo } from "./metadata/landing-page/immersive/nanairo";
 import type { ComponentDoc } from "./types";
@@ -109,6 +111,7 @@ export const registry: ComponentDoc[] = [
   reelSlider,
   ringIntro,
   dealWheel,
+  pageWheel,
   projectShowcase,
 ];
 
@@ -116,7 +119,7 @@ export const registry: ComponentDoc[] = [
 export const backgrounds: ComponentDoc[] = [seaTrain, koiPond, pixelValley, asciiSky, looseThread, washDay, ghostMeadow, saturn, ringFlyby, solarSystem, planetParade, treeOfLight, emberLotus, saturnRings, saturnEdge, successPath, starFalls, blackHole, glassFolds, glassWisps, glassLoop, flutedGlass, glassRings, chromeRibbons, glassBlocks, ferrofluid, glassDrops, inkFlow, gradientDrift, pearlRibbon, stillWater, deepCurrent, jellyfish, longShadows, nightFlight, grassSwing, wingedTree, snowDay, duneDusk, flockHome, dawnMeadow, marsPlain, autumnSun, halfUnder, redFringe, blueCurls, hilltopSunset];
 
 // Whole page sections, shown under /section in the same order.
-export const sections: ComponentDoc[] = [unfoldingRing, photoRing, processLineAbout];
+export const sections: ComponentDoc[] = [unfoldingRing, photoRing, pageWheelHero, processLineAbout];
 
 // Full landing pages, shown under /landing-page in the same order.
 export const landingPages: ComponentDoc[] = [hanabi, nanairo];
