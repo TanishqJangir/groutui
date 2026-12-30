@@ -1,3 +1,4 @@
+import type { AreaView } from "./ui/area-chart";
 import type { BarView } from "./ui/bar-chart";
 import type { LineView } from "./ui/line-chart";
 
@@ -24,4 +25,16 @@ const room = (name: string, indoors: number[], outdoors: number[]): LineView => 
 export const rooms: LineView[] = [
   room("Today", [18.2, 18.4, 19.1, 19.8, 20.4, 20.3, 20.9, 21.6, 21.9, 22.3, 22.4, 22, 21.6, 21.7, 21.2, 20.6, 20.1], [9.1, 9.8, 11.2, 13.1, 14.9, 15.6, 17.2, 18.4, 19.1, 19.2, 18.3, 17.9, 16.2, 14.6, 13.4, 12.3, 11.2]),
   room("Yesterday", [17.6, 17.9, 18.4, 18.6, 19.2, 19.7, 19.9, 19.6, 20, 20.3, 20.1, 19.9, 19.8, 19.4, 19.5, 19.1, 18.9], [7.4, 7.6, 8.3, 9.4, 9.8, 9.1, 10.2, 11, 11.4, 10.9, 10.1, 10.4, 9.7, 9.2, 8.9, 8.4, 8.1]),
+];
+
+const readers = [1180, 1310, 1290, 1620, 1980, 2040, 1960, 2310, 2870, 2950, 3240, 3980];
+const yearBefore = [420, 510, 560, 540, 630, 720, 700, 790, 880, 860, 990, 1090];
+// Each day of December so far and of November, which add up to their months above.
+const december = [101, 106, 109, 107, 104, 107, 114, 121, 122, 119, 117, 122, 131, 136, 134, 130, 129, 135, 143, 147, 144, 139, 140, 148, 158, 162, 159, 156, 164, 176];
+const november = [89, 87, 84, 86, 91, 94, 93, 91, 95, 101, 105, 104, 101, 100, 106, 112, 115, 113, 110, 112, 118, 123, 122, 119, 121, 127, 131, 129, 128, 133];
+const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
+export const letterReaders: AreaView[] = [
+  { name: "Year", names: ["this year", "last year"], data: beside(MONTHS, readers, yearBefore) },
+  { name: "6 months", names: ["last 6 months", "the 6 months before"], data: beside(MONTHS.slice(6), readers.slice(6), readers) },
+  { name: "1 month", names: ["this month", "last month"], data: beside(december.map((_, i) => `${i + 1} Dec`), december, november) },
 ];

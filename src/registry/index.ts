@@ -75,6 +75,7 @@ import { foldChart } from "./metadata/component/charts/fold-chart";
 import { mirrorHills } from "./metadata/component/charts/mirror-hills";
 import { barChart } from "./metadata/component/charts/bar-chart";
 import { lineChart } from "./metadata/component/charts/line-chart";
+import { areaChart } from "./metadata/component/charts/area-chart";
 import { arcWave } from "./metadata/component/3d/arc-wave";
 import { reelSlider } from "./metadata/component/3d/reel-slider";
 import { ringIntro } from "./metadata/component/3d/ring-intro";
@@ -111,6 +112,7 @@ export const registry: ComponentDoc[] = [
   mirrorHills,
   barChart,
   lineChart,
+  areaChart,
   arcWave,
   reelSlider,
   ringIntro,

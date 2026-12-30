@@ -63,6 +63,7 @@ import {
   MirrorHillsDemo,
   BarChart,
   LineChart,
+  AreaChart,
   ArcWave,
   ReelSlider,
   RingIntro,
@@ -132,7 +133,7 @@ import { CARDS } from "./ui/hanabi/festival";
 import { DemoContent, DemoPage } from "./demo-content";
 import { Playground, type Control } from "./playground";
 import { arcWaveTeam } from "./arc-wave-team";
-import { cups, rooms } from "./chart-data";
+import { cups, letterReaders, rooms } from "./chart-data";
 import { allDocs, componentHref } from "@/registry";
 
 // Where the simple charts stand in their previews.
@@ -1108,6 +1109,17 @@ export const previews: Record<string, ReactNode> = {
   "/component/charts/line-chart": (
     <ChartStage>
       <LineChart title="Temperature" views={rooms} suffix="°" />
+    </ChartStage>
+  ),
+  "/component/charts/area-chart": (
+    <ChartStage>
+      <Playground
+        of={AreaChart}
+        props={{ title: "Newsletter readers", views: letterReaders }}
+        controls={{
+          color: { type: "color", value: "#7c4fd0" },
+        }}
+      />
     </ChartStage>
   ),
   "/component/cards/pricing-cards": (
