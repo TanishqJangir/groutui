@@ -26,6 +26,7 @@ const framing: Record<string, Framing> = {
   "/background/painted/cat-meadow": { page: 1280 },
   "/background/painted/loose-thread": { page: 1280 },
   "/background/painted/wash-day": { page: 1280 },
+  "/background/city/long-shadows": { page: 1280 },
   "/background/painted/ghost-meadow": { page: 1280 },
   "/background/particles/saturn": { page: 1280 },
   "/background/particles/ring-flyby": { page: 1280 },

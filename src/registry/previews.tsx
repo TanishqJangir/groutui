@@ -68,6 +68,7 @@ import {
   PetalsDemo,
   SnowfallDemo,
   WashDay,
+  LongShadows,
 } from "./lazy-ui";
 import {
   AlbumSite,
@@ -113,6 +114,7 @@ import {
   TurntableSite,
   WalletSite,
   DogEaredSite,
+  AroundTownSite,
 } from "./background-sites";
 import { TOOLS } from "./about-tools";
 import { PricingCards, type PricingPlan } from "./ui/pricing-cards";
@@ -519,6 +521,25 @@ export const previews: Record<string, ReactNode> = {
     <LooseThread className="min-h-dvh">
       <DemoContent content={<MendingSite />} />
     </LooseThread>
+  ),
+  "/background/city/long-shadows": (
+    <Playground
+      of={LongShadows}
+      props={{ children: <DemoContent content={<AroundTownSite />} />, className: "min-h-dvh" }}
+      controls={{
+        ground: {
+          type: "select",
+          value: "light-dark(#f4b942, #1d4f63)",
+          options: [
+            ["light-dark(#f4b942, #1d4f63)", "Marigold, harbour"],
+            ["light-dark(#f08a6c, #5a2436)", "Coral, wine"],
+            ["light-dark(#8fd0c4, #14493f)", "Mint, pine"],
+            ["light-dark(#ece7de, #2a2a33)", "Stone, slate"],
+          ],
+        },
+        people: { type: "range", value: 9, min: 1, max: 12, step: 1 },
+      }}
+    />
   ),
   "/background/painted/wash-day": (
     <Playground

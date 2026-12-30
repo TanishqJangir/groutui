@@ -1282,3 +1282,27 @@ export function DogEaredSite() {
     </div>
   );
 }
+
+// Long Shadows: what is on in the neighbourhood today. It keeps to the open ground above the people.
+export function AroundTownSite() {
+  return (
+    <div className="mx-auto flex h-full max-w-6xl flex-col items-center px-5 text-center sm:px-8">
+      <header className="flex w-full items-center justify-between py-6 text-[15px] font-medium">
+        <span className="text-lg font-semibold tracking-tight">Outabout</span>
+        <span className="hidden gap-8 sm:flex">
+          <span>Today</span>
+          <span>This weekend</span>
+          <span>Add an event</span>
+        </span>
+        <span>Log in</span>
+      </header>
+      <h1 className="mt-[min(6svh,4rem)] max-w-5xl text-[clamp(2.7rem,min(6.4vw,10svh),5.6rem)] leading-[1] font-semibold tracking-[-0.045em] text-balance">
+        Everyone is out today
+      </h1>
+      <p className="mt-5 max-w-md text-lg leading-snug text-balance">
+        Markets, concerts and kickabouts, all within a short walk of your front door.
+      </p>
+      <span className={`mt-6 rounded-full px-6 py-3 text-[15px] font-medium ${solid}`}>See what is on</span>
+    </div>
+  );
+}

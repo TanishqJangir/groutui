@@ -46,6 +46,7 @@ import { stillWater } from "./metadata/background/water/still-water";
 import { deepCurrent } from "./metadata/background/water/deep-current";
 import { jellyfish } from "./metadata/background/water/jellyfish";
 import { nightFlight } from "./metadata/background/city/night-flight";
+import { longShadows } from "./metadata/background/city/long-shadows";
 import { grassSwing } from "./metadata/background/nature/grass-swing";
 import { wingedTree } from "./metadata/background/nature/winged-tree";
 import { snowDay } from "./metadata/background/nature/snow-day";
@@ -106,7 +107,7 @@ export const registry: ComponentDoc[] = [
 ];
 
 // Backgrounds, shown under /background in the same order.
-export const backgrounds: ComponentDoc[] = [seaTrain, koiPond, pixelValley, asciiSky, catMeadow, looseThread, washDay, ghostMeadow, saturn, ringFlyby, solarSystem, planetParade, treeOfLight, emberLotus, saturnRings, saturnEdge, successPath, starFalls, blackHole, glassFolds, glassWisps, glassLoop, flutedGlass, glassRings, chromeRibbons, glassBlocks, ferrofluid, glassDrops, inkFlow, gradientDrift, pearlRibbon, stillWater, deepCurrent, jellyfish, nightFlight, grassSwing, wingedTree, snowDay, duneDusk, dawnMeadow, marsPlain, autumnSun, halfUnder, redFringe, blueCurls, hilltopSunset];
+export const backgrounds: ComponentDoc[] = [seaTrain, koiPond, pixelValley, asciiSky, catMeadow, looseThread, washDay, ghostMeadow, saturn, ringFlyby, solarSystem, planetParade, treeOfLight, emberLotus, saturnRings, saturnEdge, successPath, starFalls, blackHole, glassFolds, glassWisps, glassLoop, flutedGlass, glassRings, chromeRibbons, glassBlocks, ferrofluid, glassDrops, inkFlow, gradientDrift, pearlRibbon, stillWater, deepCurrent, jellyfish, longShadows, nightFlight, grassSwing, wingedTree, snowDay, duneDusk, dawnMeadow, marsPlain, autumnSun, halfUnder, redFringe, blueCurls, hilltopSunset];
 
 // Whole page sections, shown under /section in the same order.
 export const sections: ComponentDoc[] = [unfoldingRing, photoRing, processLineAbout];
