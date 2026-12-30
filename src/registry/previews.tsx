@@ -23,6 +23,7 @@ import {
   SnowDay,
   DuneDusk,
   DawnMeadow,
+  FlockHome,
   MarsPlain,
   AutumnSun,
   HalfUnder,
@@ -118,6 +119,7 @@ import {
   WalletSite,
   DogEaredSite,
   AroundTownSite,
+  WoolSite,
 } from "./background-sites";
 import { TOOLS } from "./about-tools";
 import { PricingCards, type PricingPlan } from "./ui/pricing-cards";
@@ -650,6 +652,13 @@ export const previews: Record<string, ReactNode> = {
     <DuneDusk className="min-h-dvh">
       <DemoContent content={<DesertCampSite />} />
     </DuneDusk>
+  ),
+  "/background/nature/flock-home": (
+    <Playground
+      of={FlockHome}
+      props={{ children: <DemoContent content={<WoolSite />} />, className: "min-h-dvh" }}
+      controls={{ sheep: { type: "range", value: 460, min: 40, max: 700, step: 20 } }}
+    />
   ),
   "/background/nature/dawn-meadow": (
     <DawnMeadow className="min-h-dvh">

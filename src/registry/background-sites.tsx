@@ -1306,3 +1306,27 @@ export function AroundTownSite() {
     </div>
   );
 }
+
+// Flock Home: jumpers from one farm's own wool. The words keep to the sky, and leave the hills to the flock.
+export function WoolSite() {
+  return (
+    <div className="mx-auto flex h-full max-w-6xl flex-col items-center px-5 text-center sm:px-8">
+      <header className="flex w-full items-center justify-between py-6 text-[15px] font-medium">
+        <span className="text-lg font-semibold tracking-tight">Tup &amp; Ewe</span>
+        <span className="hidden gap-8 sm:flex">
+          <span>Jumpers</span>
+          <span>Blankets</span>
+          <span>The farm</span>
+        </span>
+        <span>Basket</span>
+      </header>
+      <h1 className="mt-[min(3svh,2.5rem)] max-w-5xl text-[clamp(2.7rem,min(6vw,10svh),5.4rem)] leading-[1] font-medium tracking-[-0.045em] text-balance">
+        Wool with a home address
+      </h1>
+      <p className="mt-[min(2.5svh,1.25rem)] max-w-md text-lg leading-snug text-balance">
+        Jumpers knitted from one flock, on one farm. You can come and meet them.
+      </p>
+      <span className={`mt-[min(3svh,1.5rem)] rounded-full px-6 py-3 text-[15px] font-medium ${solid}`}>Shop the jumpers</span>
+    </div>
+  );
+}
