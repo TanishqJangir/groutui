@@ -79,6 +79,7 @@ const framing: Record<string, Framing> = {
   "/component/charts/bar-chart": { page: 960 },
   "/component/charts/line-chart": { page: 960 },
   "/component/charts/area-chart": { page: 960 },
+  "/component/charts/point-chart": { page: 960 },
   "/component/sections/project-stack": { page: 768 },
   "/component/sections/project-showcase": { page: 640 },
   "/section/hero/photo-ring": { page: 1280 },

@@ -1,6 +1,7 @@
 import type { AreaView } from "./ui/area-chart";
 import type { BarView } from "./ui/bar-chart";
 import type { LineView } from "./ui/line-chart";
+import type { PointView } from "./ui/point-chart";
 
 // Made-up numbers for the previews of the simple charts. Preview only.
 // Rows with the period before beside them.
@@ -37,4 +38,49 @@ export const letterReaders: AreaView[] = [
   { name: "Year", names: ["this year", "last year"], data: beside(MONTHS, readers, yearBefore) },
   { name: "6 months", names: ["last 6 months", "the 6 months before"], data: beside(MONTHS.slice(6), readers.slice(6), readers) },
   { name: "1 month", names: ["this month", "last month"], data: beside(december.map((_, i) => `${i + 1} Dec`), december, november) },
+];
+
+// Size in square metres, and rent a month.
+const flat = (label: string, x: number, y: number) => ({ label, x, y });
+export const flats: PointView[] = [
+  {
+    name: "City",
+    points: [
+      flat("Bell Yard", 29, 980),
+      flat("Dove Lane", 31, 1060),
+      flat("Elm Road", 34, 1090),
+      flat("Market Square", 38, 1270),
+      flat("Station Row", 41, 1240),
+      flat("Lime Avenue", 44, 1180),
+      flat("Canal Street", 47, 1290),
+      flat("Church Hill", 52, 1460),
+      flat("Abbey Close", 55, 1330),
+      flat("Mill Lane", 58, 1120),
+      flat("Orchard Court", 63, 1540),
+      flat("Rope Walk", 66, 1790),
+      flat("Bridge End", 69, 1620),
+      flat("Harbour View", 72, 1960),
+      flat("Tanner Street", 78, 1820),
+      flat("Quay House", 82, 2230),
+      flat("Park Side", 85, 2140),
+      flat("Fountain Place", 91, 2080),
+    ],
+  },
+  {
+    name: "Suburbs",
+    points: [
+      flat("Station Road", 48, 1060),
+      flat("School Lane", 54, 1040),
+      flat("Green End", 58, 990),
+      flat("Oak Drive", 62, 1160),
+      flat("Fern Road", 67, 1150),
+      flat("Hazel Close", 71, 1290),
+      flat("Brook Street", 75, 1180),
+      flat("Church Lane", 80, 1370),
+      flat("Meadow Way", 88, 1430),
+      flat("High View", 92, 1560),
+      flat("Willow Walk", 96, 1290),
+      flat("Long Acre", 104, 1690),
+    ],
+  },
 ];

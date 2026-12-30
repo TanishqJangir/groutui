@@ -70,6 +70,7 @@ export const MirrorHillsDemo = dynamic(() => import("./mirror-hills-demo").then(
 export const BarChart = dynamic(() => import("./ui/bar-chart").then((m) => m.BarChart));
 export const LineChart = dynamic(() => import("./ui/line-chart").then((m) => m.LineChart));
 export const AreaChart = dynamic(() => import("./ui/area-chart").then((m) => m.AreaChart));
+export const PointChart = dynamic(() => import("./ui/point-chart").then((m) => m.PointChart));
 export const ArcWave = dynamic(() => import("./ui/arc-wave").then((m) => m.ArcWave));
 export const ReelSlider = dynamic(() => import("./ui/reel-slider").then((m) => m.ReelSlider));
 export const RingIntro = dynamic(() => import("./ui/ring-intro").then((m) => m.RingIntro));

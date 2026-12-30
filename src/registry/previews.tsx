@@ -64,6 +64,7 @@ import {
   BarChart,
   LineChart,
   AreaChart,
+  PointChart,
   ArcWave,
   ReelSlider,
   RingIntro,
@@ -133,7 +134,7 @@ import { CARDS } from "./ui/hanabi/festival";
 import { DemoContent, DemoPage } from "./demo-content";
 import { Playground, type Control } from "./playground";
 import { arcWaveTeam } from "./arc-wave-team";
-import { cups, letterReaders, rooms } from "./chart-data";
+import { cups, flats, letterReaders, rooms } from "./chart-data";
 import { allDocs, componentHref } from "@/registry";
 
 // Where the simple charts stand in their previews.
@@ -1120,6 +1121,11 @@ export const previews: Record<string, ReactNode> = {
           color: { type: "color", value: "#7c4fd0" },
         }}
       />
+    </ChartStage>
+  ),
+  "/component/charts/point-chart": (
+    <ChartStage>
+      <PointChart title="Flats to rent" views={flats} x={{ suffix: " m²" }} y={{ prefix: "$" }} names={["Cheaper than usual", "Pricier than usual"]} />
     </ChartStage>
   ),
   "/component/cards/pricing-cards": (
