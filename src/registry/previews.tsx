@@ -3,7 +3,6 @@ import {
   UnfoldingRing,
   PhotoRing,
   ProcessLineAbout,
-  TakingANap,
   LooseThread,
   Ghosted,
   Saturn,
@@ -518,9 +517,6 @@ export const previews: Record<string, ReactNode> = {
         cellSize: { type: "range", label: "Character size", min: 5, max: 16, value: 7 },
       }}
     />
-  ),
-  "/background/painted/cat-meadow": (
-    <DemoPage of={TakingANap} />
   ),
   "/background/painted/loose-thread": (
     <LooseThread className="min-h-dvh">

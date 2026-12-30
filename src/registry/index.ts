@@ -15,7 +15,6 @@ import { asciiSky } from "./metadata/background/ascii/ascii-sky";
 import { koiPond } from "./metadata/background/pixel-art/koi-pond";
 import { pixelValley } from "./metadata/background/pixel-art/pixel-valley";
 import { seaTrain } from "./metadata/background/pixel-art/sea-train";
-import { catMeadow } from "./metadata/background/painted/cat-meadow";
 import { looseThread } from "./metadata/background/painted/loose-thread";
 import { washDay } from "./metadata/background/painted/wash-day";
 import { ghostMeadow } from "./metadata/background/painted/ghost-meadow";
@@ -114,7 +113,7 @@ export const registry: ComponentDoc[] = [
 ];
 
 // Backgrounds, shown under /background in the same order.
-export const backgrounds: ComponentDoc[] = [seaTrain, koiPond, pixelValley, asciiSky, catMeadow, looseThread, washDay, ghostMeadow, saturn, ringFlyby, solarSystem, planetParade, treeOfLight, emberLotus, saturnRings, saturnEdge, successPath, starFalls, blackHole, glassFolds, glassWisps, glassLoop, flutedGlass, glassRings, chromeRibbons, glassBlocks, ferrofluid, glassDrops, inkFlow, gradientDrift, pearlRibbon, stillWater, deepCurrent, jellyfish, longShadows, nightFlight, grassSwing, wingedTree, snowDay, duneDusk, flockHome, dawnMeadow, marsPlain, autumnSun, halfUnder, redFringe, blueCurls, hilltopSunset];
+export const backgrounds: ComponentDoc[] = [seaTrain, koiPond, pixelValley, asciiSky, looseThread, washDay, ghostMeadow, saturn, ringFlyby, solarSystem, planetParade, treeOfLight, emberLotus, saturnRings, saturnEdge, successPath, starFalls, blackHole, glassFolds, glassWisps, glassLoop, flutedGlass, glassRings, chromeRibbons, glassBlocks, ferrofluid, glassDrops, inkFlow, gradientDrift, pearlRibbon, stillWater, deepCurrent, jellyfish, longShadows, nightFlight, grassSwing, wingedTree, snowDay, duneDusk, flockHome, dawnMeadow, marsPlain, autumnSun, halfUnder, redFringe, blueCurls, hilltopSunset];
 
 // Whole page sections, shown under /section in the same order.
 export const sections: ComponentDoc[] = [unfoldingRing, photoRing, processLineAbout];
