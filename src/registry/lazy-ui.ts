@@ -11,6 +11,7 @@ export const LooseThread = dynamic(() => import("./ui/loose-thread/loose-thread"
 export const PaperBlush = dynamic(() => import("./ui/paper-blush").then((m) => m.PaperBlush));
 export const WashDay = dynamic(() => import("./ui/wash-day").then((m) => m.WashDay));
 export const LongShadows = dynamic(() => import("./ui/long-shadows").then((m) => m.LongShadows));
+export const IslandUniverse = dynamic(() => import("./ui/island-universe").then((m) => m.IslandUniverse));
 export const LongExposure = dynamic(() => import("./ui/long-exposure").then((m) => m.LongExposure));
 export const Ghosted = dynamic(() => import("./ui/ghosted/ghosted").then((m) => m.Ghosted));
 export const Saturn = dynamic(() => import("./ui/saturn").then((m) => m.Saturn));

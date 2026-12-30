@@ -1310,6 +1310,30 @@ export function DarkSkySite() {
   );
 }
 
+// Island Universe: letters that take their time, like the galaxy. All in the centre, in the dark above it.
+export function LetterSite() {
+  return (
+    <div className="mx-auto flex h-full max-w-6xl flex-col items-center px-5 text-center sm:px-8">
+      <header className="flex w-full items-center justify-between py-6 text-[15px]">
+        <span className={`text-2xl ${serif}`}>Slowpost</span>
+        <span className="hidden gap-8 sm:flex">
+          <span>Write one</span>
+          <span>How long it takes</span>
+          <span>Paper</span>
+        </span>
+        <span>Sign in</span>
+      </header>
+      <h1 className={`mt-[min(6svh,3.5rem)] max-w-4xl text-[clamp(3rem,min(7.4vw,12svh),6.6rem)] leading-[0.95] tracking-[-0.025em] text-balance ${serif}`}>
+        Some things should take a while to arrive
+      </h1>
+      <p className="mt-5 max-w-md text-lg leading-snug text-balance">
+        Write a letter today. We post it on the day you choose, up to thirty years from now.
+      </p>
+      <span className="mt-6 rounded-full bg-[#f6f1e9] px-6 py-3 text-[15px] font-medium text-[#15120e]">Write a letter</span>
+    </div>
+  );
+}
+
 // Wash Day: a small shop for second-hand books. It keeps to the bare wall above the line.
 export function DogEaredSite() {
   return (

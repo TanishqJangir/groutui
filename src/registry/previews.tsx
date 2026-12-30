@@ -8,6 +8,7 @@ import {
   WashDay,
   LongShadows,
   LongExposure,
+  IslandUniverse,
   Ghosted,
   Saturn,
   RingFlyby,
@@ -129,6 +130,7 @@ import {
   WalletSite,
   WakeLampSite,
   DarkSkySite,
+  LetterSite,
   DogEaredSite,
   AroundTownSite,
   WoolSite,
@@ -582,6 +584,19 @@ export const previews: Record<string, ReactNode> = {
             ["light-dark(#ffffff, #0b0b0d)", "White, black"],
           ],
         },
+      }}
+    />
+  ),
+  "/background/space/island-universe": (
+    <Playground
+      of={IslandUniverse}
+      props={{ children: <DemoContent content={<LetterSite />} />, className: "min-h-dvh" }}
+      controls={{
+        height: { type: "range", value: 9, min: 5, max: 80, step: 1 },
+        tilt: { type: "range", value: -11, min: -45, max: 45, step: 1 },
+        distance: { type: "range", value: 1, min: 0.6, max: 2, step: 0.05 },
+        speed: { type: "range", value: 1, min: 0, max: 10, step: 0.5 },
+        brightness: { type: "range", value: 1, min: 0.4, max: 1.8, step: 0.1 },
       }}
     />
   ),
