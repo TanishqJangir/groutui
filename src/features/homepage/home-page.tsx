@@ -1,8 +1,8 @@
 import localFont from "next/font/local";
+import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
 import { MobileMenu } from "@/components/ui/site-nav";
 import { ContourSource } from "./components/contours";
-import { Footer } from "./components/footer";
 import styles from "./home-page.module.css";
 import { File } from "./sections/file";
 import { Hero } from "./sections/hero";
@@ -19,13 +19,13 @@ export function HomePage() {
     <div className={`${monaSans.className} ${styles.page} flex-1`}>
       <ContourSource />
       <SiteHeader className="mx-auto max-w-[1400px] px-5! sm:px-8! lg:px-12!" after={<MobileMenu />} />
-      <main>
+      <main className="pb-24 lg:pb-32">
         <Hero />
         <Inside />
         <File />
         <Start />
       </main>
-      <Footer />
+      <SiteFooter className="max-w-[1400px] px-5 sm:px-8 lg:px-12" />
     </div>
   );
 }

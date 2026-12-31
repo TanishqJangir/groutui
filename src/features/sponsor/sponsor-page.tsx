@@ -1,8 +1,8 @@
 import localFont from "next/font/local";
 import { Suspense } from "react";
+import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
 import { MobileMenu } from "@/components/ui/site-nav";
-import { Footer } from "@/features/homepage/components/footer";
 import { allGroups } from "@/registry";
 import { getSponsorship } from "./dodo";
 import { SponsorForm, Unpaid } from "./sponsor-form";
@@ -99,7 +99,7 @@ export async function SponsorPage() {
           </dl>
         </details>
       </main>
-      <Footer />
+      <SiteFooter className="max-w-[1400px] px-5 sm:px-8 lg:px-12" />
     </div>
   );
 }
