@@ -1,0 +1,59 @@
+/* The library dropdown in the sidebar. Still a real <select>; browsers that cannot style its list yet show their own. */
+@supports (appearance: base-select) {
+  .library-select,
+  .library-select::picker(select) { appearance: base-select; }
+
+  .library-select { display: flex; align-items: center; }
+
+  /* The chevron is an icon of ours. */
+  .library-select::picker-icon { display: none; }
+  .library-select:open { background: var(--accent); }
+  .library-select:open + svg { rotate: 180deg; }
+
+  .library-select::picker(select) {
+    width: anchor-size(width);
+    margin-block: 6px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: light-dark(#ffffff, #161618);
+    color: var(--foreground);
+    box-shadow: 0 12px 32px -8px rgb(0 0 0 / 0.35);
+    opacity: 0;
+    translate: 0 -6px;
+    transition: opacity 200ms var(--ease-snappy), translate 200ms var(--ease-snappy), display 200ms allow-discrete, overlay 200ms allow-discrete;
+  }
+  .library-select:open::picker(select) { opacity: 1; translate: 0; }
+  @starting-style {
+    .library-select:open::picker(select) { opacity: 0; translate: 0 -6px; }
+  }
+
+  .library-select option {
+    display: flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 0 8px;
+    border-radius: 8px;
+    background: none;
+    color: var(--muted-foreground);
+    cursor: pointer;
+    transition: background-color 120ms, color 120ms;
+  }
+  .library-select option:is(:hover, :focus-visible) { background: var(--accent); color: var(--foreground); outline: none; }
+  .library-select option:checked { color: var(--foreground); }
+
+  /* The tick, after the name. */
+  .library-select option::checkmark {
+    order: 1;
+    margin-left: auto;
+    width: 14px;
+    height: 14px;
+    content: "";
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .library-select::picker(select) { transition: none; }
+  }
+}

@@ -34,6 +34,17 @@ export function Sidebar({ libraries }: { libraries: SidebarLibrary[] }) {
   // Also when Next hides this page, so coming back shows the library of the open component.
   useEffect(() => () => setPicked(null), [pathname]);
 
+  // A library picked in the dropdown comes in section by section, from the top.
+  useEffect(() => {
+    if (!picked || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    [...nav.current!.children].forEach((section, i) =>
+      section.animate(
+        { opacity: [0, 1], translate: ["-14px", "0px"] },
+        { duration: 320, delay: Math.min(i, 8) * 35, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" },
+      ),
+    );
+  }, [picked]);
+
   // In a long library the current entry can sit below the fold.
   useEffect(() => {
     nav.current?.querySelector("[aria-current=page]")?.scrollIntoView({ block: "nearest" });
@@ -53,7 +64,7 @@ export function Sidebar({ libraries }: { libraries: SidebarLibrary[] }) {
             aria-label="Library"
             value={lib.title}
             onChange={(event) => setPicked(event.target.value)}
-            className="h-9 w-full cursor-pointer appearance-none rounded-lg bg-muted pr-9 pl-3 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground"
+            className="library-select h-9 w-full cursor-pointer appearance-none rounded-lg bg-muted pr-9 pl-3 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground"
           >
             {libraries.map(({ title }) => (
               <option key={title} className="bg-background text-foreground">
@@ -61,7 +72,7 @@ export function Sidebar({ libraries }: { libraries: SidebarLibrary[] }) {
               </option>
             ))}
           </select>
-          <Icon name="chevronDown" className="pointer-events-none absolute top-1/2 right-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
+          <Icon name="chevronDown" className="pointer-events-none absolute top-1/2 right-3 size-3.5 -translate-y-1/2 text-muted-foreground transition-[rotate] duration-200 ease-snappy" />
         </div>
         {/* The key starts each library at its top. */}
         <nav key={lib.title} ref={nav} aria-label={lib.title} className="min-h-0 flex-1 scroll-py-6 overflow-y-auto px-5 pb-6 [scrollbar-width:thin]">
