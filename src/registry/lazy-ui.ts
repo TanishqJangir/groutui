@@ -65,6 +65,7 @@ export const AsciiClouds = dynamic(() => import("./ui/ascii-clouds").then((m) =>
 export const KoiPond = dynamic(() => import("./ui/koi-pond").then((m) => m.KoiPond));
 export const SeaTrain = dynamic(() => import("./ui/sea-train").then((m) => m.SeaTrain));
 export const AsciiFlowTrail = dynamic(() => import("./ui/ascii-flow-trail").then((m) => m.AsciiFlowTrail));
+export const Misprint = dynamic(() => import("./ui/misprint").then((m) => m.Misprint));
 export const CardOrbit = dynamic(() => import("./ui/card-orbit").then((m) => m.CardOrbit));
 export const StretchableIdCard = dynamic(() => import("./ui/stretchable-id-card").then((m) => m.StretchableIdCard));
 export const ProjectShowcase = dynamic(() => import("./ui/project-showcase").then((m) => m.ProjectShowcase));

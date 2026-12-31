@@ -67,6 +67,7 @@ import { blueCurls } from "./metadata/background/painted/blue-curls";
 import { hilltopSunset } from "./metadata/background/painted/hilltop-sunset";
 import { redFringe } from "./metadata/background/painted/red-fringe";
 import { asciiFlowTrail } from "./metadata/component/effects/ascii-flow-trail";
+import { misprint } from "./metadata/component/effects/misprint";
 import { projectShowcase } from "./metadata/component/sections/project-showcase";
 import { cardOrbit } from "./metadata/component/elements/card-orbit";
 import { stretchableIdCard } from "./metadata/component/cards/stretchable-id-card";
@@ -108,6 +109,7 @@ export const registry: ComponentDoc[] = [
   asciiBanner,
   asciiClouds,
   asciiFlowTrail,
+  misprint,
   asciiCard,
   globeOrb,
   petals,

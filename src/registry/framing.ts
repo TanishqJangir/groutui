@@ -18,6 +18,7 @@ const framing: Record<string, Framing> = {
   "/component/banners/ascii-banner": { zoom: 1.12 },
   "/component/cards/ascii-card": { zoom: 1.5 },
   "/component/effects/ascii-flow-trail": { stroke: true },
+  "/component/effects/misprint": { zoom: 1.15, stroke: true },
   "/component/banners/ascii-clouds": { page: 640 },
   "/background/pixel-art/sea-train": { page: 1280 },
   "/background/pixel-art/koi-pond": { page: 1280 },

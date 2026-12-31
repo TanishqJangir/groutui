@@ -61,6 +61,7 @@ import {
   KoiPond,
   SeaTrain,
   AsciiFlowTrail,
+  Misprint,
   CardOrbit,
   StretchableIdCard,
   ProjectShowcase,
@@ -966,6 +967,23 @@ export const previews: Record<string, ReactNode> = {
         trailBlend: { type: "select", label: "Trail blend", value: "Screen", options: blends },
       }}
     />
+  ),
+  "/component/effects/misprint": (
+    <div className={center}>
+      <Playground
+        of={Misprint}
+        props={{
+          src: "/sample/portrait/white/itachi1.webp",
+          alt: "Itachi Uchiha pointing at the viewer in front of a wall of manga panels",
+          className: "aspect-[4/5] w-full max-w-sm rounded-2xl",
+        }}
+        controls={{
+          slip: { type: "range", min: 4, max: 60, value: 22 },
+          reach: { type: "range", min: 30, max: 240, step: 10, value: 90 },
+          dot: { type: "range", label: "Dot size", min: 3, max: 16, value: 5 },
+        }}
+      />
+    </div>
   ),
   "/component/cards/ascii-card": (
     <div className={center}>
