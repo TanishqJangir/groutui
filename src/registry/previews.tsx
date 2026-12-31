@@ -380,8 +380,6 @@ const aboutSocials = [
   },
 ];
 
-// core-me's three plans, for the preview only.
-const pricingPlans: PricingPlan[] = [
 // A made-up guide to country walks, for Hillside Footer.
 const walkLinks = Object.entries({
   Walks: ["Near you", "By train", "Half a day", "With a dog"],
@@ -397,6 +395,8 @@ const walkLogo = (
   </svg>
 );
 
+// core-me's three plans, for the preview only.
+const pricingPlans: PricingPlan[] = [
   {
     name: "Launch",
     description:
@@ -1355,6 +1355,21 @@ export const previews: Record<string, ReactNode> = {
       tools={TOOLS}
     />
   ),
+  "/section/footer/hillside-footer": (
+    <Playground
+      of={HillsideFooter}
+      props={{
+        brand: "meander",
+        logo: walkLogo,
+        tagline: "Quiet walks through open country, each a short train ride from home.",
+        columns: walkLinks,
+        socials: aboutSocials.map((social) => ({ ...social, href: "#" })),
+        note: "© 2026 Meander. Leave the gate as you found it.",
+        className: "min-h-dvh",
+      }}
+      controls={{ brand: { type: "text" } }}
+    />
+  ),
   "/component/sections/project-showcase": (
     <div className="mx-auto w-full max-w-4xl px-4 py-8 sm:px-8 sm:py-16">
       <Playground
@@ -1375,21 +1390,6 @@ export const previews: Record<string, ReactNode> = {
       <Playground
         of={BarChart}
         props={{ title: "Cups of coffee sold", views: cups }}
-  "/section/footer/hillside-footer": (
-    <Playground
-      of={HillsideFooter}
-      props={{
-        brand: "meander",
-        logo: walkLogo,
-        tagline: "Quiet walks through open country, each a short train ride from home.",
-        columns: walkLinks,
-        socials: aboutSocials.map((social) => ({ ...social, href: "#" })),
-        note: "© 2026 Meander. Leave the gate as you found it.",
-        className: "min-h-dvh",
-      }}
-      controls={{ brand: { type: "text" } }}
-    />
-  ),
         controls={{
           color: { type: "color", value: "#1f9a83" },
         }}
