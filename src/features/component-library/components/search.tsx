@@ -60,11 +60,11 @@ export function SearchButton() {
       onClick={() => setSearchOpen(true)}
       aria-label="Search"
       aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
-      className="flex size-9 items-center justify-center gap-2.5 rounded-lg text-sm text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground lg:mr-2 lg:w-56 lg:justify-start lg:bg-muted lg:px-3"
+      className="flex size-9 items-center justify-center gap-2.5 rounded-lg text-sm text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground lg:mr-2 lg:w-32 xl:w-56 lg:justify-start lg:bg-muted lg:px-3"
     >
       <Icon name="search" className="size-4" />
       <span className="max-lg:hidden">Search</span>
-      <kbd className="ml-auto font-sans text-xs max-lg:hidden">{isMac ? "⌘K" : "Ctrl K"}</kbd>
+      <kbd className="ml-auto font-sans text-xs max-xl:hidden">{isMac ? "⌘K" : "Ctrl K"}</kbd>
     </button>
   );
 }

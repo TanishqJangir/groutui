@@ -5,6 +5,7 @@ const icons = {
   chevronRight: "m9 18 6-6-6-6",
   arrowLeft: "M19 12H5m7 7-7-7 7-7",
   arrowRight: "M5 12h14m-7-7 7 7-7 7",
+  arrowUpRight: "M7 17 17 7M8 7h9v9",
   check: "M20 6 9 17l-5-5",
   copy: "M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2ZM4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2",
   search: "m21 21-4.3-4.3M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z",

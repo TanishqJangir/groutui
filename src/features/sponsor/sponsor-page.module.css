@@ -1,0 +1,21 @@
+/* The name fills its tile whatever its length: --em is how wide it is at a font size of 1. */
+.fit {
+  font-size: min(4.5rem, 96cqi / var(--em));
+}
+
+/* Says that the tile can be typed in, until it is. */
+.caret {
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret {
+    animation: none;
+  }
+}

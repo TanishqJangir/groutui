@@ -24,7 +24,7 @@ export function SiteHeader({ search, after, className = "" }: { search?: ReactNo
     <header className={`flex h-16 shrink-0 items-center justify-between gap-4 px-4 sm:px-6 ${className}`}>
       <div className="flex items-center gap-1">
         <HomeLink />
-        <SiteNav className="ml-6 hidden md:flex" />
+        <SiteNav className="ml-6 hidden lg:flex" />
       </div>
       <div className="flex items-center gap-1">
         {search}

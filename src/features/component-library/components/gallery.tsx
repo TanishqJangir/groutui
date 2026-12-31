@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { SponsorLink } from "@/components/ui/sponsor-link";
 import { componentHref, library, type LibraryKind } from "@/registry";
 import { newestFirst } from "../lib/previews";
 import { CategoryTabs } from "./category-tabs";
@@ -23,9 +24,12 @@ export function Gallery({ kind, category }: { kind: LibraryKind; category?: stri
 
   return (
     <main className="flex-1 pb-24">
-      <header className={`${gutters} pt-10 pb-5 lg:pt-14 lg:pb-7`}>
-        <h1 className={title}>{lib.title}</h1>
-        <p className="mt-3 max-w-[60ch] text-[17px] leading-relaxed text-pretty text-muted-foreground">{intro[kind]}</p>
+      <header className={`${gutters} flex gap-x-10 gap-y-6 pt-10 pb-5 max-md:flex-col md:items-end md:justify-between lg:pt-14 lg:pb-7`}>
+        <div>
+          <h1 className={title}>{lib.title}</h1>
+          <p className="mt-3 max-w-[60ch] text-[17px] leading-relaxed text-pretty text-muted-foreground">{intro[kind]}</p>
+        </div>
+        <SponsorLink className="shrink-0 md:max-w-88" />
       </header>
       <div className="sticky top-16 z-20 bg-background">
         <div className={`${gutters} flex items-center justify-between gap-8`}>
@@ -57,7 +61,7 @@ export function GallerySkeleton() {
     <div aria-busy="true" aria-label="Loading category" className={`${gutters} pt-10 lg:pt-14`}>
       <div className="h-[clamp(2.34rem,4.16vw,3.64rem)] w-56 rounded-md bg-muted" />
       <div className="mt-3 h-7 w-80 max-w-full rounded-md bg-muted" />
-      <div className="mt-24 grid gap-x-3 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-24 grid max-md:mt-54 gap-x-3 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
         <div className="aspect-[16/10] rounded-md bg-surface" />
         <div className="aspect-[16/10] rounded-md bg-surface" />
         <div className="aspect-[16/10] rounded-md bg-surface" />

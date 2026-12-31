@@ -12,6 +12,7 @@ const links = [
   { href: "/background", label: "Backgrounds" },
   { href: "/section", label: "Sections" },
   { href: "/landing-page", label: "Landing pages" },
+  { href: "/sponsor", label: "Sponsor" },
 ];
 
 // The site's main links, shared by the header and the homepage.
@@ -41,7 +42,7 @@ export function MobileMenu() {
   const id = useId();
   const menu = useRef<HTMLElement>(null);
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         popoverTarget={id}
@@ -63,7 +64,7 @@ export function MobileMenu() {
             {label}
           </Link>
         ))}
-        <CoffeeLink className="my-2 flex h-11 w-fit px-4" text="text-2xl" />
+        <CoffeeLink className="my-2 flex h-11 w-fit px-4 md:hidden" text="text-2xl" />
       </nav>
     </div>
   );

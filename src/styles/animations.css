@@ -18,3 +18,43 @@
 .rise {
   animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* The sponsors' names taking turns, letter by letter (components/ui/sponsor-names.tsx).
+   Both move the same way over the same distance, more than the box is high, so the two never overlap. */
+@keyframes letter-in {
+  from {
+    translate: 0 48px;
+  }
+}
+
+@keyframes letter-out {
+  to {
+    translate: 0 -48px;
+  }
+}
+
+[data-roll] > span {
+  display: inline-block;
+}
+
+[data-roll="away"] {
+  visibility: hidden;
+}
+
+[data-roll="in"] > span {
+  animation: letter-in 0.6s cubic-bezier(0.65, 0, 0.15, 1) calc(var(--letter) * 16ms) both;
+}
+
+[data-roll="out"] > span {
+  animation: letter-out 0.6s cubic-bezier(0.65, 0, 0.15, 1) calc(var(--letter) * 16ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-roll] > span {
+    animation: none !important;
+  }
+
+  [data-roll="out"] {
+    visibility: hidden;
+  }
+}
