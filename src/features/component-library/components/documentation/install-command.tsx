@@ -10,10 +10,11 @@ const commands: Record<PackageManager, string> = {
   yarn: "yarn add",
   bun: "bun add",
 };
+// Yarn 1 has no dlx, and newer ones refuse a package version for some time after it comes out, so Yarn gets npx.
 const runners: Record<PackageManager, string> = {
   pnpm: "pnpm dlx",
   npm: "npx",
-  yarn: "yarn dlx",
+  yarn: "npx",
   bun: "bunx",
 };
 const managers = Object.keys(commands) as PackageManager[];
