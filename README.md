@@ -1,40 +1,108 @@
-<a href="https://buymeacoffee.com/tanishqjangir"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="50"></a>
+<a href="https://groutui.com"><img src="src/app/opengraph-image.jpg" alt="Grout UI. React components people want to touch." width="100%"></a>
 
-If this project helped you, consider buying me a coffee.
+<p align="center">
+  Animated React components, backgrounds, sections and whole landing pages.<br>
+  Copy the code into your project and make it yours.
+</p>
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center">
+  <a href="https://groutui.com"><b>Website</b></a> ·
+  <a href="https://groutui.com/component">Components</a> ·
+  <a href="https://groutui.com/background">Backgrounds</a> ·
+  <a href="https://groutui.com/section">Sections</a> ·
+  <a href="https://groutui.com/landing-page">Landing pages</a>
+</p>
 
-## Getting Started
+<p align="center">
+  <a href="https://www.npmjs.com/package/groutui"><img src="https://img.shields.io/npm/v/groutui?label=groutui&color=6a4bb0" alt="The groutui package on npm"></a>
+</p>
 
-First, run the development server:
+## Add one to your project
+
+Pick something on [groutui.com](https://groutui.com), then run its command in your project's folder:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx groutui@latest add earthrise
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Package manager | Command |
+| --- | --- |
+| npm | `npx groutui@latest add earthrise` |
+| pnpm | `pnpm dlx groutui@latest add earthrise` |
+| bun | `bunx groutui@latest add earthrise` |
+| Yarn | `npx groutui@latest add earthrise` |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Then use it like any component you wrote yourself:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```tsx
+import { Earthrise } from "@/components/ui/earthrise";
 
-## Learn More
+export default function Page() {
+  return (
+    <Earthrise className="min-h-dvh px-6 pt-24 text-center">
+      <h1 className="text-7xl font-medium tracking-tight">
+        Your headline
+      </h1>
+    </Earthrise>
+  );
+}
+```
 
-To learn more about Next.js, take a look at the following resources:
+The command
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- puts the code in `components/ui` and the pictures it needs in `public`,
+- installs the packages it needs with the package manager your project already uses,
+- asks before it replaces a file you have changed.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+You need React and Tailwind CSS v4. Anything more is listed on the component's page. If you would rather not run a command, copy the code from the same page.
 
-## Deploy on Vercel
+## What is inside
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+<a href="https://groutui.com/background"><img src=".github/backgrounds.jpg" alt="Six of the backgrounds: Dawn Meadow, Earthrise, Glass Loop, Blossom Pond, Loose Thread and Star Falls" width="100%"></a>
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| | |
+| --- | --- |
+| [**Components**](https://groutui.com/component) | Banners, cards, charts, effects and 3D pieces you can turn and drag |
+| [**Backgrounds**](https://groutui.com/background) | Space, water, nature, glass, paper, pixel art and more |
+| [**Sections**](https://groutui.com/section) | Heroes, process sections and footers |
+| [**Landing pages**](https://groutui.com/landing-page) | Whole pages, ready for your own words |
+
+## Run the site locally
+
+```bash
+git clone https://github.com/TanishqJangir/groutui.git
+cd groutui
+npm install
+npm run dev
+```
+
+Open [localhost:3000](http://localhost:3000). No environment variables are needed: without the payment keys, only the sponsor checkout is off.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the site |
+| `npm run build` | Builds it for production |
+| `npm run lint` | Checks the code |
+| `npm test` | Runs the tests |
+
+### Where things are
+
+```
+src/registry/ui         the components themselves
+src/registry/metadata   what each one's page says about it
+src/registry/previews.tsx   the live demos
+src/features            the library, the homepage and the sponsor page
+cli                     the groutui command
+```
+
+The steps for adding a component are at the top of the list in [`src/registry/index.ts`](src/registry/index.ts).
+
+## License
+
+The code is under the [MIT license](LICENSE), for personal and commercial work alike. The pictures, characters and names in the demos are not part of it, so use your own.
+
+## Help out
+
+Found a bug, or have an idea? [Open an issue](https://github.com/TanishqJangir/groutui/issues).
+
+If Grout UI saved you some time, you can [buy me a coffee](https://buymeacoffee.com/tanishqjangir) or [sponsor it](https://groutui.com/sponsor).
