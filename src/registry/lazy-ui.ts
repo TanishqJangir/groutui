@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 // preview would download the code of all of them. Still rendered on the server.
 export const UnfoldingRing = dynamic(() => import("./ui/unfolding-ring").then((m) => m.UnfoldingRing));
 export const PhotoRing = dynamic(() => import("./ui/photo-ring").then((m) => m.PhotoRing));
+export const RopeGallery = dynamic(() => import("./ui/rope-gallery").then((m) => m.RopeGallery));
 export const ProcessLineAbout = dynamic(() => import("./ui/process-line-about").then((m) => m.ProcessLineAbout));
 export const LooseThread = dynamic(() => import("./ui/loose-thread/loose-thread").then((m) => m.LooseThread));
 export const PaperBlush = dynamic(() => import("./ui/paper-blush").then((m) => m.PaperBlush));

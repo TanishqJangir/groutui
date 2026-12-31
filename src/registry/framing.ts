@@ -95,6 +95,7 @@ const framing: Record<string, Framing> = {
   "/component/sections/project-stack": { page: 768 },
   "/component/sections/project-showcase": { page: 640 },
   "/section/hero/photo-ring": { page: 1280 },
+  "/section/hero/rope-gallery": { page: 1280 },
   "/section/hero/page-wheel-hero": { page: 1280 },
   "/section/process/process-line-about": { page: 1440, scroll: 900 },
   "/component/3d/ring-intro": { page: 1440 },

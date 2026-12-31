@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import {
   UnfoldingRing,
   PhotoRing,
+  RopeGallery,
   ProcessLineAbout,
   LooseThread,
   PaperBlush,
@@ -155,6 +156,7 @@ import { CARDS } from "./ui/hanabi/festival";
 import { DemoContent, DemoPage } from "./demo-content";
 import { Playground, type Control } from "./playground";
 import { arcWaveTeam } from "./arc-wave-team";
+import { ropeSections } from "./rope-gallery-photos";
 import { coffee, cups, flats, hours, letterReaders, loans, rooms } from "./chart-data";
 import { allDocs, componentHref } from "@/registry";
 
@@ -1273,6 +1275,16 @@ export const previews: Record<string, ReactNode> = {
     />
   ),
   "/section/hero/page-wheel-hero": <PageWheelHeroDemo />,
+  "/section/hero/rope-gallery": (
+    <Playground
+      of={RopeGallery}
+      props={{ brand: "Pegged", sections: ropeSections }}
+      controls={{
+        brand: { type: "text" },
+        speed: { type: "range", min: -4, max: 4, step: 0.25, value: 1 },
+      }}
+    />
+  ),
   "/section/process/process-line-about": (
     <ProcessLineAbout
       name="Luffy"
