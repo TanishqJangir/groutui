@@ -10,6 +10,7 @@ export const ProcessLineAbout = dynamic(() => import("./ui/process-line-about").
 export const LooseThread = dynamic(() => import("./ui/loose-thread/loose-thread").then((m) => m.LooseThread));
 export const PaperBlush = dynamic(() => import("./ui/paper-blush").then((m) => m.PaperBlush));
 export const WashDay = dynamic(() => import("./ui/wash-day").then((m) => m.WashDay));
+export const TurningTiles = dynamic(() => import("./ui/turning-tiles").then((m) => m.TurningTiles));
 export const LongShadows = dynamic(() => import("./ui/long-shadows").then((m) => m.LongShadows));
 export const IslandUniverse = dynamic(() => import("./ui/island-universe").then((m) => m.IslandUniverse));
 export const LongShot = dynamic(() => import("./ui/long-shot").then((m) => m.LongShot));

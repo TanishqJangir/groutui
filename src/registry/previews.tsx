@@ -7,6 +7,7 @@ import {
   PaperBlush,
   WashDay,
   LongShadows,
+  TurningTiles,
   LongExposure,
   IslandUniverse,
   LongShot,
@@ -45,8 +46,8 @@ import {
   ChromeRibbons,
   GlassBlocks,
   Ferrofluid,
-  UnderTheGinkgo,
   StillWater,
+  UnderTheGinkgo,
   DeepCurrent,
   Jellyfish,
   PixelWeather,
@@ -146,6 +147,7 @@ import {
   DogEaredSite,
   AroundTownSite,
   WoolSite,
+  CustardSite,
 } from "./background-sites";
 import { TOOLS } from "./about-tools";
 import { PricingCards, type PricingPlan } from "./ui/pricing-cards";
@@ -600,6 +602,32 @@ export const previews: Record<string, ReactNode> = {
     <LooseThread className="min-h-dvh">
       <DemoContent content={<MendingSite />} />
     </LooseThread>
+  ),
+  "/background/patterns/turning-tiles": (
+    <Playground
+      of={TurningTiles}
+      props={{ children: <DemoContent content={<CustardSite />} />, colors: ["#f3f5f4", "light-dark(#0e4a3e, #f3b72f)", "#e9532f"], className: "min-h-dvh" }}
+      controls={{
+        ground: {
+          type: "select",
+          value: "light-dark(#f3b72f, #0e4a3e)",
+          options: [
+            ["light-dark(#f3b72f, #0e4a3e)", "Mustard, bottle"],
+            ["light-dark(#a9c9f1, #1d3557)", "Sky, navy"],
+            ["light-dark(#f2b8a8, #5a2230)", "Blush, wine"],
+          ],
+        },
+        colors: {
+          type: "colors",
+          palettes: [
+            { name: "Kitchen", colors: ["#f3f5f4", "light-dark(#0e4a3e, #f3b72f)", "#e9532f"] },
+            { name: "Porcelain", colors: ["#f3f5f4", "#f3f5f4", "#f3f5f4"] },
+            { name: "Harbour", colors: ["#f3f5f4", "#14171a", "#e9532f"] },
+          ],
+        },
+        size: { type: "range", value: 104, min: 48, max: 180 },
+      }}
+    />
   ),
   "/background/city/long-shadows": (
     <Playground
