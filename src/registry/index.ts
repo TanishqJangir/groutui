@@ -94,6 +94,7 @@ import { reelSlider } from "./metadata/component/3d/reel-slider";
 import { ringIntro } from "./metadata/component/3d/ring-intro";
 import { dealWheel } from "./metadata/component/3d/deal-wheel";
 import { pageWheel } from "./metadata/component/3d/page-wheel";
+import { pictureFloor } from "./metadata/component/3d/picture-floor";
 import { hanabi } from "./metadata/landing-page/immersive/hanabi";
 import { nanairo } from "./metadata/landing-page/immersive/nanairo";
 import type { ComponentDoc } from "./types";
@@ -136,6 +137,7 @@ export const registry: ComponentDoc[] = [
   ringIntro,
   dealWheel,
   pageWheel,
+  pictureFloor,
   projectShowcase,
 ];
 

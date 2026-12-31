@@ -99,6 +99,7 @@ const framing: Record<string, Framing> = {
   "/section/process/process-line-about": { page: 1440, scroll: 900 },
   "/component/3d/ring-intro": { page: 1440 },
   "/component/3d/deal-wheel": { page: 1440 },
+  "/component/3d/picture-floor": { page: 1200, stroke: true },
   "/landing-page/immersive/hanabi": { page: 1440 },
   "/landing-page/immersive/nanairo": { page: 1440 },
 };

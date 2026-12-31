@@ -62,6 +62,7 @@ import {
   KoiPond,
   SeaTrain,
   AsciiFlowTrail,
+  PictureFloor,
   Misprint,
   CardOrbit,
   StretchableIdCard,
@@ -456,6 +457,33 @@ const percent: Control = { type: "range", min: 0, max: 100 };
 const blends: [string, string][] = ["Normal", "Add", "Screen", "Multiply", "Difference"].map((name) => [name, name]);
 
 const center = "flex min-h-dvh w-full items-center justify-center p-6 sm:p-12";
+
+const floorPictures = [
+  ["red/luffy1", "Luffy holding his straw hat"],
+  ["blue/kilua1", "Killua in the snow"],
+  ["orange/naruto1", "Naruto looking up at the sky"],
+  ["black/mikey1", "Mikey looking over his shoulder"],
+  ["yellow/zenetsu2", "Zenitsu in front of yellow flames"],
+  ["purple/reading1", "Someone in a chair behind an open book"],
+  ["white/garp1", "Garp in his white coat"],
+  ["red/goku1", "Goku in black on red"],
+  ["blue/myst1", "Muichiro on teal"],
+  ["orange/rengoku1", "Rengoku in front of a fire"],
+  ["green/reading1", "Someone reading on a green hill"],
+  ["white/itachi1", "Itachi pointing at the viewer"],
+  ["red/madara1", "Madara under a red moon"],
+  ["pink/shanks1", "Shanks resting in a storm"],
+  ["brown/luffy2", "Luffy grinning under his hat"],
+  ["blue/hells-paradise1", "A swordsman in a misty field"],
+  ["orange/sanji1", "Sanji among orange clouds"],
+  ["white/nagi1", "Nagi in black and white"],
+  ["red/yurichi1", "Yoriichi in a red coat"],
+  ["grey/akaza1", "Akaza in profile"],
+  ["orange/dog1", "Ichigo with folded arms"],
+  ["black/kakushibo1", "Kokushibo in the dark"],
+  ["yellow/zenetsu1", "Zenitsu gripping his sword"],
+  ["white/igris1", "Igris in black armour"],
+].map(([name, alt]) => ({ src: `/sample/portrait/${name}.webp`, alt }));
 
 const inks = [
   { name: "Paintbox", colors: ["#2457ff", "#00b981", "#ff2e88", "#ff8a1f"] },
@@ -1114,6 +1142,18 @@ export const previews: Record<string, ReactNode> = {
     </div>
   ),
   "/component/3d/page-wheel": <PageWheelDemo />,
+  "/component/3d/picture-floor": (
+    <Playground
+      of={PictureFloor}
+      props={{ images: floorPictures, className: "h-dvh" }}
+      controls={{
+        images: { type: "items", min: 1 },
+        speed: { type: "range", min: 0, max: 120, value: 22 },
+        size: { type: "range", min: 90, max: 260, step: 10, value: 150 },
+        swell: { type: "range", min: 0, max: 1, step: 0.05, value: 0.3 },
+      }}
+    />
+  ),
   "/landing-page/immersive/hanabi": <Hanabi />,
   "/landing-page/immersive/nanairo": <Nanairo />,
   "/component/elements/card-orbit": (

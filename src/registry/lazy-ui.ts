@@ -88,6 +88,7 @@ export const ReelSlider = dynamic(() => import("./ui/reel-slider").then((m) => m
 export const RingIntro = dynamic(() => import("./ui/ring-intro").then((m) => m.RingIntro));
 export const DealWheel = dynamic(() => import("./ui/deal-wheel").then((m) => m.DealWheel));
 export const PageWheelDemo = dynamic(() => import("./page-wheel-demo").then((m) => m.PageWheelDemo));
+export const PictureFloor = dynamic(() => import("./ui/picture-floor").then((m) => m.PictureFloor));
 export const PageWheelHeroDemo = dynamic(() => import("./page-wheel-demo").then((m) => m.PageWheelHeroDemo));
 export const Hanabi = dynamic(() => import("./ui/hanabi/hanabi").then((m) => m.Hanabi));
 export const Nanairo = dynamic(() => import("./ui/nanairo/nanairo").then((m) => m.Nanairo));
