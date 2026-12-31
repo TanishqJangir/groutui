@@ -557,6 +557,12 @@
     "themed": false,
     "clip": true
   },
+  "/section/footer/pool-footer": {
+    "v": "6ed139a88c",
+    "added": "2026-12-31T15:11:28.632Z",
+    "themed": true,
+    "clip": true
+  },
   "/section/hero/page-wheel-hero": {
     "v": "92576dd1",
     "added": "2026-12-30T21:37:15+05:30",

@@ -5,6 +5,7 @@ import {
   RopeGallery,
   ProcessLineAbout,
   HillsideFooter,
+  PoolFooter,
   LooseThread,
   PaperBlush,
   WashDay,
@@ -391,6 +392,11 @@ const walkLinks = Object.entries({
   Meander: ["About", "Our wardens", "Jobs", "Press"],
   "Small print": ["Privacy", "Terms", "Safety"],
 }).map(([title, labels]) => ({ title, links: labels.map((label) => ({ label, href: "#" })) }));
+
+const lidoLinks = [
+  ["Opening times", "Prices", "Getting here", "Café"],
+  ["Lane swimming", "Lessons", "Sauna", "Contact"],
+].map((labels) => labels.map((label) => ({ label, href: "#" })));
 
 const walkLogo = (
   <svg viewBox="0 0 28 28" aria-hidden="true" className="size-7">
@@ -1401,6 +1407,18 @@ export const previews: Record<string, ReactNode> = {
         className: "min-h-dvh",
       }}
       controls={{ brand: { type: "text" } }}
+    />
+  ),
+  "/section/footer/pool-footer": (
+    <Playground
+      of={PoolFooter}
+      props={{
+        name: "The Lido",
+        tagline: "Open-air swimming, heated all year round.",
+        columns: lidoLinks,
+        className: "min-h-dvh",
+      }}
+      controls={{ name: { type: "text" } }}
     />
   ),
   "/component/sections/project-showcase": (
