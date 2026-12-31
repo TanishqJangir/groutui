@@ -1,22 +1,14 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
-import { CategoryGallery, GallerySkeleton } from "@/features/component-library";
+import { categoryMetadata, CategoryGallery, GallerySkeleton } from "@/features/component-library";
 import { library } from "@/registry";
 
-const { groups, title } = library("component");
+const { groups } = library("component");
 
 export function generateStaticParams() {
   return groups.map(({ slug }) => ({ category: slug }));
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/component/[category]">): Promise<Metadata> {
-  const { category } = await params;
-  const group = groups.find(({ slug }) => slug === category);
-  if (!group) return {};
-  return { title: `${group.name} ${title.toLowerCase()} - Grout UI`, description: group.description };
-}
+export const generateMetadata = ({ params }: PageProps<"/component/[category]">) => categoryMetadata("component", params);
 
 export default function ComponentCategoryPage({
   params,

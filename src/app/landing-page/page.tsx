@@ -1,10 +1,6 @@
-import type { Metadata } from "next";
-import { Gallery } from "@/features/component-library";
+import { Gallery, libraryMetadata } from "@/features/component-library";
 
-export const metadata: Metadata = {
-  title: "Landing pages - Grout UI",
-  description: "Full landing pages available in Grout UI.",
-};
+export const metadata = libraryMetadata("landing page");
 
 export default function LandingPageIndexPage() {
   return <Gallery kind="landing page" />;

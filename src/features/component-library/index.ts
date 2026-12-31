@@ -3,4 +3,5 @@
 export { ComponentDocView } from "./components/component-doc";
 export { CategoryGallery, Gallery, GallerySkeleton } from "./components/gallery";
 export { Shell } from "./components/shell";
+export { categoryMetadata, docMetadata, libraryMetadata } from "./lib/seo";
 export { WorkspaceSkeleton } from "./components/workspace";

@@ -1,10 +1,6 @@
-import type { Metadata } from "next";
-import { Gallery } from "@/features/component-library";
+import { Gallery, libraryMetadata } from "@/features/component-library";
 
-export const metadata: Metadata = {
-  title: "Backgrounds - Grout UI",
-  description: "Living backgrounds available in Grout UI.",
-};
+export const metadata = libraryMetadata("background");
 
 export default function BackgroundIndexPage() {
   return <Gallery kind="background" />;

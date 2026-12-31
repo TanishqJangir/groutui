@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ComponentDocView, WorkspaceSkeleton } from "@/features/component-library";
-import { getComponentDoc, library } from "@/registry";
+import { ComponentDocView, docMetadata, WorkspaceSkeleton } from "@/features/component-library";
+import { library } from "@/registry";
 
 export function generateStaticParams() {
   return library("background").groups.flatMap((group) =>
@@ -9,14 +8,7 @@ export function generateStaticParams() {
   );
 }
 
-export async function generateMetadata({
-  params,
-}: PageProps<"/background/[category]/[slug]">): Promise<Metadata> {
-  const { category, slug } = await params;
-  const doc = getComponentDoc(`/background/${category}/${slug}`);
-  if (!doc) return {};
-  return { title: `${doc.name} - Grout UI`, description: doc.description };
-}
+export const generateMetadata = ({ params }: PageProps<"/background/[category]/[slug]">) => docMetadata("background", params);
 
 export default function BackgroundDocPage({ params }: PageProps<"/background/[category]/[slug]">) {
   // The param is read inside Suspense so every doc shares one prefetched shell.

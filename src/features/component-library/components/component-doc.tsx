@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/ui/json-ld";
 import { componentHref, getComponentDoc, groupOf, library, type LibraryKind } from "@/registry";
 import { documentedProps, readAssets, readComponentSource } from "../lib/component-source";
+import { docJsonLd } from "../lib/seo";
 import { About } from "./documentation/about";
 import { Files } from "./documentation/files";
 import { Install } from "./documentation/install";
@@ -26,6 +28,7 @@ export async function ComponentDocView({
 
   return (
     <main className="flex-1">
+      <JsonLd data={docJsonLd(kind, doc)} />
       <Workspace
         doc={{
           href: componentHref(doc),

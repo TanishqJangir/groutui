@@ -1,10 +1,6 @@
-import type { Metadata } from "next";
-import { Gallery } from "@/features/component-library";
+import { Gallery, libraryMetadata } from "@/features/component-library";
 
-export const metadata: Metadata = {
-  title: "Components - Grout UI",
-  description: "All the components available in Grout UI.",
-};
+export const metadata = libraryMetadata("component");
 
 export default function ComponentIndexPage() {
   return <Gallery kind="component" />;

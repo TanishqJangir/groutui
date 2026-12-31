@@ -76,7 +76,12 @@ export function DocsPanel({ name, sections }: { name: string; sections: Record<T
           aria-labelledby={`tab-${tab}`}
           className="min-h-0 flex-1 overflow-y-auto px-6 pt-4 pb-6"
         >
-          {sections[tab]}
+          {/* All of them are in the page, for crawlers that run no JavaScript. Not the code, which is long. */}
+          {docTabs.map(({ id }) => (
+            <div key={id} hidden={id !== tab}>
+              {(id === tab || id !== "component") && sections[id]}
+            </div>
+          ))}
         </div>
       </div>
     </aside>

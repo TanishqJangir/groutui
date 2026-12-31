@@ -1,19 +1,14 @@
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/ui/json-ld";
 import { SponsorLink } from "@/components/ui/sponsor-link";
 import { componentHref, library, type LibraryKind } from "@/registry";
 import { newestFirst } from "../lib/previews";
+import { breadcrumbs, intro } from "../lib/seo";
 import { CategoryTabs } from "./category-tabs";
 import { Tile } from "./tile";
 
 const gutters = "mx-auto w-full max-w-[1920px] px-5 sm:px-8 lg:px-10";
 const title = "text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.04] font-[540] tracking-[-0.04em] text-balance";
-
-const intro: Record<LibraryKind, string> = {
-  component: "Cards, charts, banners and small effects, with their motion built in.",
-  background: "Moving scenes to put behind your words.",
-  section: "One full band of a page, such as the hero.",
-  "landing page": "Whole pages, from the first screen to the footer.",
-};
 
 // A library, or one category of it.
 export function Gallery({ kind, category }: { kind: LibraryKind; category?: string }) {
@@ -24,6 +19,7 @@ export function Gallery({ kind, category }: { kind: LibraryKind; category?: stri
 
   return (
     <main className="flex-1 pb-24">
+      {group && <JsonLd data={breadcrumbs(kind, group)} />}
       <header className={`${gutters} flex gap-x-10 gap-y-6 pt-10 pb-5 max-md:flex-col md:items-end md:justify-between lg:pt-14 lg:pb-7`}>
         <div>
           <h1 className={title}>{lib.title}</h1>

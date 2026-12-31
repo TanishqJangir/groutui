@@ -11,8 +11,10 @@ export const metadata: Metadata = {
   title: "Grout UI",
   description: "React components to copy and make your own.",
   applicationName: "Grout UI",
+  // "./" is the address of whichever page is open.
+  alternates: { canonical: "./" },
   // Each page fills in its own title and description. The picture is opengraph-image.jpg.
-  openGraph: { siteName: "Grout UI", type: "website" },
+  openGraph: { siteName: "Grout UI", type: "website", url: "./" },
   twitter: { card: "summary_large_image" },
 };
 
