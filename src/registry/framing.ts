@@ -28,6 +28,7 @@ const framing: Record<string, Framing> = {
   "/background/painted/wash-day": { page: 1280 },
   "/background/patterns/turning-tiles": { page: 1280 },
   "/background/patterns/folding-fans": { page: 1280 },
+  "/background/patterns/combed-marble": { page: 1280 },
   "/background/city/long-shadows": { page: 1280 },
   "/background/paper/paper-blush": { page: 1280 },
   "/background/painted/ghost-meadow": { page: 1280 },

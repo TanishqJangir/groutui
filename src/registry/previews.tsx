@@ -11,6 +11,7 @@ import {
   LongShadows,
   TurningTiles,
   FoldingFans,
+  CombedMarble,
   LongExposure,
   IslandUniverse,
   LongShot,
@@ -152,6 +153,7 @@ import {
   WoolSite,
   CustardSite,
   TablaoSite,
+  NotebookSite,
 } from "./background-sites";
 import { TOOLS } from "./about-tools";
 import { PricingCards, type PricingPlan } from "./ui/pricing-cards";
@@ -507,6 +509,13 @@ const floorPictures = [
   ["white/igris1", "Igris in black armour"],
 ].map(([name, alt]) => ({ src: `/sample/portrait/${name}.webp`, alt }));
 
+// Combed Marble.
+const marbles = [
+  { name: "Endpaper", colors: ["light-dark(#1d3fae, #10225f)", "light-dark(#f6f1e7, #e9dfcf)", "light-dark(#8db9ec, #2f62d0)", "#f0705a", "light-dark(#131b3d, #070b1e)"] },
+  { name: "Sorbet", colors: ["light-dark(#f7b6c8, #7a2350)", "light-dark(#fff6ee, #f6d9dc)", "light-dark(#ffd08a, #c9612f)", "#e4476b", "light-dark(#4b8f86, #0f3a3c)"] },
+  { name: "Malachite", colors: ["light-dark(#17755a, #0b3b30)", "light-dark(#eef6ea, #cfe6d2)", "light-dark(#86cfa4, #1f8a66)", "#e8b93c", "light-dark(#0b322b, #041814)"] },
+];
+
 const inks = [
   { name: "Paintbox", colors: ["#2457ff", "#00b981", "#ff2e88", "#ff8a1f"] },
   { name: "Lagoon", colors: ["#0a5cff", "#00c2d1", "#12b76a", "#7a5cff"] },
@@ -605,6 +614,17 @@ export const previews: Record<string, ReactNode> = {
     <LooseThread className="min-h-dvh">
       <DemoContent content={<MendingSite />} />
     </LooseThread>
+  ),
+  "/background/patterns/combed-marble": (
+    <Playground
+      of={CombedMarble}
+      props={{ children: <DemoContent content={<NotebookSite />} />, colors: marbles[0].colors, className: "min-h-dvh" }}
+      controls={{
+        colors: { type: "colors", palettes: marbles },
+        size: { type: "range", value: 64, min: 30, max: 140 },
+        speed: { type: "range", value: 1, min: 0, max: 3, step: 0.1 },
+      }}
+    />
   ),
   "/background/patterns/folding-fans": (
     <Playground

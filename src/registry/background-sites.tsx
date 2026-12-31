@@ -1499,6 +1499,24 @@ export function WoolSite() {
   );
 }
 
+// Combed Marble: a maker of notebooks. The words are on a label, as on the cover of one.
+export function NotebookSite() {
+  return (
+    <div className="grid h-full place-items-center px-5">
+      <div className="w-full max-w-xl bg-[light-dark(#fffdf8,#0b1026)] p-2.5 text-center text-[light-dark(#131b3d,#f3ecdf)] shadow-[0_18px_50px_-12px_rgb(7_11_30/0.55)]">
+        <div className="flex flex-col items-center border border-current/35 px-6 py-[min(7svh,3.5rem)]">
+          <span className="text-lg font-semibold tracking-tight">Quire</span>
+          <h1 className="mt-5 text-[clamp(2.5rem,min(5.6vw,9svh),4.4rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance">
+            Too nice to write in
+          </h1>
+          <p className="mt-5 max-w-sm text-lg leading-snug text-balance">Write in it anyway. Notebooks sewn by hand, with paper we marble ourselves.</p>
+          <span className={`mt-7 rounded-full px-6 py-3 text-[15px] font-medium ${solid}`}>Pick a cover</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 // Folding Fans: a flamenco night. The words keep to the middle, on the blank fans.
 export function TablaoSite() {
   return (

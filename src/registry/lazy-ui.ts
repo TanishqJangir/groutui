@@ -14,6 +14,7 @@ export const PaperBlush = dynamic(() => import("./ui/paper-blush").then((m) => m
 export const WashDay = dynamic(() => import("./ui/wash-day").then((m) => m.WashDay));
 export const TurningTiles = dynamic(() => import("./ui/turning-tiles").then((m) => m.TurningTiles));
 export const FoldingFans = dynamic(() => import("./ui/folding-fans").then((m) => m.FoldingFans));
+export const CombedMarble = dynamic(() => import("./ui/combed-marble").then((m) => m.CombedMarble));
 export const LongShadows = dynamic(() => import("./ui/long-shadows").then((m) => m.LongShadows));
 export const IslandUniverse = dynamic(() => import("./ui/island-universe").then((m) => m.IslandUniverse));
 export const LongShot = dynamic(() => import("./ui/long-shot").then((m) => m.LongShot));
