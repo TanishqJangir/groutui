@@ -40,15 +40,14 @@ const PALETTES = [
   ["#1a3037", "#2c7a73", "#ecb55a", "#ffe196", "#eecf92"], // bright spells
   ["#2b1a20", "#a9362a", "#f3923b", "#ffe195", "#f1b871"], // sunset
   ["#151c2f", "#325071", "#e17a65", "#ffdaa3", "#c88872"], // dusk
-  ["#22303f", "#5d7f9b", "#b4cbd8", "#ffffff", "#dde7ec"], // snow
 ];
 
-const ICONS = ["sun", "drop", "moon", "cloud", "flake"] as const;
+const ICONS = ["sun", "drop", "moon"] as const;
 type Icon = (typeof ICONS)[number];
 type Hour = { temp: number; sky: string; icon: Icon; palette: number };
 const at = (temp: number, sky: string, icon: Icon, palette: number): Hour => ({ temp, sky, icon, palette });
 
-// The day shown without a `location`.
+// The day on the card, from midnight on. Made up: write your own here.
 const HOURS: Hour[] = [
   at(7, "Clear night", "moon", 0),
   at(7, "Clear night", "moon", 0),
@@ -79,7 +78,7 @@ const HOURS: Hour[] = [
 const hourName = (h: number) => (h === 0 ? "12 am" : h === 12 ? "Noon" : `${h % 12} ${h < 12 ? "am" : "pm"}`);
 
 // What the scene looks like at an hour; the hours between are blended.
-const LOOK = ["top", "low", "puff", "hi", "storm", "rain", "stars", "mist", "lit", "snow", "rock", "land", "birds", "thunder", "flakes", "veil"] as const;
+const LOOK = ["top", "low", "puff", "hi", "storm", "rain", "stars", "mist", "lit", "snow", "rock", "land", "birds", "thunder"] as const;
 type Look = Record<(typeof LOOK)[number], number>;
 const NIGHT = [0.3, 1.2, 0, 1, 0, 0, 1, 0, 1, 1.9, 0.35, 0.2, 0];
 const LOOKS: [hour: number, ...values: number[]][] = [
@@ -102,123 +101,11 @@ const LOOKS: [hour: number, ...values: number[]][] = [
   [24, ...NIGHT],
 ];
 
-function lookAt(looks: typeof LOOKS, hour: number): Look {
-  const next = max(1, looks.findIndex(([h]) => h >= hour));
-  const [a, b] = [looks[next - 1], looks[next]];
+function lookAt(hour: number): Look {
+  const next = max(1, LOOKS.findIndex(([h]) => h >= hour));
+  const [a, b] = [LOOKS[next - 1], LOOKS[next]];
   const t = clamp((hour - a[0]) / (b[0] - a[0]));
   return Object.fromEntries(LOOK.map((key, i) => [key, mix(a[i + 1] ?? 0, b[i + 1] ?? 0, t)])) as Look;
-}
-
-type Day = {
-  hours: Hour[];
-  looks: Look[];
-  // The same moment on the sample day, whose sun rises at 6 am and sets at 8 pm.
-  solar: (hour: number) => number;
-  // False while there is no weather to show yet.
-  known: boolean;
-};
-
-const SAMPLE: Day = { hours: HOURS, looks: HOURS.map((_, h) => lookAt(LOOKS, h)), solar: (h) => h, known: true };
-
-// The sample day without its storm.
-const CLEAR = LOOKS.filter(([h]) => h < 13 || h > 17);
-
-const blankDay = (message: string): Day => ({
-  hours: HOURS.map(() => at(0, message, "sun", 5)),
-  looks: HOURS.map(() => lookAt(CLEAR, 12)),
-  // The sun clear of the message.
-  solar: () => 14,
-  known: false,
-});
-const LOADING = blankDay("Loading…");
-
-// WMO weather codes: https://open-meteo.com/en/docs
-const NAMES: Record<number, string> = {
-  2: "Partly cloudy", 3: "Overcast", 45: "Fog", 48: "Freezing fog",
-  51: "Light drizzle", 53: "Drizzle", 55: "Heavy drizzle", 56: "Icy drizzle", 57: "Icy drizzle",
-  61: "Light rain", 63: "Rain", 65: "Heavy rain", 66: "Freezing rain", 67: "Freezing rain",
-  71: "Light snow", 73: "Snow", 75: "Heavy snow", 77: "Snow grains",
-  80: "Light showers", 81: "Showers", 82: "Heavy showers", 85: "Snow showers", 86: "Heavy snow",
-  95: "Thunderstorm", 96: "Thunder and hail", 99: "Thunder and hail",
-};
-const isSnow = (code: number) => (code >= 71 && code <= 77) || code === 85 || code === 86;
-const isWet = (code: number) => code >= 51 && !isSnow(code);
-
-function under(code: number, look: Look, dark: boolean): Look {
-  if (code === 0) return { ...look, puff: look.puff * 0.35 };
-  if (code === 1) return { ...look, puff: look.puff * 0.7 };
-  if (code === 2) return dark ? { ...look, puff: 0.7, hi: 1.7, stars: 0.6 } : look;
-  const grey = { ...look, stars: 0, birds: 0, puff: 0, veil: 1, snow: min(look.snow, 1.5) };
-  if (code === 3) return { ...grey, puff: dark ? 0 : 0.6, hi: 2.2, storm: 0.8 };
-  if (code < 50) return { ...grey, storm: 0.55, mist: dark ? 0.35 : 1 };
-  if (isSnow(code)) return { ...grey, storm: 0.85, snow: dark ? 1.9 : 2.7, flakes: code === 75 || code === 86 ? 1 : code === 73 || code === 85 ? 0.65 : 0.35 };
-  if (code >= 95) return { ...grey, storm: 1, rain: 1, thunder: 1 };
-  if (code < 60) return { ...grey, storm: 0.9, rain: 0.25 };
-  return { ...grey, storm: 1, rain: [65, 67, 82].includes(code) ? 1 : [63, 81].includes(code) ? 0.7 : 0.4 };
-}
-
-const toHours = (iso: string) => Number(iso.slice(11, 13)) + Number(iso.slice(14, 16)) / 60;
-const clockTime = (iso: string) => {
-  const h = Number(iso.slice(11, 13));
-  return `${h % 12 || 12}:${iso.slice(14, 16)} ${h < 12 ? "am" : "pm"}`;
-};
-
-function makeDay(temps: number[], codes: number[], daylight: number[], sunrise: string, sunset: string): Day {
-  const rise = clamp(toHours(sunrise), 1.5, 11.5);
-  const set = clamp(toHours(sunset), 12.5, 22.5);
-  // Near the poles there may be no sunrise or sunset at all.
-  const polar = sunrise.slice(0, 10) !== sunset.slice(0, 10) || sunrise === sunset;
-  const marks: Point[] = !polar
-    ? [[0, 0], [rise - 1, 5], [rise, 6], [set, 20], [set + 1, 21], [24, 24]]
-    : daylight[12]
-      ? [[0, 7], [24, 19]]
-      : [[0, 0], [11.9, 5], [12, 21], [24, 24]];
-  const solar = (hour: number) => heightAt(marks, hour);
-
-  const hours = temps.map((degrees, h): Hour => {
-    const code = codes[h];
-    const s = solar(h);
-    const dark = s < 5.5 || s > 20.5;
-    const fair = code <= 2;
-    let sky = NAMES[code] ?? (dark ? (code ? "Mostly clear" : "Clear night") : code ? "Mostly sunny" : "Sunny");
-    if (fair && !polar && h === round(toHours(sunrise))) sky = `Sunrise ${clockTime(sunrise)}`;
-    if (fair && !polar && h === round(toHours(sunset))) sky = `Sunset ${clockTime(sunset)}`;
-    const icon = isSnow(code) ? "flake" : isWet(code) ? "drop" : !fair ? "cloud" : dark ? "moon" : "sun";
-    const byTime = s < 6.5 ? 1 : s < 7.5 ? 2 : s < 8.5 ? 3 : s < 10.5 ? 4 : s < 17 ? 5 : s < 18.5 ? 9 : s < 19.5 ? 10 : 11;
-    const low = s < 7.5 || s > 18.5;
-    const palette = dark ? 0 : isSnow(code) ? 12 : code >= 60 ? 7 : isWet(code) ? 8 : !fair && !low ? 6 : byTime;
-    // `|| 0` turns -0 into 0.
-    return at(round(degrees) || 0, sky, icon, palette);
-  });
-  const looks = hours.map((_, h) => {
-    const s = solar(h);
-    return under(codes[h], lookAt(CLEAR, s), s < 5.5 || s > 20.5);
-  });
-  return { hours, looks, solar, known: true };
-}
-
-type Report = { place: string; hour: number; day: Day };
-
-async function readWeather(location: string, signal: AbortSignal): Promise<Report | null> {
-  const read = async (url: string) => {
-    const reply = await fetch(url, { signal });
-    if (!reply.ok) throw new Error(`Open-Meteo answered ${reply.status}`);
-    return reply.json();
-  };
-  const found = await read(`https://geocoding-api.open-meteo.com/v1/search?count=1&name=${encodeURIComponent(location)}`);
-  const spot = found.results?.[0];
-  if (!spot) return null;
-  const { current, hourly, daily } = await read(
-    `https://api.open-meteo.com/v1/forecast?latitude=${spot.latitude}&longitude=${spot.longitude}` +
-      "&current=weather_code&hourly=temperature_2m,weather_code,is_day&daily=sunrise,sunset&timezone=auto&forecast_days=1",
-  );
-  const { temperature_2m: temps, weather_code: codes } = hourly;
-  if (![temps, codes].every((list) => list?.length === DAY && list.every(Number.isFinite))) throw new Error("Open-Meteo sent an incomplete day");
-  return {
-    place: spot.name,
-    hour: floor(toHours(current.time)),
-    day: makeDay(temps, codes, hourly.is_day, daily.sunrise[0], daily.sunset[0]),
-  };
 }
 
 // Where the sun stands from 5 am, and the moon from 8 pm, hour by hour.
@@ -458,7 +345,7 @@ const STARS = Array.from({ length: 110 }, (_, i) => ({
 
 type Wave = { id: number; start: number; x: number; y: number; palette: number; done: number };
 
-function createWeather(root: HTMLElement, stage: HTMLCanvasElement, card: HTMLCanvasElement, label: HTMLElement, day: Day, first: number) {
+function createWeather(root: HTMLElement, stage: HTMLCanvasElement, card: HTMLCanvasElement, label: HTMLElement, first: number) {
   const cardContext = card.getContext("2d")!;
   const stageContext = stage.getContext("2d")!;
   const image = cardContext.createImageData(W, H);
@@ -485,8 +372,8 @@ function createWeather(root: HTMLElement, stage: HTMLCanvasElement, card: HTMLCa
 
   let target = first;
   let handle = FIRST_BAR + first * PITCH;
-  let temp = day.hours[first].temp;
-  let palette = day.hours[first].palette;
+  let temp = HOURS[first].temp;
+  let palette = HOURS[first].palette;
   const cardPalette = new Uint8Array(W * H).fill(palette);
   let stagePalette = new Uint8Array(0);
   let stageImage: ImageData | null = null;
@@ -507,8 +394,8 @@ function createWeather(root: HTMLElement, stage: HTMLCanvasElement, card: HTMLCa
   let strike = -9;
   let nextStrike = 0;
   let clock = 0;
-  const icon = { sun: 0, drop: 0, moon: 0, cloud: 0, flake: 0 };
-  icon[day.hours[first].icon] = 1;
+  const icon = { sun: 0, drop: 0, moon: 0 };
+  icon[HOURS[first].icon] = 1;
   const drops = Array.from({ length: 150 }, (_, i) => ({ x: hash(i, 71) * 330, y: 45 + hash(i, 72) * 160, end: 150 + hash(i, 73) * 58, speed: 150 + hash(i, 74) * 70 }));
   let ripples: { x: number; y: number; age: number; size: number }[] = [];
 
@@ -542,14 +429,14 @@ function createWeather(root: HTMLElement, stage: HTMLCanvasElement, card: HTMLCa
           let disc = false;
           if (sun) {
             const d = hypot(x - sun[0], y - sun[1]) - sunSize;
-            if (d < 0) disc = look.veil < 0.5;
-            else v += clamp(1 - d / 52) ** 2 * (2.15 - v) * (1 - storm * 0.8) * (1 - look.veil);
+            if (d < 0) disc = true;
+            else v += clamp(1 - d / 52) ** 2 * (2.15 - v) * (1 - storm * 0.8);
           }
           if (moon) {
             const mx = x - moon[0];
             const my = y - moon[1];
             const d = hypot(mx, my) - 15;
-            if (d < 0 && look.veil < 0.5) {
+            if (d < 0) {
               disc = true;
               const sea = hypot(mx + 4, my + 4) < 5 || hypot(mx - 5, my - 3) < 3.6 || hypot(mx + 3, my - 7) < 2.2 || hypot(mx - 2, my + 7) < 3;
               v = sea ? 2 : 3;
@@ -616,7 +503,7 @@ function createWeather(root: HTMLElement, stage: HTMLCanvasElement, card: HTMLCa
 
     // The lake mirrors what stands above it, broken up by the ripples.
     const light = sun && hour < 20.6 ? sun : moon;
-    const shine = light ? (1 - smooth(0.4, 0.8, storm)) * smooth(145, 122, light[1]) * (1 - look.veil) : 0;
+    const shine = light ? (1 - smooth(0.4, 0.8, storm)) * smooth(145, 122, light[1]) : 0;
     for (let y = SHORE + 1; y < LAND; y++) {
       const down = y - SHORE;
       const from = SHORE - floor(down * 1.3);
@@ -696,20 +583,6 @@ function createWeather(root: HTMLElement, stage: HTMLCanvasElement, card: HTMLCa
     }
   }
 
-  function paintSnow(amount: number, t: number, dt: number) {
-    drops.forEach((drop, i) => {
-      if (i / drops.length > amount) return;
-      drop.y += drop.speed * dt * 0.14;
-      if (drop.y > drop.end) {
-        drop.y = 42 + Math.random() * 14;
-        drop.x = Math.random() * W;
-      }
-      const x = round(drop.x + sin(t * 0.9 + i) * 4) % W;
-      set(x, round(drop.y), 3);
-      if (i % 3 === 0) for (const [dx, dy] of [[1, 0], [0, 1], [1, 1]]) set(x + dx, round(drop.y) + dy, 3);
-    });
-  }
-
   function paintBank(t: number) {
     for (let y = 145; y < LAND; y++)
       for (let x = 0; x < W; x++) {
@@ -753,16 +626,16 @@ function createWeather(root: HTMLElement, stage: HTMLCanvasElement, card: HTMLCa
   }
 
   function paintChart() {
-    const temps = day.hours.map((h) => h.temp);
+    const temps = HOURS.map((h) => h.temp);
     const coldest = min(...temps);
     const range = max(6, max(...temps) - coldest);
-    day.hours.forEach(({ temp: degrees, icon: kindOfHour }, i) => {
+    HOURS.forEach(({ temp: degrees, icon: kindOfHour }, i) => {
       const x0 = 20 + i * PITCH;
       const near = smooth(6, 19, abs(x0 + 3 - handle));
-      const tall = max(1, round((day.known ? 4.5 + ((degrees - coldest) / range) * 23.1 : 0) * near));
+      const tall = max(1, round((4.5 + ((degrees - coldest) / range) * 23.1) * near));
       const ink = x0 + 3 < handle ? 2 : 1;
       for (let y = 266 - tall; y < 266; y++)
-        for (let x = x0; x < x0 + 6; x++) if ((kindOfHour !== "drop" && kindOfHour !== "flake") || (x + y) & 1) set(x, y, ink);
+        for (let x = x0; x < x0 + 6; x++) if (kindOfHour !== "drop" || (x + y) & 1) set(x, y, ink);
     });
     const cx = handle;
     for (let y = -18; y <= 12; y++)
@@ -773,10 +646,7 @@ function createWeather(root: HTMLElement, stage: HTMLCanvasElement, card: HTMLCa
         const tip = clamp((y + 17) / 17);
         const drop = y < 0 ? abs(dx) - 10.4 * tip ** 0.8 : sunny;
         const moony = max(hypot(dx, y) - 10.4, 9.2 - hypot(dx - 5.5, y + 4));
-        const cloudy = min(hypot(dx + 6, y - 2) - 5.5, hypot(dx - 0.5, y + 2) - 7.5, hypot(dx - 7, y - 2.5) - 5);
-        const arms = min(abs(dx), abs(dx * 0.5 + y * 0.866), abs(dx * 0.5 - y * 0.866)) - 1.3;
-        const flaky = max(sunny, min(arms, hypot(dx, y) - 3.5));
-        if (sunny * icon.sun + drop * icon.drop + moony * icon.moon + cloudy * icon.cloud + flaky * icon.flake < 0) set(px, 248 + y, 3);
+        if (sunny * icon.sun + drop * icon.drop + moony * icon.moon < 0) set(px, 248 + y, 3);
       }
   }
 
@@ -846,7 +716,7 @@ function createWeather(root: HTMLElement, stage: HTMLCanvasElement, card: HTMLCa
     handle += (goal - handle) * ease(11);
     if (abs(goal - handle) < 0.05) handle = goal;
     const hour = (handle - FIRST_BAR) / PITCH;
-    const here = day.hours[clamp(round(hour), 0, DAY - 1)];
+    const here = HOURS[clamp(round(hour), 0, DAY - 1)];
     temp += (here.temp - temp) * ease(9);
     if (abs(here.temp - temp) < 0.008) temp = here.temp;
     for (const key of ICONS) icon[key] += ((here.icon === key ? 1 : 0) - icon[key]) * ease(14);
@@ -856,9 +726,7 @@ function createWeather(root: HTMLElement, stage: HTMLCanvasElement, card: HTMLCa
       colourText();
     }
 
-    const from = day.looks[floor(hour)];
-    const to = day.looks[min(ceil(hour), DAY - 1)];
-    const look = Object.fromEntries(LOOK.map((key) => [key, mix(from[key], to[key], hour % 1)])) as Look;
+    const look = lookAt(hour);
     // A strike: the whole card turns to its negative twice, with a bright sky after each.
     if (!still && look.thunder > 0.8) {
       if (!nextStrike) nextStrike = clock + 0.9;
@@ -876,12 +744,11 @@ function createWeather(root: HTMLElement, stage: HTMLCanvasElement, card: HTMLCa
       colourText();
     }
 
-    paintScene(look, day.solar(hour), clock, bright);
+    paintScene(look, hour, clock, bright);
     if (look.rain > 0.02) paintRain(look.rain, still ? 0 : dt);
     else ripples = [];
-    if (look.flakes > 0.02) paintSnow(look.flakes, clock, still ? 0 : dt);
     paintBank(clock);
-    if (day.known) paintTemperature();
+    paintTemperature();
     paintChart();
     spreadWaves(clock);
     show();
@@ -951,8 +818,7 @@ function createWeather(root: HTMLElement, stage: HTMLCanvasElement, card: HTMLCa
   calm.addEventListener("change", play);
 
   return {
-    go(to: Day, hour: number) {
-      day = to;
+    go(hour: number) {
       target = hour;
       if (calm.matches && cols) frame(0);
     },
@@ -966,70 +832,39 @@ function createWeather(root: HTMLElement, stage: HTMLCanvasElement, card: HTMLCa
 }
 
 export function PixelWeather({
-  location,
-  place,
-  hour,
+  place = "Glen Orrin",
+  hour = 7,
   className = "",
 }: {
-  location?: string;
   place?: string;
   hour?: number;
   className?: string;
 }) {
-  const query = location?.trim() ?? "";
-  const [loaded, setLoaded] = useState<{ query: string; report: Report | null; day: Day } | null>(null);
-  const live = loaded?.query === query ? loaded : null;
-  const day = query ? (live?.day ?? LOADING) : SAMPLE;
-  const title = place ?? (query ? (live?.report?.place ?? query) : "Glen Orrin");
-  const home = clamp(round(hour ?? (query ? (live?.report?.hour ?? 12) : 7)), 0, DAY - 1);
-  // The hour the handle was left on. Another location starts from its own time again.
-  const [picked, setPicked] = useState<{ query: string; hour: number } | null>(null);
-  const shown = picked?.query === query ? picked.hour : home;
-  const now = day.hours[shown];
+  // The hour the handle was left on.
+  const [picked, setPicked] = useState<number | null>(null);
+  const home = clamp(round(hour), 0, DAY - 1);
+  const shown = picked ?? home;
+  const now = HOURS[shown];
 
   const root = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLCanvasElement>(null);
   const card = useRef<HTMLCanvasElement>(null);
   const label = useRef<HTMLSpanElement>(null);
   const weather = useRef<ReturnType<typeof createWeather> | null>(null);
-  const start = useRef({ day, shown });
+  const start = useRef(shown);
 
   useEffect(() => {
-    const made = createWeather(root.current!, stage.current!, card.current!, label.current!, start.current.day, start.current.shown);
+    const made = createWeather(root.current!, stage.current!, card.current!, label.current!, start.current);
     weather.current = made;
     return () => made.stop();
   }, []);
   useEffect(() => {
-    weather.current?.go(day, shown);
-  }, [day, shown]);
-  useEffect(() => {
-    if (!query) return;
-    const ending = new AbortController();
-    const load = async () => {
-      try {
-        const report = await readWeather(query, ending.signal);
-        setLoaded({ query, report, day: report?.day ?? blankDay("Place not found") });
-      } catch {
-        if (ending.signal.aborted) return;
-        // A failed refresh keeps the weather that is already there.
-        setLoaded((old) => (old?.query === query && old.report ? old : { query, report: null, day: blankDay("Weather unavailable") }));
-      }
-    };
-    // Waits for a pause, in case the place is being typed; then keeps up with the day.
-    const soon = setTimeout(load, 400);
-    const often = setInterval(load, 15 * 60 * 1000);
-    return () => {
-      clearTimeout(soon);
-      clearInterval(often);
-      ending.abort();
-    };
-  }, [query]);
-
+    weather.current?.go(shown);
+  }, [shown]);
   function scrub(event: PointerEvent<HTMLDivElement>) {
-    if (!day.known) return;
     const box = event.currentTarget.getBoundingClientRect();
     const x = ((event.clientX - box.left) / box.width) * W;
-    setPicked({ query, hour: clamp(round((x - FIRST_BAR) / PITCH), 0, DAY - 1) });
+    setPicked(clamp(round((x - FIRST_BAR) / PITCH), 0, DAY - 1));
   }
   function step(event: KeyboardEvent) {
     const to = {
@@ -1042,9 +877,9 @@ export function PixelWeather({
       Home: 0,
       End: DAY - 1,
     }[event.key];
-    if (to === undefined || !day.known) return;
+    if (to === undefined) return;
     event.preventDefault();
-    setPicked({ query, hour: clamp(to, 0, DAY - 1) });
+    setPicked(clamp(to, 0, DAY - 1));
   }
 
   const [first] = useState(() => PALETTES[now.palette]);
@@ -1072,11 +907,11 @@ export function PixelWeather({
       >
         <canvas ref={card} width={W} height={H} aria-hidden className="absolute inset-0 size-full [image-rendering:pixelated]" />
         <p className="absolute truncate leading-[1.3]" style={{ left: cells(19.5), top: cells(13.5), maxWidth: cells(134), fontSize: cells(13.6) }}>
-          {title}
+          {place}
         </p>
         <p className="absolute leading-none" style={{ left: cells(19.5), top: cells(33.5), fontSize: cells(9.4) }}>
           {now.sky}
-          {day.known && <span className="sr-only">, {now.temp} degrees</span>}
+          <span className="sr-only">, {now.temp} degrees</span>
         </p>
         <span
           ref={label}
@@ -1099,12 +934,11 @@ export function PixelWeather({
         <div
           role="slider"
           tabIndex={0}
-          aria-label={`Hour of the day in ${title}`}
-          aria-disabled={!day.known}
+          aria-label={`Hour of the day in ${place}`}
           aria-valuemin={0}
           aria-valuemax={DAY - 1}
           aria-valuenow={shown}
-          aria-valuetext={day.known ? `${hourName(shown)}, ${now.temp} degrees, ${now.sky}` : now.sky}
+          aria-valuetext={`${hourName(shown)}, ${now.temp} degrees, ${now.sky}`}
           onKeyDown={step}
           onPointerDown={(event) => {
             if (event.button) return;

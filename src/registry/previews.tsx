@@ -1200,7 +1200,6 @@ export const previews: Record<string, ReactNode> = {
         of={PixelWeather}
         props={{}}
         controls={{
-          location: { type: "text", optional: true },
           place: { type: "text", optional: true },
         }}
       />
