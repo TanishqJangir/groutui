@@ -1386,6 +1386,19 @@ export function PianoSite() {
   );
 }
 
+// Blossom Pond: a small inn with a pond. One big line on the water, and a card for everything small.
+export function InnSite() {
+  return (
+    <div className="mx-auto flex h-full max-w-[88rem] flex-col justify-end px-5 pb-8 sm:px-10 sm:pb-12">
+      <div className="w-full max-w-[25rem] bg-[#fff6e2] p-7 text-[#2a1c22] shadow-[8px_8px_0_#071d20] sm:p-8">
+        <h1 className={`text-[clamp(2.25rem,min(11vw,10svh),4.25rem)] leading-[0.95] tracking-[-0.02em] text-balance ${serif}`}>Nine rooms round one pond</h1>
+        <p className="mt-4 leading-snug text-pretty">Hanabira Inn. The cherry is in flower until the second week of April, and the koi are always in.</p>
+        <span className="mt-6 inline-block bg-[#b3261e] px-6 py-3 text-[15px] font-medium text-white">See free nights</span>
+      </div>
+    </div>
+  );
+}
+
 // Under the Ginkgo: people who design gardens. On the left, over the open water.
 export function GardenSite() {
   return (

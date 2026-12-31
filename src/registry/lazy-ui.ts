@@ -62,6 +62,7 @@ export const PixelValley = dynamic(() => import("./ui/pixel-valley").then((m) =>
 export const AsciiBanner = dynamic(() => import("./ui/ascii-banner").then((m) => m.AsciiBanner));
 export const AsciiCard = dynamic(() => import("./ui/ascii-card").then((m) => m.AsciiCard));
 export const AsciiClouds = dynamic(() => import("./ui/ascii-clouds").then((m) => m.AsciiClouds));
+export const BlossomPond = dynamic(() => import("./ui/blossom-pond").then((m) => m.BlossomPond));
 export const KoiPond = dynamic(() => import("./ui/koi-pond").then((m) => m.KoiPond));
 export const SeaTrain = dynamic(() => import("./ui/sea-train").then((m) => m.SeaTrain));
 export const AsciiFlowTrail = dynamic(() => import("./ui/ascii-flow-trail").then((m) => m.AsciiFlowTrail));

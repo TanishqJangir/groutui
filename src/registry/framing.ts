@@ -21,6 +21,7 @@ const framing: Record<string, Framing> = {
   "/component/effects/misprint": { zoom: 1.15, stroke: true },
   "/component/banners/ascii-clouds": { page: 640 },
   "/background/pixel-art/sea-train": { page: 1280 },
+  "/background/pixel-art/blossom-pond": { page: 1280 },
   "/background/pixel-art/koi-pond": { page: 1280 },
   "/background/pixel-art/pixel-valley": { page: 1280 },
   "/background/ascii/ascii-sky": { page: 1280 },

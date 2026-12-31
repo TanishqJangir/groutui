@@ -58,6 +58,7 @@ import {
   AsciiBanner,
   AsciiCard,
   AsciiClouds,
+  BlossomPond,
   KoiPond,
   SeaTrain,
   AsciiFlowTrail,
@@ -139,6 +140,7 @@ import {
   SlimOddsSite,
   PianoSite,
   GardenSite,
+  InnSite,
   RingSite,
   DogEaredSite,
   AroundTownSite,
@@ -504,6 +506,18 @@ export const previews: Record<string, ReactNode> = {
         clouds: { type: "toggle", value: true },
         speed: { type: "range", min: 0, max: 3, step: 0.1, value: 1 },
         pixelSize: { type: "range", label: "Pixel size", min: 2, max: 10, value: 3 },
+      }}
+    />
+  ),
+  "/background/pixel-art/blossom-pond": (
+    <Playground
+      of={BlossomPond}
+      props={{ children: <DemoContent content={<InnSite />} />, className: "min-h-dvh" }}
+      controls={{
+        fish: { type: "range", value: 6, min: 0, max: 16 },
+        speed: { type: "range", value: 1, min: 0, max: 3, step: 0.1 },
+        pixelSize: { type: "range", label: "Pixel size", value: 4, min: 2, max: 10 },
+        startle: { type: "toggle", label: "Startle on click", value: true },
       }}
     />
   ),
