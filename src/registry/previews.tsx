@@ -4,6 +4,7 @@ import {
   PhotoRing,
   RopeGallery,
   ProcessLineAbout,
+  HillsideFooter,
   LooseThread,
   PaperBlush,
   WashDay,
@@ -381,6 +382,21 @@ const aboutSocials = [
 
 // core-me's three plans, for the preview only.
 const pricingPlans: PricingPlan[] = [
+// A made-up guide to country walks, for Hillside Footer.
+const walkLinks = Object.entries({
+  Walks: ["Near you", "By train", "Half a day", "With a dog"],
+  Guides: ["Reading a map", "What to pack", "Right to roam", "Journal"],
+  Meander: ["About", "Our wardens", "Jobs", "Press"],
+  "Small print": ["Privacy", "Terms", "Safety"],
+}).map(([title, labels]) => ({ title, links: labels.map((label) => ({ label, href: "#" })) }));
+
+const walkLogo = (
+  <svg viewBox="0 0 28 28" aria-hidden="true" className="size-7">
+    <circle cx="18.5" cy="9.5" r="5.5" fill="#f2b632" />
+    <path d="M1 24C5 13 12 11 17 17c3-3 7-2 10 7Z" fill="#2f7a3a" />
+  </svg>
+);
+
   {
     name: "Launch",
     description:
@@ -1359,6 +1375,21 @@ export const previews: Record<string, ReactNode> = {
       <Playground
         of={BarChart}
         props={{ title: "Cups of coffee sold", views: cups }}
+  "/section/footer/hillside-footer": (
+    <Playground
+      of={HillsideFooter}
+      props={{
+        brand: "meander",
+        logo: walkLogo,
+        tagline: "Quiet walks through open country, each a short train ride from home.",
+        columns: walkLinks,
+        socials: aboutSocials.map((social) => ({ ...social, href: "#" })),
+        note: "© 2026 Meander. Leave the gate as you found it.",
+        className: "min-h-dvh",
+      }}
+      controls={{ brand: { type: "text" } }}
+    />
+  ),
         controls={{
           color: { type: "color", value: "#1f9a83" },
         }}

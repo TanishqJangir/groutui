@@ -101,6 +101,7 @@ const framing: Record<string, Framing> = {
   "/section/hero/page-wheel-hero": { page: 1280 },
   "/section/process/process-line-about": { page: 1440, scroll: 900 },
   "/component/3d/ring-intro": { page: 1440 },
+  "/section/footer/hillside-footer": { page: 1280 },
   "/component/3d/deal-wheel": { page: 1440 },
   "/component/3d/picture-floor": { page: 1200, stroke: true },
   "/landing-page/immersive/hanabi": { page: 1440 },
