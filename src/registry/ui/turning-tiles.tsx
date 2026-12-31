@@ -236,6 +236,8 @@ function tileWall(root: HTMLElement, canvas: HTMLCanvasElement, wanted: number) 
   }
   function look() {
     // The canvas has no text, so its text colour is free to work out what light-dark() comes to.
+    // It must not fade there, or the colour read is the one it is leaving.
+    canvas.style.transition = "none";
     paints = given.map((colour) => {
       canvas.style.color = colour;
       return getComputedStyle(canvas).color;
