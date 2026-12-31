@@ -15,7 +15,7 @@ const nextConfig: NextConfig = {
       { source: "/component/backgrounds", destination: "/background", permanent: true },
       {
         source: "/component/backgrounds/koi-pond",
-        destination: "/background/pixel-art/koi-pond",
+        destination: "/background/pixel-art",
         permanent: true,
       },
       {

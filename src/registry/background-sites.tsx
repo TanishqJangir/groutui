@@ -244,37 +244,6 @@ export function HairSalonSite() {
   );
 }
 
-// Koi Pond: a tea house. One paper menu to the side leaves the water to the fish.
-export function TeaHouseSite() {
-  const teas = [
-    ["Sencha", "First spring picking", "6"],
-    ["Hojicha", "Roasted over charcoal", "5"],
-    ["Matcha", "Whisked at your table", "8"],
-    ["Mugicha", "Cold barley, no caffeine", "4"],
-  ];
-  return (
-    <div className="flex min-h-dvh items-center p-5 sm:p-10">
-      <div className="pointer-events-auto w-full max-w-sm bg-[#f6efdc] p-8 text-[#26352c] shadow-2xl shadow-black/40">
-        <p className="text-sm font-medium">The pond is open 9 to 6</p>
-        <h1 className={`mt-4 text-6xl leading-none ${serif}`}>Moss &amp; Kettle</h1>
-        <p className="mt-4 leading-relaxed">A tea house with six tables, one garden and five very spoiled koi.</p>
-        <div className="mt-7 border-t-2 border-[#26352c]">
-          {teas.map(([name, about, price]) => (
-            <div key={name} className="flex items-baseline justify-between border-b border-[#26352c]/25 py-3">
-              <div>
-                <h2 className={`text-2xl ${serif}`}>{name}</h2>
-                <p className="text-sm">{about}</p>
-              </div>
-              <span className="tabular-nums">{price}</span>
-            </div>
-          ))}
-        </div>
-        <p className="mt-7 bg-[#c8401f] py-3.5 text-center font-medium text-white">Reserve a table</p>
-      </div>
-    </div>
-  );
-}
-
 // ASCII Sky: a tool for developers, set in the characters the sky is made of.
 export function TerminalSite() {
   return (

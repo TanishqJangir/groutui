@@ -22,7 +22,6 @@ const framing: Record<string, Framing> = {
   "/component/banners/ascii-clouds": { page: 640 },
   "/background/pixel-art/sea-train": { page: 1280 },
   "/background/pixel-art/blossom-pond": { page: 1280 },
-  "/background/pixel-art/koi-pond": { page: 1280 },
   "/background/pixel-art/pixel-valley": { page: 1280 },
   "/background/ascii/ascii-sky": { page: 1280 },
   "/background/painted/loose-thread": { page: 1280 },

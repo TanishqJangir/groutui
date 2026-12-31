@@ -60,7 +60,6 @@ import {
   AsciiCard,
   AsciiClouds,
   BlossomPond,
-  KoiPond,
   SeaTrain,
   AsciiFlowTrail,
   PictureFloor,
@@ -127,7 +126,6 @@ import {
   SaunaSite,
   PlannerSite,
   StudioSite,
-  TeaHouseSite,
   TerminalSite,
   TranslationSite,
   DiveFilmSite,
@@ -550,23 +548,6 @@ export const previews: Record<string, ReactNode> = {
         startle: { type: "toggle", label: "Startle on click", value: true },
       }}
     />
-  ),
-  "/background/pixel-art/koi-pond": (
-    <div className="relative">
-      <Playground
-        of={KoiPond}
-        props={{ className: "h-dvh" }}
-        controls={{
-          speed: { type: "range", min: 0, max: 3, step: 0.1, value: 1 },
-          pixelSize: { type: "range", label: "Pixel size", min: 2, max: 10, value: 4 },
-          startle: { type: "toggle", label: "Startle on click", value: true },
-        }}
-      />
-      {/* The pond takes no children, so this lies over it and lets clicks through to the water. */}
-      <div className="pointer-events-none absolute inset-0">
-        <DemoContent content={<TeaHouseSite />} />
-      </div>
-    </div>
   ),
   "/background/pixel-art/pixel-valley": (
     <Playground
