@@ -3,6 +3,7 @@ import pkg from "../../package.json";
 export const siteConfig = {
   name: "Grout UI",
   version: pkg.version,
+  email: "tanishqjangir001@gmail.com",
   repoUrl: "https://github.com/TanishqJangir/groutui",
   coffeeUrl: "https://buymeacoffee.com/tanishqjangir",
   // Shown while no brand is paying (features/sponsor). With null, the place asks for a sponsor.

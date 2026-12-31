@@ -15,7 +15,7 @@ export function SiteFooter({ className = "" }: { className?: string }) {
         <p className="max-w-[20ch] text-2xl leading-[1.2] font-[520] tracking-[-0.03em] text-balance lg:text-[1.75rem]">
           React components to copy and make your own.
         </p>
-        <nav aria-label="Footer" className="grid grid-cols-2 text-[15px]">
+        <nav aria-label="Footer" className="grid grid-cols-2 gap-y-10 text-[15px] sm:grid-cols-3">
           <ul className="-my-1.5">
             {kinds.map((kind) => {
               const { href, title } = library(kind);
@@ -26,6 +26,11 @@ export function SiteFooter({ className = "" }: { className?: string }) {
             <li><Link href="/sponsor" className={link}>Sponsor</Link></li>
             <li><a href={siteConfig.repoUrl} target="_blank" rel="noopener noreferrer" className={link}>GitHub</a></li>
             <li><a href={siteConfig.coffeeUrl} target="_blank" rel="noopener noreferrer" className={link}>Buy me a coffee</a></li>
+            <li><a href={`mailto:${siteConfig.email}`} className={link}>Contact</a></li>
+          </ul>
+          <ul className="-my-1.5">
+            <li><Link href="/terms" className={link}>Terms</Link></li>
+            <li><Link href="/privacy" className={link}>Privacy</Link></li>
             <li className="py-1.5 text-muted-foreground">Version {siteConfig.version}</li>
           </ul>
         </nav>

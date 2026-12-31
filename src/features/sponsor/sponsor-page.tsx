@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
 import { MobileMenu } from "@/components/ui/site-nav";
 import { CornerArrow } from "@/components/ui/sponsor-slot";
+import { siteConfig } from "@/lib/site";
 import { allGroups } from "@/registry";
 import { getSponsorship } from "./dodo";
 import { SponsorForm, Unpaid } from "./sponsor-form";
@@ -125,6 +126,10 @@ export async function SponsorPage() {
             ))}
           </dl>
         </details>
+        <p className="mt-6 text-[15px] leading-relaxed text-muted-foreground">
+          Questions? Write to{" "}
+          <a href={`mailto:${siteConfig.email}`} className="rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2">{siteConfig.email}</a>.
+        </p>
       </main>
       <SiteFooter className="max-w-[1400px] px-5 sm:px-8 lg:px-12" />
     </div>
