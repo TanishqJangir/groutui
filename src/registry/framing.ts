@@ -73,6 +73,7 @@ const framing: Record<string, Framing> = {
   "/background/space/island-universe": { page: 1280 },
   "/background/space/long-shot": { page: 1280 },
   "/background/space/alien-ship": { page: 1280 },
+  "/background/space/t-minus": { page: 1280 },
   "/background/space/diamond-ring": { page: 1280 },
   "/background/space/mars-plain": { page: 1280 },
   "/component/cards/clutch": { zoom: 1.15, x: 60 },

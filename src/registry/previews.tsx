@@ -13,6 +13,7 @@ import {
   IslandUniverse,
   LongShot,
   AlienShip,
+  TMinus,
   DiamondRing,
   Ghosted,
   Saturn,
@@ -140,6 +141,7 @@ import {
   LetterSite,
   SlimOddsSite,
   FirstSignalSite,
+  DownmassSite,
   GardenSite,
   InnSite,
   RingSite,
@@ -696,6 +698,18 @@ export const previews: Record<string, ReactNode> = {
         brightness: { type: "range", value: 1, min: 0.3, max: 2, step: 0.1 },
         speed: { type: "range", value: 1, min: 0, max: 3, step: 0.25 },
         pluck: { type: "toggle", value: true },
+      }}
+    />
+  ),
+  "/background/space/t-minus": (
+    <Playground
+      of={TMinus}
+      props={{ children: <DemoContent content={<DownmassSite />} />, className: "min-h-dvh" }}
+      controls={{
+        sun: { type: "range", value: 0.5, min: 0, max: 1, step: 0.05 },
+        dusk: { type: "range", value: 0, min: 0, max: 1, step: 0.05 },
+        size: { type: "range", value: 1, min: 0.8, max: 2, step: 0.05 },
+        speed: { type: "range", value: 3, min: 0, max: 8, step: 0.5 },
       }}
     />
   ),
