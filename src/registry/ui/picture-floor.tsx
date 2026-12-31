@@ -134,6 +134,8 @@ export function PictureFloor({
         places[i].style.transform = `translate3d(${u - size / 2}px, ${v - (size * TALL) / 2}px, 0)`;
         if (Math.abs(up[i] - shown[i]) < 0.0005) continue;
         shown[i] = up[i];
+        // Covered by a picture that lies flat. Left out then, as every layer less makes the page scroll smoother.
+        (places[i].firstElementChild as HTMLElement).style.visibility = Math.abs(up[i]) < 0.002 ? "hidden" : "";
         // Undoing the turn and the tip of the floor is what makes it face you.
         pictures[i].style.transform = `translateZ(${1 + Math.max(0, up[i]) * 24}px) rotateZ(${-TURN * up[i]}deg) rotateX(${-TIP * up[i]}deg)`;
       }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, ViewTransition, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useEffectEvent, useRef, useState, ViewTransition, type PointerEvent as ReactPointerEvent } from "react";
 import { IntentLink } from "@/components/ui/intent-link";
 import { useDark } from "@/hooks/use-dark";
 import { usePreviewFrame } from "@/hooks/use-preview-frame";
@@ -47,16 +47,16 @@ export function Tile({ href, name, note }: { href: string; name: string; note?: 
         setShown(tile.shown);
         // To the end of the line, as the last one seen.
         if (webglTiles.delete(tile)) webglTiles.add(tile);
-        if (entry.intersectionRatio < 0.1) return;
-        // Starting a tile holds up the page for a moment, so it waits until it has stopped scrolling.
+        if (entry.intersectionRatio < 0.1 || area.querySelector("iframe")) return;
+        // Starting a tile holds up the page for a moment, so it waits until scrolling has stopped, for longer than between two turns of the wheel.
         const start = () => {
           const now = performance.now();
-          const at = Math.max(lastScroll + 150, nextStart);
+          const at = Math.max(lastScroll + 300, nextStart);
           if (now < at) {
             timer = setTimeout(start, at - now);
             return;
           }
-          nextStart = now + 120;
+          nextStart = now + 60;
           setLive(true);
         };
         start();
@@ -165,6 +165,15 @@ function Frame({ href, name }: { href: string; name: string }) {
     }, 33);
   });
 
+  // Sent by the preview page once it is laid out. Its load event would wait for every picture in it.
+  const ready = useEffectEvent(onLoad);
+  useEffect(() => {
+    const frame = ref.current!;
+    const listener = () => ready();
+    frame.addEventListener("ready", listener);
+    return () => frame.removeEventListener("ready", listener);
+  }, [ref]);
+
   return (
     <iframe
       ref={ref}
@@ -174,6 +183,7 @@ function Frame({ href, name }: { href: string; name: string }) {
       inert
       title={`${name} preview`}
       onLoad={onLoad}
+      // Its opacity on a layer of its own (will-change), so the many layers of one tile do not slow the others.
       // Laid out at its framing's page size, then scaled to the tile, so breakpoints hold.
       style={{
         width,
@@ -182,7 +192,7 @@ function Frame({ href, name }: { href: string; name: string }) {
         top: "50%",
         transform: `scale(tan(atan2(100cqw, ${width / zoom}px))) translate(${-x}px, ${-y}px)`,
       }}
-      className={`absolute max-w-none -translate-1/2 bg-background transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"}`}
+      className={`absolute max-w-none -translate-1/2 bg-background will-change-[opacity] transition-opacity duration-150 ${loaded ? "opacity-100" : "opacity-0"}`}
     />
   );
 }

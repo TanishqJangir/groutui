@@ -41,10 +41,14 @@ export function usePreviewFrame(
 
   useEffect(sync);
 
+  // The document that is ready, as a tile's reports it twice.
+  const readyDoc = useRef<Document>(null);
+
   function onLoad() {
     const win = ref.current?.contentWindow;
     // A lazy frame first reports the load of its blank document.
-    if (!win || win.location.pathname !== src) return;
+    if (!win || win.location.pathname !== src || win.document === readyDoc.current) return;
+    readyDoc.current = win.document;
     sync();
     setLoaded(true);
     onReady?.(win);
