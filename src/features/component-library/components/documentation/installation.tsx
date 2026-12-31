@@ -117,7 +117,11 @@ export function Installation({
   return (
     <div className="text-sm/6">
       <p className="text-pretty text-muted-foreground">{doc.requirements}</p>
-      <ol className="mt-8 space-y-9">
+      <div className="mt-6">
+        <InstallCommand packages={["groutui@latest", "add", doc.slug]} run />
+      </div>
+      <p className="mt-10 text-pretty text-muted-foreground">Or add it by hand:</p>
+      <ol className="mt-6 space-y-9">
         {steps.map((step, index) => (
           <li key={step.title}>
             <h3 className="mb-2 flex gap-2.5 text-[15px] font-medium tracking-[-0.01em]">
@@ -128,7 +132,6 @@ export function Installation({
           </li>
         ))}
       </ol>
-      <p className="mt-10 text-[13px] text-muted-foreground">Installing with a single command is coming soon.</p>
     </div>
   );
 }

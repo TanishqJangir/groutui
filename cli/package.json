@@ -1,0 +1,30 @@
+{
+  "name": "groutui",
+  "version": "0.1.0",
+  "description": "Add Grout UI components, sections and backgrounds to your project.",
+  "type": "module",
+  "bin": {
+    "groutui": "index.mjs"
+  },
+  "files": [
+    "index.mjs"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "homepage": "https://groutui.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TanishqJangir/groutui.git",
+    "directory": "cli"
+  },
+  "keywords": [
+    "react",
+    "tailwindcss",
+    "components",
+    "backgrounds"
+  ]
+}
