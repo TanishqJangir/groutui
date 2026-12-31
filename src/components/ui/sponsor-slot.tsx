@@ -29,7 +29,7 @@ export function SponsorSlot({
   return (
     <span className="flex h-24 gap-[3px]">
       <span className="flex min-w-0 flex-1 flex-col justify-between rounded-l-xl rounded-r-[3px] bg-muted px-4 pt-3.5 pb-2 transition-colors group-hover:bg-accent">
-        <span className="text-[13px] leading-none text-muted-foreground">Title sponsor</span>
+        <span className="text-[13px] leading-none text-muted-foreground">Sponsor</span>
         {children ?? <span className={`truncate ${nameSize("Your brand")}`}>Your brand</span>}
       </span>
       <span className="flex w-24 shrink-0 flex-col justify-between rounded-l-[3px] rounded-r-xl bg-primary px-3.5 pt-3.5 pb-3.5 text-primary-foreground">

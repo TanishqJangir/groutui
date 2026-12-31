@@ -2,7 +2,6 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import { getSponsorship } from "@/features/sponsor/dodo";
 import { PLACES } from "@/features/sponsor/rules";
-import { shownSponsors } from "./sponsor-link";
 import { CornerArrow } from "./sponsor-slot";
 
 const box =
@@ -13,13 +12,12 @@ const quiet = "text-muted-foreground transition-colors duration-200 group-hover:
 
 // One box for each sponsor's place, above the footer: a brand in those that are taken, the way to get one in the others.
 export async function SponsorBoxes({ className = "" }: { className?: string }) {
-  const { sponsors, price } = await getSponsorship();
-  const shown = shownSponsors(sponsors);
+  const { sponsors } = await getSponsorship();
   return (
     <aside aria-labelledby="sponsors" className={`mx-auto w-full pb-10 lg:pb-14 ${className}`}>
       <h2 id="sponsors" className="scroll-mt-10 text-2xl font-[520] tracking-[-0.025em] lg:text-3xl">Sponsors</h2>
       <ul className="mt-6 grid gap-[3px] overflow-hidden rounded-2xl md:grid-cols-3 lg:mt-8 [&>li]:grid">
-        {shown.map(({ name, href }, i) => (
+        {sponsors.map(({ name, href }, i) => (
           <li key={i}>
             <a href={href} target="_blank" rel="sponsored noopener" className={box}>
               <CornerArrow />
@@ -30,13 +28,14 @@ export async function SponsorBoxes({ className = "" }: { className?: string }) {
             </a>
           </li>
         ))}
-        {Array.from({ length: Math.max(0, PLACES - shown.length) }, (_, i) => (
+        {Array.from({ length: Math.max(0, PLACES - sponsors.length) }, (_, i) => (
           <li key={`open-${i}`}>
             <Link href="/sponsor" className={box}>
               <CornerArrow />
               <span>
-                <span className={`${nameLook} ${quiet}`} style={{ "--letters": 10 } as CSSProperties}>Your brand</span>
-                <span className="mt-1 block text-[15px]">Take this place{price && `, ${price}`}</span>
+                <span className={`${nameLook} ${quiet}`} style={{ "--letters": 12 } as CSSProperties}>Your product</span>
+                <span className="mt-1 block text-[15px] text-balance">Be there when someone starts their next website</span>
+                <span className="mt-4 inline-flex h-9 items-center rounded-lg bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-colors duration-200 group-hover:bg-primary-foreground group-hover:text-primary">Claim slot</span>
               </span>
             </Link>
           </li>

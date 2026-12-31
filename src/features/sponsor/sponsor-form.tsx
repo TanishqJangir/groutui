@@ -39,7 +39,7 @@ export function SponsorForm() {
     <form action={pay}>
       <div className="grid gap-[3px] sm:grid-cols-[repeat(2,minmax(0,1fr))_9rem]">
         <label className={`${tile} group/name h-36 rounded-t-2xl pt-5 pb-3 sm:col-span-2 sm:h-44 sm:rounded-tr-[3px]`}>
-          <span className="text-[15px] leading-none text-muted-foreground">Title sponsor</span>
+          <span className="text-[15px] leading-none text-muted-foreground">Sponsor</span>
           <span className="@container grid items-end leading-[1.2] font-[560] tracking-[-0.045em]" style={{ "--em": brand ? em : EMPTY } as CSSProperties}>
             {!brand && (
               <span aria-hidden className={`${styles.fit} pointer-events-none col-start-1 row-start-1 whitespace-pre group-focus-within/name:opacity-35`}>

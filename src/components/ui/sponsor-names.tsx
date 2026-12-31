@@ -27,7 +27,7 @@ export function SponsorNames({ sponsors, className }: { sponsors: Sponsor[]; cla
       href={sponsors[at].href}
       target="_blank"
       rel="sponsored noopener"
-      aria-label={`Title sponsor: ${sponsors[at].name}. Visit site`}
+      aria-label={`Sponsor: ${sponsors[at].name}. Visit site`}
       onPointerEnter={hold}
       onPointerLeave={release}
       onFocus={hold}
