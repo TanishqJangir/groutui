@@ -42,3 +42,6 @@ next-env.d.ts
 
 # scratch work
 /rough/
+
+# the launch video, a project of its own
+/launch-video/
