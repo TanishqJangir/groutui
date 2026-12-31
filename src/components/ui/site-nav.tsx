@@ -1,5 +1,6 @@
 "use client";
 
+import "@fontsource/cookie/latin-400.css";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useId, useRef } from "react";
@@ -62,8 +63,27 @@ export function MobileMenu() {
             {label}
           </Link>
         ))}
+        <CoffeeLink className="my-2 flex h-11 w-fit px-4" text="text-2xl" />
       </nav>
     </div>
+  );
+}
+
+// Buy Me a Coffee's own button in its own colours and font. Made here because their script writes into the page with
+// document.write, which does nothing in an app like this.
+export function CoffeeLink({ className, text = "" }: { className: string; text?: string }) {
+  return (
+    <a
+      href={siteConfig.coffeeUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Buy me a coffee"
+      className={`shrink-0 items-center gap-2 rounded-lg bg-[#fd0] whitespace-nowrap text-black transition-colors hover:bg-[#ffe640] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground ${className}`}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- a small drawing, nothing to optimise */}
+      <img src="/buymeacoffee.svg" alt="" className="h-5 w-auto" />
+      <span className={`font-[Cookie] leading-none ${text}`}>Buy me a coffee</span>
+    </a>
   );
 }
 

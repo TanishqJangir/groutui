@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "./icons";
-import { GitHubLink, SiteNav } from "./site-nav";
+import { CoffeeLink, GitHubLink, SiteNav } from "./site-nav";
 import { ThemeToggle } from "./theme-toggle";
 
 // The bar across the top of every page. `search` sits left of the icons, `after` right of them (the menu on phones).
@@ -21,6 +21,8 @@ export function SiteHeader({ search, after, className = "" }: { search?: ReactNo
       </div>
       <div className="flex items-center gap-1">
         {search}
+        {/* Below 1280px only the cup fits, and on phones it is in the menu. */}
+        <CoffeeLink className="mx-1.5 hidden h-9 px-2.5 md:flex xl:px-3" text="text-xl max-xl:hidden" />
         <GitHubLink />
         <ThemeToggle />
         {after}

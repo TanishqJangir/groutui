@@ -4,4 +4,5 @@ export const siteConfig = {
   name: "Grout UI",
   version: pkg.version,
   repoUrl: "https://github.com/TanishqJangir/groutui",
+  coffeeUrl: "https://buymeacoffee.com/tanishqjangir",
 };
