@@ -24,8 +24,9 @@ export async function generateMetadata({
 }
 
 // In a gallery tile the page is shown scaled down, so canvases are told of only as many pixels as can be seen there.
-// It has to run before any component does. A quarter over, as the browser resizes them once more.
-const tileRatio = `{const f=window.frameElement;if(f&&"tile" in f.dataset){const r=devicePixelRatio*Math.min(1,1.25*f.getBoundingClientRect().width/f.offsetWidth);Object.defineProperty(window,"devicePixelRatio",{get:()=>r})}}`;
+// A quarter over, as the browser resizes them once more. The tile is also told when a component asks for WebGL, as only
+// so many can run at once. It has to run before any component does.
+const tileSetup = `{const f=window.frameElement;if(f&&"tile" in f.dataset){const r=devicePixelRatio*Math.min(1,1.25*f.getBoundingClientRect().width/f.offsetWidth);Object.defineProperty(window,"devicePixelRatio",{get:()=>r});const c=HTMLCanvasElement.prototype,g=c.getContext;c.getContext=function(t,...a){if(/webgl/.test(t))f.dispatchEvent(new Event("webgl",{bubbles:true}));return g.call(this,t,...a)}}}`;
 
 export default async function PreviewPage({
   params,
@@ -35,7 +36,7 @@ export default async function PreviewPage({
   if (!doc) notFound();
   return (
     <main className="flex min-h-dvh flex-col">
-      <script dangerouslySetInnerHTML={{ __html: tileRatio }} />
+      <script dangerouslySetInnerHTML={{ __html: tileSetup }} />
       {previews[href]}
       <PreviewLinks />
       {!doc.ownColours && <PreviewThemeToggle />}

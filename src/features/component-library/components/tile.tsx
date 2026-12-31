@@ -16,14 +16,20 @@ const noteScroll = () => {
   lastScroll = performance.now();
 };
 
+// The tiles running WebGL, longest unseen first. Chrome ends the oldest context past 16, which leaves its canvas blank,
+// so only this many are kept. Tiles without WebGL are all kept.
+const webglLimit = 10;
+const webglTiles = new Set<{ shown: boolean; end: () => void }>();
+
 // A plain press of the mouse, which opens a tile. Not a finger, which may be starting to scroll.
 const opens = (event: PointerEvent | ReactPointerEvent) =>
   event.pointerType === "mouse" && event.button === 0 && !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey);
 
-// A component in the gallery, running for as long as it can be seen, with its name and a link to its page.
+// A component in the gallery, started when it is first seen and paused while it is not, with its name and a link to its page.
 export function Tile({ href, name, note }: { href: string; name: string; note?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(false);
+  const [shown, setShown] = useState(false);
   const { setOpening } = useWorkspace();
   const router = useRouter();
   const pressed = useRef(false);
@@ -31,26 +37,44 @@ export function Tile({ href, name, note }: { href: string; name: string; note?: 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
     let resume: ReturnType<typeof setTimeout>;
+    const area = box.current!;
+    const tile = { shown: false, end: () => setLive(false) };
     const seen = new IntersectionObserver(
-      ([entry]) => {
+      (entries) => {
+        const entry = entries.at(-1)!;
         clearTimeout(timer);
-        const visible = entry.isIntersecting;
-        // Starting and ending a tile both hold up the page for a moment, so they wait until it has stopped scrolling.
-        const change = () => {
+        tile.shown = entry.isIntersecting;
+        setShown(tile.shown);
+        // To the end of the line, as the last one seen.
+        if (webglTiles.delete(tile)) webglTiles.add(tile);
+        if (entry.intersectionRatio < 0.1) return;
+        // Starting a tile holds up the page for a moment, so it waits until it has stopped scrolling.
+        const start = () => {
           const now = performance.now();
-          const at = Math.max(lastScroll + 150, visible ? nextStart : 0);
+          const at = Math.max(lastScroll + 150, nextStart);
           if (now < at) {
-            timer = setTimeout(change, at - now);
+            timer = setTimeout(start, at - now);
             return;
           }
-          if (visible) nextStart = now + 120;
-          setLive(visible);
+          nextStart = now + 120;
+          setLive(true);
         };
-        change();
+        start();
       },
-      { threshold: 0.1 },
+      { threshold: [0, 0.1] },
     );
-    seen.observe(box.current!);
+    // Sent by the preview page as its component asks for WebGL.
+    const makeRoom = () => {
+      webglTiles.add(tile);
+      for (const old of webglTiles) {
+        if (webglTiles.size <= webglLimit) break;
+        if (old.shown || old === tile) continue;
+        webglTiles.delete(old);
+        old.end();
+      }
+    };
+    area.addEventListener("webgl", makeRoom);
+    seen.observe(area);
     // The same function for every tile, so the page only ever has one of these.
     addEventListener("scroll", noteScroll, { passive: true });
     // The tiles share one thread with the page and would slow the opening of a link. A hidden frame draws nothing,
@@ -72,6 +96,8 @@ export function Tile({ href, name, note }: { href: string; name: string; note?: 
       clearTimeout(resume);
       document.removeEventListener("click", pause, true);
       document.removeEventListener("pointerdown", press, true);
+      area.removeEventListener("webgl", makeRoom);
+      webglTiles.delete(tile);
       seen.disconnect();
       setLive(false);
     };
@@ -82,7 +108,10 @@ export function Tile({ href, name, note }: { href: string; name: string; note?: 
       {/* Grows into the preview of the same name on the component's page (see styles/panels.css). */}
       <ViewTransition name={href} share={{ open: "open", default: "none" }} default="none">
         <div ref={box} className="@container relative aspect-[16/10] overflow-hidden rounded-md bg-surface">
-          {live && <Frame href={href} name={name} />}
+          {/* Unlike display: none, this stops the frame's animation and keeps its size, so it goes on where it was. */}
+          <div className="absolute inset-0" style={{ contentVisibility: shown ? undefined : "hidden" }}>
+            {live && <Frame href={href} name={name} />}
+          </div>
           {/* Over the component, so its edge shows whatever its colours. */}
           <span aria-hidden className="pointer-events-none absolute inset-0 rounded-md ring-1 ring-foreground/10 ring-inset" />
         </div>
