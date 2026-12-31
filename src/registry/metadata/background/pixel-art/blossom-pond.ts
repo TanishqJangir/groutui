@@ -11,13 +11,17 @@ export const blossomPond: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Click the water for ripples, or a koi to startle it",
-  files: ["blossom-pond.tsx"],
+  file: "blossom-pond.tsx",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages. Needs WebGL 2.",
   usage: {
     intro: "Import BlossomPond and set its height with a class. It fills the full width, and the garden is laid out to fit any shape. Anything inside sits on top.",
-    imports: `import { BlossomPond } from "@/components/ui/blossom-pond"`,
-    example: `<BlossomPond className="h-96 rounded-xl" />`,
+    imports: `import {
+  BlossomPond,
+} from "@/components/ui/blossom-pond"`,
+    example: `<BlossomPond
+  className="h-96 rounded-xl"
+/>`,
   },
   usageNote:
     "The pond has its own colours and looks the same in light and dark mode. The water is lively, so give small text a card of its own.",

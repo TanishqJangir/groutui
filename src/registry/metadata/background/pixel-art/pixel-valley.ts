@@ -12,14 +12,20 @@ export const pixelValley: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: 'Open "Try the props" to change the colour',
-  files: ["pixel-valley.tsx"],
+  file: "pixel-valley.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
     intro: "Import PixelValley and put your hero inside it. The top and middle stay clear for a headline.",
-    imports: `import { PixelValley } from "@/components/ui/pixel-valley"`,
+    imports: `import {
+  PixelValley,
+} from "@/components/ui/pixel-valley"`,
     example: `<PixelValley className="min-h-dvh">
-  <h1 className="pt-40 text-center text-6xl font-medium text-[#0b0c10]">Your headline</h1>
+  <h1
+    className="pt-40 text-center text-6xl font-medium text-[#0b0c10]"
+  >
+    Your headline
+  </h1>
 </PixelValley>`,
   },
   usageNote:

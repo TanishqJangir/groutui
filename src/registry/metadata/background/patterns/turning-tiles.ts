@@ -10,14 +10,22 @@ export const turningTiles: ComponentDoc = {
   isNew: true,
   demoContent: true,
   hint: "Run over the tiles to turn them, or press one to swap it",
-  files: ["turning-tiles.tsx"],
+  file: "turning-tiles.tsx",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages, pictures or WebGL.",
   usage: {
     intro: "Import TurningTiles and put your page inside it. It finds your text, pictures and buttons by itself and leaves plain tiles behind them.",
-    imports: `import { TurningTiles } from "@/components/ui/turning-tiles"`,
-    example: `<TurningTiles className="grid min-h-dvh place-items-center px-6 text-center">
-  <h1 className="max-w-3xl text-7xl font-semibold tracking-tight">Your headline</h1>
+    imports: `import {
+  TurningTiles,
+} from "@/components/ui/turning-tiles"`,
+    example: `<TurningTiles
+  className="grid min-h-dvh place-items-center px-6 text-center"
+>
+  <h1
+    className="max-w-3xl text-7xl font-semibold tracking-tight"
+  >
+    Your headline
+  </h1>
 </TurningTiles>`,
   },
   usageNote:

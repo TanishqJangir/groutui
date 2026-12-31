@@ -11,12 +11,14 @@ export const pixelWeather: ComponentDoc = {
   isNew: true,
   ownColours: true,
   hint: "Hold the sun and drag it along the bars, or type your city under Try the props",
-  files: ["pixel-weather.tsx"],
+  file: "pixel-weather.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
     intro: "Import PixelWeather and render it inside a box with a height. Pass a location for that place's weather today; without one it shows a sample day.",
-    imports: `import { PixelWeather } from "@/components/ui/pixel-weather"`,
+    imports: `import {
+  PixelWeather,
+} from "@/components/ui/pixel-weather"`,
     example: `<div className="h-[640px]">
   <PixelWeather location="Mumbai" />
 </div>`,

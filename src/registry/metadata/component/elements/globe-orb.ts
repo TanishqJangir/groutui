@@ -9,14 +9,20 @@ export const globeOrb: ComponentDoc = {
     "A glass globe pinned to the bottom-left corner, its lattice turning slowly, that spins up its T monogram like a coin on hover.",
   isNew: true,
   hint: "Hover the globe to spin it",
-  files: ["orb-shader.ts", "globe-orb.tsx"],
+  file: "globe-orb.tsx",
   dependencies: [],
   requirements:
     "Next.js, React and Tailwind CSS v4, plus a cn helper at @/lib/utils. It draws with WebGL2 and falls back to CSS and SVG without it.",
   usage: {
     intro: "Import GlobeOrb and render it once. It pins itself to the bottom-left corner of the screen.",
-    imports: `import { GlobeOrb } from "@/components/ui/globe-orb"`,
-    example: `export default function Layout({ children }: { children: React.ReactNode }) {
+    imports: `import {
+  GlobeOrb,
+} from "@/components/ui/globe-orb"`,
+    example: `export default function Layout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   return (
     <>
       {children}

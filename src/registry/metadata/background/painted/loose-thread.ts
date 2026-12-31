@@ -11,14 +11,22 @@ export const looseThread: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Pluck the gold thread, and move the light over the silk",
-  files: ["loose-thread/loose-thread.tsx", "loose-thread/stitches.ts", "loose-thread/silk.ts"],
+  file: "loose-thread/loose-thread.tsx",
   dependencies: [],
-  requirements: "React and Tailwind CSS v4. No extra packages to install. Keep the three files together in one folder. The scene needs WebGL 2.",
+  requirements: "React and Tailwind CSS v4. No extra packages to install. The scene needs WebGL 2.",
   usage: {
     intro: "Import LooseThread and put your hero inside it. The bird, the sun and the thread keep to the lower part, so keep a headline above them.",
-    imports: `import { LooseThread } from "@/components/ui/loose-thread/loose-thread"`,
-    example: `<LooseThread className="min-h-dvh px-6 pt-28 text-center">
-  <h1 className="text-7xl font-medium tracking-tight text-[#fbeedd]">Your headline</h1>
+    imports: `import {
+  LooseThread,
+} from "@/components/ui/loose-thread"`,
+    example: `<LooseThread
+  className="min-h-dvh px-6 pt-28 text-center"
+>
+  <h1
+    className="text-7xl font-medium tracking-tight text-[#fbeedd]"
+  >
+    Your headline
+  </h1>
 </LooseThread>`,
   },
   usageNote: "Use light text and keep it in the upper part, in the middle or on the left. It reads well by day and by night. The scene looks the same in light and dark mode.",

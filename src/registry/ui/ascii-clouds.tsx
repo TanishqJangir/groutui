@@ -28,8 +28,8 @@ export function useNight() {
   return night
 }
 
-const CELL = 5
-const FRAME_MS = 1000 / 24
+export const CELL = 5
+export const FRAME_MS = 1000 / 24
 // Dark to bright: denser glyphs read as brighter cloud.
 const RAMP = ['.', ':', '-', '=', '+', '*', '#', '%', '@']
 // The sun and moon use a long ramp on a finer grid, so it reads as detailed.
@@ -39,7 +39,7 @@ const FINE_CELL = CELL / 2
 // Sparse glyphs for the sky itself: denser toward the horizon and the glow.
 const SKY = [' ', '.', '.', ':', '-', '=', '+', '*']
 
-const hash = (x: number, y: number, z: number) => {
+export const hash = (x: number, y: number, z: number) => {
   const n = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453
   return n - Math.floor(n)
 }

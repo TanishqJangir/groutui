@@ -10,17 +10,26 @@ export const petals: ComponentDoc = {
     "Petals that tumble down on the wind, small ones far away and big ones close by. Lay them over any section, in any colours.",
   isNew: true,
   hint: "Try the colours and sliders",
-  files: ["petals.tsx"],
+  file: "petals.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
     intro: "Import Petals and drop it inside a box with position: relative.",
-    imports: `import { Petals } from "@/components/ui/petals"`,
+    imports: `import {
+  Petals,
+} from "@/components/ui/petals"`,
     example: `export function Hero() {
   return (
     <section className="relative h-dvh">
-      <h1>Spring is here</h1>
-      <Petals colors={["#f9a8c4", "#fbd0de"]} count={50} speed={0.8} size={30} />
+      <h1>
+        Spring is here
+      </h1>
+      <Petals
+        colors={["#f9a8c4", "#fbd0de"]}
+        count={50}
+        speed={0.8}
+        size={30}
+      />
     </section>
   )
 }`,

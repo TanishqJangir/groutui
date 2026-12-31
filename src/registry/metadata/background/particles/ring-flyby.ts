@@ -11,14 +11,20 @@ export const ringFlyby: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Move the cursor over the ring: the grains rise and part around it",
-  files: ["ring-flyby.tsx"],
+  file: "ring-flyby.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import RingFlyby and put your hero inside it. The ring sweeps up from the bottom to the right edge, which leaves the sky at the top left open for a headline.",
-    imports: `import { RingFlyby } from "@/components/ui/ring-flyby"`,
+    imports: `import {
+  RingFlyby,
+} from "@/components/ui/ring-flyby"`,
     example: `<RingFlyby className="min-h-dvh p-12">
-  <h1 className="max-w-xl text-6xl font-bold text-white">Your headline</h1>
+  <h1
+    className="max-w-xl text-6xl font-bold text-white"
+  >
+    Your headline
+  </h1>
 </RingFlyby>`,
   },
   usageNote: "Use white text and keep it at the top left, in the open sky. On a phone the whole top is open. It looks the same in light and dark mode.",

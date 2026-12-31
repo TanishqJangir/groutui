@@ -11,14 +11,22 @@ export const flutedGlass: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Move the cursor to bend the ribs and bring the light closer",
-  files: ["fluted-glass.tsx"],
+  file: "fluted-glass.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL. No extra packages to install.",
   usage: {
     intro: "Import FlutedGlass and put your hero inside it. The light stays low, which leaves the top dark for a headline.",
-    imports: `import { FlutedGlass } from "@/components/ui/fluted-glass"`,
-    example: `<FlutedGlass className="flex min-h-dvh justify-center px-6 pt-32">
-  <h1 className="text-center text-6xl font-bold text-white">Your headline</h1>
+    imports: `import {
+  FlutedGlass,
+} from "@/components/ui/fluted-glass"`,
+    example: `<FlutedGlass
+  className="flex min-h-dvh justify-center px-6 pt-32"
+>
+  <h1
+    className="text-center text-6xl font-bold text-white"
+  >
+    Your headline
+  </h1>
 </FlutedGlass>`,
   },
   usageNote: "Use white text and keep it in the upper half, away from the brightest light. It looks the same in light and dark mode.",

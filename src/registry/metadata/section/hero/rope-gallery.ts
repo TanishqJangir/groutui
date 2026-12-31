@@ -10,12 +10,15 @@ export const ropeGallery: ComponentDoc = {
     "Photos pegged to a round rope that turns below a navbar. Each link hangs up its own set, and a photo you take down flies to the left with its story on the right.",
   isNew: true,
   hint: "Drag the rope, click a photo, or pick another section",
-  files: ["rope-gallery.tsx"],
+  file: "rope-gallery.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
     intro: "Import RopeGallery and describe your sections: each one is a link in the navbar with a heading and its photos.",
-    imports: `import { RopeGallery, type RopeSection } from "@/components/ui/rope-gallery"`,
+    imports: `import {
+  RopeGallery,
+  type RopeSection,
+} from "@/components/ui/rope-gallery"`,
     example: `const sections: RopeSection[] = [
   {
     name: "Weddings",
@@ -26,7 +29,10 @@ export const ropeGallery: ComponentDoc = {
         title: "First dance",
         note: "Lisbon, June",
         text: "They had practised for weeks and forgot all of it.",
-        facts: [["Camera", "Leica M6"], ["Film", "Portra 400"]],
+        facts: [
+          ["Camera", "Leica M6"],
+          ["Film", "Portra 400"],
+        ],
       },
       // five to ten photos
     ],
@@ -35,7 +41,12 @@ export const ropeGallery: ComponentDoc = {
 ]
 
 export function Work() {
-  return <RopeGallery brand="Ana Reis" sections={sections} />
+  return (
+    <RopeGallery
+      brand="Ana Reis"
+      sections={sections}
+    />
+  )
 }`,
   },
   usageNote:

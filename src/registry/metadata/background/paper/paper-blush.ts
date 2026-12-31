@@ -10,14 +10,22 @@ export const paperBlush: ComponentDoc = {
   isNew: true,
   demoContent: true,
   hint: "Brush over the petals, and click to send a ring through them",
-  files: ["paper-blush.tsx"],
+  file: "paper-blush.tsx",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages to install. The paper needs WebGL 2.",
   usage: {
     intro: "Import PaperBlush and put your hero inside it, or wrap a whole page. Set colors to your brand colours.",
-    imports: `import { PaperBlush } from "@/components/ui/paper-blush"`,
-    example: `<PaperBlush className="min-h-dvh px-6 pt-40 text-center">
-  <h1 className="text-7xl font-medium tracking-tight">Your headline</h1>
+    imports: `import {
+  PaperBlush,
+} from "@/components/ui/paper-blush"`,
+    example: `<PaperBlush
+  className="min-h-dvh px-6 pt-40 text-center"
+>
+  <h1
+    className="text-7xl font-medium tracking-tight"
+  >
+    Your headline
+  </h1>
 </PaperBlush>`,
   },
   usageNote:

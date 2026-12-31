@@ -11,14 +11,22 @@ export const saturnEdge: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Move the cursor over the rings and the grains light up in bright white",
-  files: ["saturn-edge.tsx"],
+  file: "saturn-edge.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import SaturnEdge and put your hero inside it. The picture darkens towards the bottom, which leaves room there for a headline.",
-    imports: `import { SaturnEdge } from "@/components/ui/saturn-edge"`,
-    example: `<SaturnEdge className="flex min-h-dvh items-end p-12">
-  <h1 className="max-w-md text-6xl font-bold text-white">Your headline</h1>
+    imports: `import {
+  SaturnEdge,
+} from "@/components/ui/saturn-edge"`,
+    example: `<SaturnEdge
+  className="flex min-h-dvh items-end p-12"
+>
+  <h1
+    className="max-w-md text-6xl font-bold text-white"
+  >
+    Your headline
+  </h1>
 </SaturnEdge>`,
   },
   usageNote: "Use white text and keep it at the bottom left. It looks the same in light and dark mode.",

@@ -11,15 +11,23 @@ export const hilltopSunset: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Turn on the demo content to see a page on it",
-  files: ["hilltop-sunset.tsx"],
+  file: "hilltop-sunset.tsx",
   assets: "demo/hilltop-sunset",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages to install.",
   usage: {
     intro: "Import HilltopSunset and put your hero inside it. The hill fills the lower half, which leaves the sky for your content.",
-    imports: `import { HilltopSunset } from "@/components/ui/hilltop-sunset"`,
-    example: `<HilltopSunset className="min-h-dvh px-6 pt-32 text-center">
-  <h1 className="text-7xl font-light text-[#17332a]">Your headline</h1>
+    imports: `import {
+  HilltopSunset,
+} from "@/components/ui/hilltop-sunset"`,
+    example: `<HilltopSunset
+  className="min-h-dvh px-6 pt-32 text-center"
+>
+  <h1
+    className="text-7xl font-light text-[#17332a]"
+  >
+    Your headline
+  </h1>
 </HilltopSunset>`,
   },
   usageNote: "Use dark text and keep it in the middle of the sky, clear of the tree on the left. It looks the same in light and dark mode.",

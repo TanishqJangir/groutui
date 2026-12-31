@@ -22,15 +22,15 @@ export type ComponentDoc = {
   demoContent?: boolean;
   // How to interact with the live preview, shown in the toolbar.
   hint: string;
-  // Files under src/registry/ui, in install order.
-  files: string[];
+  // Under src/registry/ui. What it imports from other files there is merged into it (see merge-files.ts).
+  file: string;
   // A folder under public with the pictures the files load, when they are not passed as props.
   assets?: string;
   // npm packages the files import, beyond React and Tailwind. Drives the
   // install command; leave empty when there are none.
   dependencies: string[];
   requirements: string;
-  // Two blocks in the Usage tab: what to import, then how to render it.
+  // The example in the Usage tab: what to import, then how to render it.
   usage: { intro: string; imports: string; example: string };
   usageNote: string;
   props: Prop[];

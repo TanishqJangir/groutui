@@ -10,14 +10,22 @@ export const foldingFans: ComponentDoc = {
   isNew: true,
   demoContent: true,
   hint: "Run over the fans to flick them, or press one to set off the whole wall",
-  files: ["folding-fans.tsx"],
+  file: "folding-fans.tsx",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages, pictures or WebGL.",
   usage: {
     intro: "Import FoldingFans and put your page inside it. It finds your text, pictures and buttons by itself and puts blank fans behind them.",
-    imports: `import { FoldingFans } from "@/components/ui/folding-fans"`,
-    example: `<FoldingFans className="grid min-h-dvh place-items-center px-6 text-center">
-  <h1 className="max-w-3xl text-7xl font-semibold tracking-tight">Your headline</h1>
+    imports: `import {
+  FoldingFans,
+} from "@/components/ui/folding-fans"`,
+    example: `<FoldingFans
+  className="grid min-h-dvh place-items-center px-6 text-center"
+>
+  <h1
+    className="max-w-3xl text-7xl font-semibold tracking-tight"
+  >
+    Your headline
+  </h1>
 </FoldingFans>`,
   },
   usageNote:

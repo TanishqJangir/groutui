@@ -10,20 +10,33 @@ export const pictureFloor: ComponentDoc = {
     "A floor of pictures sliding past on endless belts. The one under your cursor stands up to face you, and now and then a swell runs through them all.",
   isNew: true,
   hint: "Move your cursor over the floor",
-  files: ["picture-floor.tsx"],
+  file: "picture-floor.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
     intro: "Import PictureFloor and give it your pictures. It lays as many belts as its box needs and repeats the pictures to fill them.",
-    imports: `import { PictureFloor } from "@/components/ui/picture-floor"`,
+    imports: `import {
+  PictureFloor,
+} from "@/components/ui/picture-floor"`,
     example: `const images = [
-  { src: "/photos/harbour.webp", alt: "Boats in a harbour" },
-  { src: "/photos/market.webp", alt: "A fruit stall" },
+  {
+    src: "/photos/harbour.webp",
+    alt: "Boats in a harbour",
+  },
+  {
+    src: "/photos/market.webp",
+    alt: "A fruit stall",
+  },
   // twelve or more look best
 ]
 
 export function Gallery() {
-  return <PictureFloor images={images} className="h-[600px]" />
+  return (
+    <PictureFloor
+      images={images}
+      className="h-[600px]"
+    />
+  )
 }`,
   },
   usageNote:

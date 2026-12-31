@@ -10,16 +10,24 @@ export const glassDrops: ComponentDoc = {
   isNew: true,
   demoContent: true,
   hint: "Move the cursor: a small drop follows it and melts into the others",
-  files: ["glass-drops.tsx"],
+  file: "glass-drops.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL. No extra packages to install.",
   usage: {
     intro: "Import GlassDrops and wrap your page in it, for example in your layout. Set tint to your brand colour.",
-    imports: `import { GlassDrops } from "@/components/ui/glass-drops"`,
+    imports: `import {
+  GlassDrops,
+} from "@/components/ui/glass-drops"`,
     example: `<GlassDrops tint="#6a5cff">
-  <header>...</header>
-  <main>...</main>
-  <footer>...</footer>
+  <header>
+    ...
+  </header>
+  <main>
+    ...
+  </main>
+  <footer>
+    ...
+  </footer>
 </GlassDrops>`,
   },
   usageNote:

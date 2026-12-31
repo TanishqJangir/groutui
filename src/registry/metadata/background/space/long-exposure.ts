@@ -10,14 +10,22 @@ export const longExposure: ComponentDoc = {
   isNew: true,
   demoContent: true,
   hint: "Switch between light and dark to develop the plate",
-  files: ["long-exposure.tsx"],
+  file: "long-exposure.tsx",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages or pictures. The galaxy needs WebGL 2.",
   usage: {
     intro: "Import LongExposure and put your hero inside it. The upper left is the emptiest part of the sky, so that is the place for a headline.",
-    imports: `import { LongExposure } from "@/components/ui/long-exposure"`,
-    example: `<LongExposure className="min-h-dvh px-10 pt-32">
-  <h1 className="max-w-3xl text-7xl tracking-tight">Your headline</h1>
+    imports: `import {
+  LongExposure,
+} from "@/components/ui/long-exposure"`,
+    example: `<LongExposure
+  className="min-h-dvh px-10 pt-32"
+>
+  <h1
+    className="max-w-3xl text-7xl tracking-tight"
+  >
+    Your headline
+  </h1>
 </LongExposure>`,
   },
   usageNote:

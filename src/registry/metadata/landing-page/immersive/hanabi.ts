@@ -10,30 +10,16 @@ export const hanabi: ComponentDoc = {
   isNew: true,
   ownColours: true,
   hint: "Watch the deal, drag the wheel, then scroll to the fireworks",
-  files: [
-    "hanabi/hanabi.tsx",
-    "hanabi/hanabi.module.css",
-    "hanabi/festival.ts",
-    "hanabi/opening.tsx",
-    "hanabi/opening.module.css",
-    "deal-wheel.tsx",
-    "deal-wheel.module.css",
-    "hanabi/programme.tsx",
-    "hanabi/programme.module.css",
-    "hanabi/stalls.tsx",
-    "hanabi/stalls.module.css",
-    "hanabi/tickets.tsx",
-    "hanabi/tickets.module.css",
-    "hanabi/fireworks.tsx",
-    "hanabi/burst.tsx",
-  ],
+  file: "hanabi/hanabi.tsx",
   assets: "demo/hanabi",
   dependencies: ["@fontsource/reggae-one", "@fontsource/zen-maru-gothic"],
   requirements:
-    "Next.js, React 19 and Tailwind CSS v4, and the Reggae One and Zen Maru Gothic font packages. Keep the hanabi folder and the two deal-wheel files side by side.",
+    "Next.js, React 19 and Tailwind CSS v4, and the Reggae One and Zen Maru Gothic font packages.",
   usage: {
     intro: "Import Hanabi and render it as the whole page.",
-    imports: `import { Hanabi } from "@/components/ui/hanabi/hanabi"`,
+    imports: `import {
+  Hanabi,
+} from "@/components/ui/hanabi"`,
     example: `export default function Page() {
   return (
     <main>

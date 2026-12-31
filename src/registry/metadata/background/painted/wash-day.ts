@@ -10,15 +10,24 @@ export const washDay: ComponentDoc = {
   isNew: true,
   demoContent: true,
   hint: "Sweep the cursor past the washing",
-  files: ["wash-day.tsx"],
+  file: "wash-day.tsx",
   assets: "demo/wash-day",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages to install. The washing needs WebGL 2 and the picture in public/demo/wash-day.",
   usage: {
     intro: "Import WashDay and put your hero inside it. Everything above the line is bare wall, so that is the place for a headline.",
-    imports: `import { WashDay } from "@/components/ui/wash-day"`,
-    example: `<WashDay wall="#f2c94c" className="min-h-dvh px-6 pt-28 text-center">
-  <h1 className="text-7xl font-medium tracking-tight">Your headline</h1>
+    imports: `import {
+  WashDay,
+} from "@/components/ui/wash-day"`,
+    example: `<WashDay
+  wall="#f2c94c"
+  className="min-h-dvh px-6 pt-28 text-center"
+>
+  <h1
+    className="text-7xl font-medium tracking-tight"
+  >
+    Your headline
+  </h1>
 </WashDay>`,
   },
   usageNote:

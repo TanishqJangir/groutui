@@ -11,14 +11,22 @@ export const ferrofluid: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Sweep the cursor across the pool: it pulls up a long ridge of spikes",
-  files: ["ferrofluid.tsx"],
+  file: "ferrofluid.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL. No extra packages to install.",
   usage: {
     intro: "Import Ferrofluid and put your hero inside it. The liquid stays low, which leaves the sky open for a headline.",
-    imports: `import { Ferrofluid } from "@/components/ui/ferrofluid"`,
-    example: `<Ferrofluid className="flex min-h-dvh justify-center px-6 pt-24">
-  <h1 className="text-center text-6xl font-bold text-[#1c0508]">Your headline</h1>
+    imports: `import {
+  Ferrofluid,
+} from "@/components/ui/ferrofluid"`,
+    example: `<Ferrofluid
+  className="flex min-h-dvh justify-center px-6 pt-24"
+>
+  <h1
+    className="text-center text-6xl font-bold text-[#1c0508]"
+  >
+    Your headline
+  </h1>
 </Ferrofluid>`,
   },
   usageNote: "Use near-black text and keep it in the top third, above the spikes. It looks the same in light and dark mode.",

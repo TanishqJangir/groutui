@@ -10,12 +10,15 @@ export const areaChart: ComponentDoc = {
     "A total as it grows, with dots under the line and the period before in grey. What comes after the point you are reading fades back.",
   isNew: true,
   hint: "Move along the chart, then switch to 1 month",
-  files: ["chart-kit.tsx", "area-chart.tsx"],
+  file: "area-chart.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
-    intro: "Import AreaChart and give it one or more views. chart-kit holds what the simple charts share, so it is needed once.",
-    imports: `import { AreaChart, type AreaView } from "@/components/ui/area-chart"`,
+    intro: "Import AreaChart and give it one or more views.",
+    imports: `import {
+  AreaChart,
+  type AreaView,
+} from "@/components/ui/area-chart"`,
     example: `const views: AreaView[] = [
   {
     name: "Year",
@@ -29,7 +32,12 @@ export const areaChart: ComponentDoc = {
 ]
 
 export function Example() {
-  return <AreaChart title="Newsletter readers" views={views} />
+  return (
+    <AreaChart
+      title="Newsletter readers"
+      views={views}
+    />
+  )
 }`,
   },
   usageNote:

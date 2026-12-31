@@ -11,15 +11,23 @@ export const glassLoop: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Move the cursor to tilt the glass",
-  files: ["glass-loop.tsx"],
+  file: "glass-loop.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL. No extra packages to install.",
   usage: {
     intro:
       "Import GlassLoop and put your hero inside it. On a wide page the loop sits to the right, which leaves the left side open for a headline.",
-    imports: `import { GlassLoop } from "@/components/ui/glass-loop"`,
-    example: `<GlassLoop className="flex min-h-dvh items-center p-12">
-  <h1 className="max-w-md text-6xl font-bold text-[#17142b]">Your headline</h1>
+    imports: `import {
+  GlassLoop,
+} from "@/components/ui/glass-loop"`,
+    example: `<GlassLoop
+  className="flex min-h-dvh items-center p-12"
+>
+  <h1
+    className="max-w-md text-6xl font-bold text-[#17142b]"
+  >
+    Your headline
+  </h1>
 </GlassLoop>`,
   },
   usageNote:

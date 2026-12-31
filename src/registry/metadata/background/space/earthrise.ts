@@ -11,15 +11,23 @@ export const earthrise: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Watch the cities light up on the right, or move the sun with the props",
-  files: ["earthrise.tsx"],
+  file: "earthrise.tsx",
   assets: "demo/earthrise",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages. The Earth needs WebGL 2.",
   usage: {
     intro: "Import Earthrise and put your hero inside it. The dark sky above the Earth is the place for words.",
-    imports: `import { Earthrise } from "@/components/ui/earthrise"`,
-    example: `<Earthrise className="min-h-dvh px-6 pt-24 text-center">
-  <h1 className="text-7xl font-medium tracking-tight">Your headline</h1>
+    imports: `import {
+  Earthrise,
+} from "@/components/ui/earthrise"`,
+    example: `<Earthrise
+  className="min-h-dvh px-6 pt-24 text-center"
+>
+  <h1
+    className="text-7xl font-medium tracking-tight"
+  >
+    Your headline
+  </h1>
 </Earthrise>`,
   },
   usageNote:

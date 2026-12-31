@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import type { Geo, Lanyard } from './lanyard-3d'
+import { createLanyard, type Geo, type Lanyard } from './lanyard-3d'
 
 // The badge from the About section of ProcessLineAbout, without its ring and
 // with a longer strap, which hangs from the top edge of the box. Full size.
@@ -120,25 +120,22 @@ export function StretchableIdCard({
   useEffect(() => {
     if (!use3d) return
     let alive = true
-    import('./lanyard-3d')
-      .then(({ createLanyard }) =>
-        createLanyard(hostRef.current!, {
-          geo,
-          anchor: { ...pinAt(), angle: 0, pts: [], sx: 0, sy: 0 },
-          lineW: 0,
-          // Hidden until first seen, so the drop plays where it can be watched.
-          out: live.current.seen,
-          photo,
-          mark,
-          color: '#000',
-          onReady: () => alive && setReady(true),
-          onFail: () => alive && setFailed(true),
-          // The card can be flung anywhere, so it can be picked up anywhere.
-          grabRoot: document.body,
-          ring: false,
-          gravity: pull * scale,
-        }),
-      )
+    createLanyard(hostRef.current!, {
+      geo,
+      anchor: { ...pinAt(), angle: 0, pts: [], sx: 0, sy: 0 },
+      lineW: 0,
+      // Hidden until first seen, so the drop plays where it can be watched.
+      out: live.current.seen,
+      photo,
+      mark,
+      color: '#000',
+      onReady: () => alive && setReady(true),
+      onFail: () => alive && setFailed(true),
+      // The card can be flung anywhere, so it can be picked up anywhere.
+      grabRoot: document.body,
+      ring: false,
+      gravity: pull * scale,
+    })
       .then((l) => {
         if (!alive) return l.dispose()
         lanyard.current = l

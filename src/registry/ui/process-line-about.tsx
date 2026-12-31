@@ -9,7 +9,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from 'react'
-import type { Anchor, Geo, Lanyard } from './lanyard-3d'
+import { createLanyard, type Anchor, type Geo, type Lanyard } from './lanyard-3d'
 
 export type AboutSocial = { label: string; href: string; d: string; fill?: boolean }
 export type AboutTool = { name: string; color: string; d: string }
@@ -1121,20 +1121,17 @@ function About({
     let alive = true
     const sec = secRef.current!
     const host = hostRef.current!
-    import('./lanyard-3d')
-      .then(({ createLanyard }) =>
-        createLanyard(host, {
-          geo,
-          anchor,
-          lineW,
-          out: live.current.out,
-          photo: person.photo,
-          mark: person.mark,
-          color: accentRgb(sec),
-          onReady: () => alive && setReady(true),
-          onFail: () => alive && setFailed(true),
-        }),
-      )
+    createLanyard(host, {
+      geo,
+      anchor,
+      lineW,
+      out: live.current.out,
+      photo: person.photo,
+      mark: person.mark,
+      color: accentRgb(sec),
+      onReady: () => alive && setReady(true),
+      onFail: () => alive && setFailed(true),
+    })
       .then((l) => {
         if (!alive) return l.dispose()
         lanyard.current = l

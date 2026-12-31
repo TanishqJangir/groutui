@@ -9,22 +9,43 @@ export const dealWheel: ComponentDoc = {
     "Photo cards fan out from the top to both sides, turning face up on the way. Then the fan lifts into a big tilted wheel that drifts on its own, and that you can drag, flick or step through.",
   isNew: true,
   hint: "Watch the deal, then drag the wheel",
-  files: ["deal-wheel.tsx", "deal-wheel.module.css"],
+  file: "deal-wheel.tsx",
   dependencies: [],
-  requirements: "React and a bundler with CSS modules, such as Next.js or Vite. There are no packages to install.",
+  requirements: "React 19. There are no packages to install.",
   usage: {
     intro: "Import DealWheel and its WheelCard type, list your cards, then render the wheel inside a positioned box with a height.",
-    imports: `import { DealWheel, type WheelCard } from "@/components/ui/deal-wheel"`,
+    imports: `import {
+  DealWheel,
+  type WheelCard,
+} from "@/components/ui/deal-wheel"`,
     example: `const cards: WheelCard[] = [
-  { image: "/photos/lanterns.webp", title: "Paper lanterns", note: "Thu 5 Aug", tint: "#ff5a3c" },
-  { image: "/photos/drums.webp", title: "Taiko drums", note: "Fri 6 Aug", tint: "#ff9d2e" },
+  {
+    image: "/photos/lanterns.webp",
+    title: "Paper lanterns",
+    note: "Thu 5 Aug",
+    tint: "#ff5a3c",
+  },
+  {
+    image: "/photos/drums.webp",
+    title: "Taiko drums",
+    note: "Fri 6 Aug",
+    tint: "#ff9d2e",
+  },
   // about 34 in all, each with its own image
 ]
 
 export function Photos() {
   return (
-    <div className="relative h-dvh overflow-hidden">
-      <DealWheel cards={cards} label="Our photos" onPick={(i) => console.log(cards[i].title)} />
+    <div
+      className="relative h-dvh overflow-hidden"
+    >
+      <DealWheel
+        cards={cards}
+        label="Our photos"
+        onPick={(i) =>
+          console.log(cards[i].title)
+        }
+      />
     </div>
   )
 }`,

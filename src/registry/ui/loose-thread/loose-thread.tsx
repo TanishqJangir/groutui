@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { createSilk, type Sewn } from "./silk";
-import { BEAK, GOLD, HEIGHT, PART, sew, smooth, STRIDE, type Picture } from "./stitches";
+import { BEAK, cos, GOLD, HEIGHT, hypot, max, min, PART, sew, sin, smooth, sqrt, STRIDE, type Picture } from "./stitches";
 
 // A magpie, stitched in silk, has found the loose end of the sun. It pulls the gold thread out, loop by loop, and winds it
 // into a nest. When the sun is gone it is night, and the nest glows. Then the thread runs back and the sun is whole again.
@@ -24,7 +24,7 @@ export function LooseThread({ className = "h-96", children }: { className?: stri
   );
 }
 
-const { sin, cos, min, max, hypot, exp, sqrt } = Math;
+const { exp } = Math;
 const START = 0.14; // how much of the sun is already pulled out when the scene opens
 const KNOTS = 40; // points along the loose thread
 const TICK = 1 / 120; // seconds in one step of the thread

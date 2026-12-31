@@ -10,12 +10,15 @@ export const barChart: ComponentDoc = {
     "A bar chart in a card, with the period before standing next to each bar in grey. A small box reads the picked bar, and a switch moves the bars to another set.",
   isNew: true,
   hint: "Hover or press a bar, then switch to Last week",
-  files: ["chart-kit.tsx", "bar-chart.tsx"],
+  file: "bar-chart.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
-    intro: "Import BarChart and give it one or more views. chart-kit holds what the simple charts share, so it is needed once.",
-    imports: `import { BarChart, type BarView } from "@/components/ui/bar-chart"`,
+    intro: "Import BarChart and give it one or more views.",
+    imports: `import {
+  BarChart,
+  type BarView,
+} from "@/components/ui/bar-chart"`,
     example: `const views: BarView[] = [
   {
     name: "This week",
@@ -36,7 +39,12 @@ export const barChart: ComponentDoc = {
 ]
 
 export function Example() {
-  return <BarChart title="Cups of coffee sold" views={views} />
+  return (
+    <BarChart
+      title="Cups of coffee sold"
+      views={views}
+    />
+  )
 }`,
   },
   usageNote:

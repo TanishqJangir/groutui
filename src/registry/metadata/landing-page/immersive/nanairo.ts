@@ -10,28 +10,16 @@ export const nanairo: ComponentDoc = {
   isNew: true,
   ownColours: true,
   hint: "Watch the intro, hover the ring, then scroll",
-  files: [
-    "nanairo/nanairo.tsx",
-    "nanairo/nanairo.module.css",
-    "nanairo/animated-background.tsx",
-    "nanairo/animated-background.module.css",
-    "nanairo/week.ts",
-    "nanairo/week-stage.tsx",
-    "nanairo/week-stage.module.css",
-    "nanairo/preview.tsx",
-    "nanairo/preview.module.css",
-    "nanairo/phone.tsx",
-    "nanairo/phone.module.css",
-    "nanairo/rainbow.tsx",
-    "nanairo/rainbow.module.css",
-  ],
+  file: "nanairo/nanairo.tsx",
   assets: "demo/nanairo",
   dependencies: ["@fontsource/dela-gothic-one", "lucide-react"],
   requirements:
-    "Next.js, React 19 and Tailwind CSS v4, a cn helper at @/lib/utils, the Dela Gothic One font package and Lucide for the icons. Keep the files together in one folder.",
+    "Next.js, React 19 and Tailwind CSS v4, a cn helper at @/lib/utils, the Dela Gothic One font package and Lucide for the icons.",
   usage: {
     intro: "Import Nanairo and render it as the whole page.",
-    imports: `import { Nanairo } from "@/components/ui/nanairo/nanairo"`,
+    imports: `import {
+  Nanairo,
+} from "@/components/ui/nanairo"`,
     example: `export default function Page() {
   return (
     <main>

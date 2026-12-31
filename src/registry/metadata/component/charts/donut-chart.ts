@@ -10,25 +10,37 @@ export const donutChart: ComponentDoc = {
     "Parts of a whole as a ring of a hundred ticks, one for each percent, with a list beside it. Pick a part to see its share in the middle.",
   isNew: true,
   hint: "Hover or press a part, then switch to Weekend",
-  files: ["chart-kit.tsx", "donut-chart.tsx"],
+  file: "donut-chart.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
-    intro: "Import DonutChart and give it one or more views. chart-kit holds what the simple charts share, so it is needed once.",
-    imports: `import { DonutChart, type DonutView } from "@/components/ui/donut-chart"`,
+    intro: "Import DonutChart and give it one or more views.",
+    imports: `import {
+  DonutChart,
+  type DonutView,
+} from "@/components/ui/donut-chart"`,
     example: `const views: DonutView[] = [
   {
     name: "Weekday",
     data: [
       { label: "Sleep", value: 7.5 },
       { label: "Work", value: 8 },
-      { label: "Everything else", value: 8.5 },
+      {
+        label: "Everything else",
+        value: 8.5,
+      },
     ],
   },
 ]
 
 export function Example() {
-  return <DonutChart title="Where the day goes" views={views} suffix=" h" />
+  return (
+    <DonutChart
+      title="Where the day goes"
+      views={views}
+      suffix=" h"
+    />
+  )
 }`,
   },
   usageNote:

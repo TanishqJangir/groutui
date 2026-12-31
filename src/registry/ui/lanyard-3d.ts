@@ -1,9 +1,11 @@
 // Physics lanyard badge (three + Rapier), shared by StretchableIdCard and
-// ProcessLineAbout. Loaded only when the badge comes near the screen, so the
-// page never pays for it up front.
-import RAPIER from "@dimforge/rapier3d-compat";
-import * as THREE from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+// ProcessLineAbout. createLanyard loads both only when the badge comes near the
+// screen, so the page never pays for them up front.
+import type Rapier from "@dimforge/rapier3d-compat";
+import type * as Three from "three";
+
+let THREE: typeof Three;
+let RAPIER: typeof Rapier;
 
 // Badge sizes in px: ring, strap, clasp, card and the slot punched in it.
 export type Geo = {
@@ -160,7 +162,7 @@ async function textures(g: Geo, photoSrc: string, markSrc: string) {
 }
 
 /** Flat ribbon along pts (in the XY plane), width in world units; u runs along the length. */
-function setRibbon(geom: THREE.BufferGeometry, pts: THREE.Vector3[], width: number, uScale = 1) {
+function setRibbon(geom: Three.BufferGeometry, pts: Three.Vector3[], width: number, uScale = 1) {
   const n = pts.length,
     pos = new Float32Array(n * 6),
     uv = new Float32Array(n * 4);
@@ -229,15 +231,15 @@ const tube = (pts: number[][], r: number, closed = false, seg = 64) =>
   );
 
 /** Metal snap clasp, in px units, origin at the card's top edge. */
-function clasp(g: Geo, metal: THREE.Material, webbing: THREE.Material, seam: THREE.Texture) {
+function clasp(g: Geo, metal: Three.Material, webbing: Three.Material, seam: Three.Texture) {
   const c = g.clip,
     o = g.strapW / 2 + 2,
     grp = new THREE.Group();
   const add = (
-    geom: THREE.BufferGeometry,
-    mat: THREE.Material,
+    geom: Three.BufferGeometry,
+    mat: Three.Material,
     p: [number, number, number] = [0, 0, 0],
-    parent: THREE.Object3D = grp,
+    parent: Three.Object3D = grp,
   ) => {
     const m = new THREE.Mesh(geom, mat);
     m.position.set(...p);
@@ -318,6 +320,13 @@ function clasp(g: Geo, metal: THREE.Material, webbing: THREE.Material, seam: THR
 }
 
 export async function createLanyard(host: HTMLElement, o: LanyardOpts): Promise<Lanyard> {
+  const [three, physics, { RoomEnvironment }] = await Promise.all([
+    import("three"),
+    import("@dimforge/rapier3d-compat"),
+    import("three/examples/jsm/environments/RoomEnvironment.js"),
+  ]);
+  THREE = three;
+  RAPIER = physics.default;
   rapier ??= initRapier();
   const [, tx] = await Promise.all([rapier, textures(o.geo, o.photo, o.mark)]);
   const { geo: g, anchor } = o;
@@ -427,7 +436,7 @@ export async function createLanyard(host: HTMLElement, o: LanyardOpts): Promise<
   const zero = { x: 0, y: 0, z: 0 };
   const world = new RAPIER.World({ x: 0, y: -(o.gravity ?? GRAVITY_PX) * k, z: 0 });
   world.timestep = STEP;
-  const body = (d: RAPIER.RigidBodyDesc, x: number, y: number) =>
+  const body = (d: Rapier.RigidBodyDesc, x: number, y: number) =>
     world.createRigidBody(
       d.setTranslation(x, y, 0).setLinearDamping(4).setAngularDamping(4).setCanSleep(true),
     );
@@ -462,7 +471,7 @@ export async function createLanyard(host: HTMLElement, o: LanyardOpts): Promise<
     new THREE.Vector3(),
   ]);
   curve.curveType = "chordal";
-  const lerped: THREE.Vector3[] = [];
+  const lerped: Three.Vector3[] = [];
   const tmp = { v: new THREE.Vector3(), dir: new THREE.Vector3() };
   let out = o.out,
     thrown = o.out,
@@ -473,7 +482,7 @@ export async function createLanyard(host: HTMLElement, o: LanyardOpts): Promise<
     calm = 0,
     dirty = true,
     readied = false;
-  let drag: { offset: THREE.Vector3; ndc: THREE.Vector2 } | null = null;
+  let drag: { offset: Three.Vector3; ndc: Three.Vector2 } | null = null;
 
   // Drag the card with mouse, pen or finger (the canvas itself is pointer-events:none, so listen on window).
   const ray = new THREE.Raycaster(),

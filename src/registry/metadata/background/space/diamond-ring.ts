@@ -11,14 +11,22 @@ export const diamondRing: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Move the cursor round the moon, and the diamond follows",
-  files: ["diamond-ring.tsx"],
+  file: "diamond-ring.tsx",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages. Needs WebGL 2.",
   usage: {
     intro: "Import DiamondRing and put a few short lines in the middle of it. The dark disc is the place for words.",
-    imports: `import { DiamondRing } from "@/components/ui/diamond-ring"`,
-    example: `<DiamondRing className="grid min-h-dvh place-content-center text-center">
-  <h1 className="max-w-md text-6xl tracking-tight text-balance">Your headline</h1>
+    imports: `import {
+  DiamondRing,
+} from "@/components/ui/diamond-ring"`,
+    example: `<DiamondRing
+  className="grid min-h-dvh place-content-center text-center"
+>
+  <h1
+    className="max-w-md text-6xl tracking-tight text-balance"
+  >
+    Your headline
+  </h1>
 </DiamondRing>`,
   },
   usageNote:

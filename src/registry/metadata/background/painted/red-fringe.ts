@@ -11,15 +11,21 @@ export const redFringe: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Turn on the demo content to see a page on it",
-  files: ["red-fringe.tsx"],
+  file: "red-fringe.tsx",
   assets: "demo/red-fringe",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages to install.",
   usage: {
     intro: "Import RedFringe and put your hero inside it. The portrait fills the lower half, which leaves the plain upper half for your content.",
-    imports: `import { RedFringe } from "@/components/ui/red-fringe"`,
-    example: `<RedFringe className="min-h-dvh px-6 pt-32 text-center">
-  <h1 className="text-7xl text-[#33201a]">Your headline</h1>
+    imports: `import {
+  RedFringe,
+} from "@/components/ui/red-fringe"`,
+    example: `<RedFringe
+  className="min-h-dvh px-6 pt-32 text-center"
+>
+  <h1 className="text-7xl text-[#33201a]">
+    Your headline
+  </h1>
 </RedFringe>`,
   },
   usageNote: "Use dark text and keep it in the upper half. It looks the same in light and dark mode.",

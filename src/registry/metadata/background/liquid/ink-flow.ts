@@ -11,16 +11,31 @@ export const inkFlow: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Move the cursor to stir the inks and leave more colour",
-  files: ["ink-flow.tsx"],
+  file: "ink-flow.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import InkFlow and wrap your page in it, for example in your layout. Set colors to your own inks, or leave it out for blue, green, pink and orange.",
-    imports: `import { InkFlow } from "@/components/ui/ink-flow"`,
-    example: `<InkFlow colors={["#2457ff", "#00b981", "#ff2e88", "#ff8a1f"]}>
-  <header>...</header>
-  <main>...</main>
-  <footer>...</footer>
+    imports: `import {
+  InkFlow,
+} from "@/components/ui/ink-flow"`,
+    example: `<InkFlow
+  colors={[
+    "#2457ff",
+    "#00b981",
+    "#ff2e88",
+    "#ff8a1f",
+  ]}
+>
+  <header>
+    ...
+  </header>
+  <main>
+    ...
+  </main>
+  <footer>
+    ...
+  </footer>
 </InkFlow>`,
   },
   usageNote:

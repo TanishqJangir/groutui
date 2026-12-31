@@ -9,14 +9,16 @@ export const asciiCard: ComponentDoc = {
     "A ticket-style card with big ASCII words morphing over a cloudy sky.",
   isNew: true,
   hint: "Hover the letters, switch the preview theme for night",
-  files: ["ascii-clouds.tsx", "ascii-card.tsx"],
+  file: "ascii-card.tsx",
   dependencies: [],
   requirements:
-    "React and Tailwind CSS v4. It imports ASCII Clouds from the same folder, so add both files.",
+    "React and Tailwind CSS v4. There are no other packages to install.",
   usage: {
     intro:
       "Import AsciiCard and pass your content as children; it sits below the tear line. The corner labels and words are optional.",
-    imports: `import { AsciiCard } from "@/components/ui/ascii-card"`,
+    imports: `import {
+  AsciiCard,
+} from "@/components/ui/ascii-card"`,
     example: `<AsciiCard
   words={["HELLO", "HOLA", "CIAO"]}
   topLeft="To · Grout UI"
@@ -24,7 +26,10 @@ export const asciiCard: ComponentDoc = {
   bottomLeft="Say hello"
   bottomRight="Straight to my inbox"
 >
-  <p className="py-4 text-sm">Anything you put here sits below the tear line.</p>
+  <p className="py-4 text-sm">
+    Anything you put here sits below the
+    tear line.
+  </p>
 </AsciiCard>`,
   },
   usageNote:

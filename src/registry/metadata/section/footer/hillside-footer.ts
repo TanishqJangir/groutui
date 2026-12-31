@@ -10,21 +10,35 @@ export const hillsideFooter: ComponentDoc = {
   isNew: true,
   ownColours: true,
   hint: "Watch the wind cross the grass, and hover the big letters",
-  files: ["hillside-footer.tsx"],
+  file: "hillside-footer.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages or pictures to install.",
   usage: {
     intro: "Import HillsideFooter, put it at the end of your page, and pass your name and your links.",
-    imports: `import { HillsideFooter, type FooterColumn } from "@/components/ui/hillside-footer"`,
+    imports: `import {
+  HillsideFooter,
+  type FooterColumn,
+} from "@/components/ui/hillside-footer"`,
     example: `const columns: FooterColumn[] = [
   {
     title: "Product",
     links: [
-      { label: "Features", href: "/features" },
-      { label: "Pricing", href: "/pricing" },
+      {
+        label: "Features",
+        href: "/features",
+      },
+      {
+        label: "Pricing",
+        href: "/pricing",
+      },
     ],
   },
-  { title: "Company", links: [{ label: "About", href: "/about" }] },
+  {
+    title: "Company",
+    links: [
+      { label: "About", href: "/about" },
+    ],
+  },
 ]
 
 export function SiteFooter() {

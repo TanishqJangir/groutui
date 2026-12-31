@@ -9,18 +9,26 @@ export const ringIntro: ComponentDoc = {
     "An opening for your page. Portraits are dealt one by one into a tilted ring while a counter follows their loading to 100%. Then the camera dives inside and the ring keeps turning around you.",
   isNew: true,
   hint: "Watch the intro, then hover the cards",
-  files: ["ring-intro.tsx"],
+  file: "ring-intro.tsx",
   dependencies: ["@fontsource/instrument-serif"],
   requirements: "React and Tailwind CSS v4, plus the Instrument Serif font package for the name.",
   usage: {
     intro: "Import RingIntro, list your images, pass a name, and render it inside a box with a height.",
-    imports: `import { RingIntro } from "@/components/ui/ring-intro"`,
-    example: `const images = ["/portraits/one.webp", "/portraits/two.webp" /* about fifteen */]
+    imports: `import {
+  RingIntro,
+} from "@/components/ui/ring-intro"`,
+    example: `const images = [
+  "/portraits/one.webp",
+  "/portraits/two.webp" /* about fifteen */,
+]
 
 export function Hero() {
   return (
     <div className="h-dvh">
-      <RingIntro images={images} name="Tanishq Jangir" />
+      <RingIntro
+        images={images}
+        name="Tanishq Jangir"
+      />
     </div>
   )
 }`,

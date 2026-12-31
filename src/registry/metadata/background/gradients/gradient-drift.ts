@@ -11,14 +11,24 @@ export const gradientDrift: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: 'Drag it around, or open "Try the props" to change the type, shape and colours',
-  files: ["gradient-drift.tsx"],
+  file: "gradient-drift.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import GradientDrift, pick a type and a shape, and put your hero inside it.",
-    imports: `import { GradientDrift } from "@/components/ui/gradient-drift"`,
-    example: `<GradientDrift type="halftone" shape="mesh" className="flex min-h-dvh items-end p-10">
-  <h1 className="max-w-xl rounded-3xl bg-[#07080f] p-8 text-6xl font-semibold text-[#fff0dc]">Your headline</h1>
+    imports: `import {
+  GradientDrift,
+} from "@/components/ui/gradient-drift"`,
+    example: `<GradientDrift
+  type="halftone"
+  shape="mesh"
+  className="flex min-h-dvh items-end p-10"
+>
+  <h1
+    className="max-w-xl rounded-3xl bg-[#07080f] p-8 text-6xl font-semibold text-[#fff0dc]"
+  >
+    Your headline
+  </h1>
 </GradientDrift>`,
   },
   usageNote:

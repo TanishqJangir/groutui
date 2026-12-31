@@ -1,4 +1,4 @@
-import { readAssets, readComponentSources } from "@/features/component-library/lib/component-source";
+import { readAssets, readComponentSource } from "@/features/component-library/lib/component-source";
 import { allDocs } from "@/registry";
 
 // What `npx groutui add <slug>` downloads: /r/<slug>.json, one per doc, written at build time.
@@ -19,7 +19,7 @@ export async function GET(_request: Request, { params }: RouteContext<"/r/[file]
     requirements: doc.requirements,
     imports: doc.usage.imports,
     dependencies: doc.dependencies,
-    files: readComponentSources(doc),
+    files: [readComponentSource(doc)],
     assets: readAssets(doc),
   });
 }

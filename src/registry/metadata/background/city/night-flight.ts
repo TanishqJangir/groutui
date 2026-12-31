@@ -11,14 +11,22 @@ export const nightFlight: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Move the cursor over the buildings: their lights climb up from the street, then go out one by one",
-  files: ["night-flight.tsx"],
+  file: "night-flight.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import NightFlight and put your hero inside it. The upper half is open sky, which leaves room for a headline.",
-    imports: `import { NightFlight } from "@/components/ui/night-flight"`,
-    example: `<NightFlight className="min-h-dvh p-12 text-center">
-  <h1 className="text-6xl font-bold text-white">Your headline</h1>
+    imports: `import {
+  NightFlight,
+} from "@/components/ui/night-flight"`,
+    example: `<NightFlight
+  className="min-h-dvh p-12 text-center"
+>
+  <h1
+    className="text-6xl font-bold text-white"
+  >
+    Your headline
+  </h1>
 </NightFlight>`,
   },
   usageNote: "Use white text and keep it at the top, in the sky. It looks the same in light and dark mode.",

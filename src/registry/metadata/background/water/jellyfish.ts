@@ -11,14 +11,20 @@ export const jellyfish: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Move the cursor over a jellyfish: a wave of light runs through it",
-  files: ["jellyfish.tsx"],
+  file: "jellyfish.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import Jellyfish and put your hero inside it. The large one keeps to the right, which leaves the left and the dark bottom for your content.",
-    imports: `import { Jellyfish } from "@/components/ui/jellyfish"`,
-    example: `<Jellyfish className="min-h-dvh p-10 text-white">
-  <h1 className="max-w-md text-7xl">Your headline</h1>
+    imports: `import {
+  Jellyfish,
+} from "@/components/ui/jellyfish"`,
+    example: `<Jellyfish
+  className="min-h-dvh p-10 text-white"
+>
+  <h1 className="max-w-md text-7xl">
+    Your headline
+  </h1>
 </Jellyfish>`,
   },
   usageNote:

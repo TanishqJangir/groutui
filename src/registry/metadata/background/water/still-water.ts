@@ -10,16 +10,24 @@ export const stillWater: ComponentDoc = {
   isNew: true,
   demoContent: true,
   hint: "Move the cursor to leave ripples, and click for a bigger one",
-  files: ["still-water.tsx"],
+  file: "still-water.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL. No extra packages to install.",
   usage: {
     intro: "Import StillWater and wrap your page in it, for example in your layout. Set tint to your brand colour.",
-    imports: `import { StillWater } from "@/components/ui/still-water"`,
+    imports: `import {
+  StillWater,
+} from "@/components/ui/still-water"`,
     example: `<StillWater tint="#3b6cff">
-  <header>...</header>
-  <main>...</main>
-  <footer>...</footer>
+  <header>
+    ...
+  </header>
+  <main>
+    ...
+  </main>
+  <footer>
+    ...
+  </footer>
 </StillWater>`,
   },
   usageNote:

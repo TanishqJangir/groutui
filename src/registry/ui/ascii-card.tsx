@@ -1,12 +1,10 @@
 'use client'
 
 import { useEffect, useRef, type ReactNode } from 'react'
-import { AsciiClouds, useNight } from './ascii-clouds'
+import { AsciiClouds, CELL, FRAME_MS, hash, useNight } from './ascii-clouds'
 
 // Same cell and glyph size as the clouds banner, so the two grids line up.
-const CELL = 5
 const FONT_PX = 7
-const FRAME_MS = 1000 / 24
 const SCRAMBLE = '!<>-_\\/[]{}=+*^?#%&$@01'
 const HOLD_MS = 3200
 const MORPH_MS = 900
@@ -29,11 +27,6 @@ const FONT: Record<string, string[]> = {
   S: ['.####', '#....', '#....', '.###.', '....#', '....#', '####.'],
   T: ['#####', '..#..', '..#..', '..#..', '..#..', '..#..', '..#..'],
   U: ['#...#', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
-}
-
-const hash = (x: number, y: number, z: number) => {
-  const n = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453
-  return n - Math.floor(n)
 }
 
 // 0 empty, 1 letter, 2 extruded side (the 3D depth below and right).

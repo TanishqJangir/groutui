@@ -10,18 +10,27 @@ export const photoRing: ComponentDoc = {
     "A hero with a ring of curved photos turning below the headline. The far side fades into the page, and you can grab the ring and spin it.",
   isNew: true,
   hint: "Drag the ring to spin it",
-  files: ["photo-ring.tsx"],
+  file: "photo-ring.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
     intro: "Import PhotoRing, list your images, and put your headline and buttons inside it.",
-    imports: `import { PhotoRing } from "@/components/ui/photo-ring"`,
-    example: `const images = ["/photos/one.webp", "/photos/two.webp" /* about twelve */]
+    imports: `import {
+  PhotoRing,
+} from "@/components/ui/photo-ring"`,
+    example: `const images = [
+  "/photos/one.webp",
+  "/photos/two.webp" /* about twelve */,
+]
 
 export function Hero() {
   return (
     <PhotoRing images={images}>
-      <h1 className="mt-32 text-7xl font-medium">Your headline</h1>
+      <h1
+        className="mt-32 text-7xl font-medium"
+      >
+        Your headline
+      </h1>
     </PhotoRing>
   )
 }`,

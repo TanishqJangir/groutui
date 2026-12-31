@@ -9,12 +9,14 @@ export const misprint: ComponentDoc = {
   description: "A picture whose inks smear out of line under the cursor, show their print dots, and settle back.",
   isNew: true,
   hint: "Drag your cursor across the picture",
-  files: ["misprint.tsx"],
+  file: "misprint.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
     intro: "Import Misprint and give it a picture, its alt text and a size through className. The rest is optional.",
-    imports: `import { Misprint } from "@/components/ui/misprint"`,
+    imports: `import {
+  Misprint,
+} from "@/components/ui/misprint"`,
     example: `<Misprint
   src="/photos/portrait.webp"
   alt="A portrait of the drummer on stage"

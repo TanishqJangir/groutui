@@ -11,14 +11,22 @@ export const planetParade: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Rest the cursor on a planet: it bursts into grains and gathers again",
-  files: ["planet-parade.tsx"],
+  file: "planet-parade.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL. No extra packages to install.",
   usage: {
     intro: "Import PlanetParade and put your hero inside it. The Sun and the planets keep to the lower part, which leaves the top open for a headline.",
-    imports: `import { PlanetParade } from "@/components/ui/planet-parade"`,
-    example: `<PlanetParade className="flex min-h-dvh justify-center px-6 pt-24">
-  <h1 className="text-center text-6xl font-bold text-white">Your headline</h1>
+    imports: `import {
+  PlanetParade,
+} from "@/components/ui/planet-parade"`,
+    example: `<PlanetParade
+  className="flex min-h-dvh justify-center px-6 pt-24"
+>
+  <h1
+    className="text-center text-6xl font-bold text-white"
+  >
+    Your headline
+  </h1>
 </PlanetParade>`,
   },
   usageNote: "Use white text and keep it in the top third, above the planets. It looks the same in light and dark mode.",

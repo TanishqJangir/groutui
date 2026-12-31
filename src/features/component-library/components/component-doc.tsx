@@ -1,8 +1,9 @@
 import { notFound } from "next/navigation";
 import { componentHref, getComponentDoc, groupOf, library, type LibraryKind } from "@/registry";
-import { documentedProps, readAssets, readComponentSources } from "../lib/component-source";
-import { Installation } from "./documentation/installation";
-import { Overview } from "./documentation/overview";
+import { documentedProps, readAssets, readComponentSource } from "../lib/component-source";
+import { About } from "./documentation/about";
+import { Files } from "./documentation/files";
+import { Install } from "./documentation/install";
 import { PropsTable } from "./documentation/props-table";
 import { Usage } from "./documentation/usage";
 import { Workspace } from "./workspace";
@@ -19,8 +20,8 @@ export async function ComponentDocView({
   const doc = getComponentDoc(`${lib.href}/${category}/${slug}`);
   if (!doc) notFound();
 
-  const sources = readComponentSources(doc);
-  const props = documentedProps(doc, sources);
+  const source = readComponentSource(doc);
+  const props = documentedProps(doc, source);
   const group = groupOf(doc);
 
   return (
@@ -36,8 +37,9 @@ export async function ComponentDocView({
           demoContent: doc.demoContent,
         }}
         sections={{
-          overview: <Overview doc={doc} />,
-          install: <Installation doc={doc} sources={sources} assets={readAssets(doc)} />,
+          about: <About doc={doc} />,
+          install: <Install doc={doc} />,
+          component: <Files source={source} assets={readAssets(doc)} packages={doc.dependencies} />,
           usage: <Usage doc={doc} />,
           props: <PropsTable name={doc.name} props={props} />,
         }}

@@ -11,16 +11,20 @@ export const ghostMeadow: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Lead the ghost with your cursor, get too close, then click",
-  files: ["ghosted/ghost-meadow.tsx", "ghosted/meadow.ts"],
+  file: "ghosted/ghost-meadow.tsx",
   dependencies: [],
   requirements:
-    "React and Tailwind CSS v4. There are no other packages to install. Keep the two files together in one folder.",
+    "React and Tailwind CSS v4. There are no other packages to install.",
   usage: {
     intro:
       "Import GhostMeadow and put your hero inside it. The night sky keeps the top of the scene calm for a headline.",
-    imports: `import { GhostMeadow } from "@/components/ui/ghosted/ghost-meadow"`,
+    imports: `import {
+  GhostMeadow,
+} from "@/components/ui/ghost-meadow"`,
     example: `<GhostMeadow className="min-h-dvh">
-  <h1 className="pointer-events-none pt-32 text-center text-6xl font-bold text-white">
+  <h1
+    className="pointer-events-none pt-32 text-center text-6xl font-bold text-white"
+  >
     Your headline
   </h1>
 </GhostMeadow>`,

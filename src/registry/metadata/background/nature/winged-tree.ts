@@ -11,14 +11,20 @@ export const wingedTree: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Give it a few seconds: the wings beat slowly and petals fall",
-  files: ["winged-tree.tsx"],
+  file: "winged-tree.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import WingedTree and put your hero inside it. The tree stands in the middle, with room for a headline above it.",
-    imports: `import { WingedTree } from "@/components/ui/winged-tree"`,
-    example: `<WingedTree className="min-h-dvh p-12 text-center">
-  <h1 className="text-5xl text-[#1d0f33]">Your headline</h1>
+    imports: `import {
+  WingedTree,
+} from "@/components/ui/winged-tree"`,
+    example: `<WingedTree
+  className="min-h-dvh p-12 text-center"
+>
+  <h1 className="text-5xl text-[#1d0f33]">
+    Your headline
+  </h1>
 </WingedTree>`,
   },
   usageNote: "Use dark text and keep it in the top quarter, above the crown. It looks the same in light and dark mode.",

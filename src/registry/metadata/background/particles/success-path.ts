@@ -11,14 +11,20 @@ export const successPath: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Move the cursor up the road: the person walks there and the road behind them turns to gold",
-  files: ["success-path.tsx"],
+  file: "success-path.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import SuccessPath and put your hero inside it. The road climbs on the right, which leaves the dark at the top left open for a headline.",
-    imports: `import { SuccessPath } from "@/components/ui/success-path"`,
+    imports: `import {
+  SuccessPath,
+} from "@/components/ui/success-path"`,
     example: `<SuccessPath className="min-h-dvh p-12">
-  <h1 className="max-w-md text-6xl font-bold text-white">Your headline</h1>
+  <h1
+    className="max-w-md text-6xl font-bold text-white"
+  >
+    Your headline
+  </h1>
 </SuccessPath>`,
   },
   usageNote: "Use white text and keep it at the top left. On a phone the whole top is open. It looks the same in light and dark mode.",

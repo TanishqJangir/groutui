@@ -11,14 +11,20 @@ export const starFalls: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Hold the cursor in the falls: the light splashes off it, parts and closes again further down",
-  files: ["star-falls.tsx"],
+  file: "star-falls.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import StarFalls and put your hero inside it. The falls are on the right, which leaves the dark on the left open for a headline.",
-    imports: `import { StarFalls } from "@/components/ui/star-falls"`,
+    imports: `import {
+  StarFalls,
+} from "@/components/ui/star-falls"`,
     example: `<StarFalls className="min-h-dvh p-12">
-  <h1 className="max-w-md text-6xl font-bold text-white">Your headline</h1>
+  <h1
+    className="max-w-md text-6xl font-bold text-white"
+  >
+    Your headline
+  </h1>
 </StarFalls>`,
   },
   usageNote: "Use white text and keep it on the left. On a phone, keep it at the top. It looks the same in light and dark mode.",

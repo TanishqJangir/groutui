@@ -11,14 +11,22 @@ export const marsPlain: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Give it a few seconds: sand blows over the plain and dust devils cross it",
-  files: ["mars-plain.tsx"],
+  file: "mars-plain.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import MarsPlain and put your hero inside it. The ground gets dark towards the bottom, which leaves room for a large headline there.",
-    imports: `import { MarsPlain } from "@/components/ui/mars-plain"`,
-    example: `<MarsPlain className="flex min-h-dvh items-end p-12">
-  <h1 className="text-8xl font-bold text-white">Your headline</h1>
+    imports: `import {
+  MarsPlain,
+} from "@/components/ui/mars-plain"`,
+    example: `<MarsPlain
+  className="flex min-h-dvh items-end p-12"
+>
+  <h1
+    className="text-8xl font-bold text-white"
+  >
+    Your headline
+  </h1>
 </MarsPlain>`,
   },
   usageNote: "Use white text and keep it at the bottom left, or at the very top. It looks the same in light and dark mode.",

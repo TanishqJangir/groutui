@@ -10,21 +10,33 @@ export const pageWheel: ComponentDoc = {
     "Cards that stand around an axle like the pages of a round book. Spin it and the pages bend, scroll and they fly out into a grid tilted by 45 degrees.",
   isNew: true,
   hint: "Drag the wheel to throw it, scroll to open the grid",
-  files: ["page-wheel.tsx"],
+  file: "page-wheel.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
     intro: "Import PageWheel and list your images. For the scroll effect, pin it inside a tall element and pass that as track; otherwise a box with a height is enough.",
     imports: `import { useRef } from "react"
-import { PageWheel } from "@/components/ui/page-wheel"`,
-    example: `const images = ["/posters/one.webp", "/posters/two.webp" /* about forty */]
+import {
+  PageWheel,
+} from "@/components/ui/page-wheel"`,
+    example: `const images = [
+  "/posters/one.webp",
+  "/posters/two.webp" /* about forty */,
+]
 
 export function Posters() {
-  const track = useRef<HTMLDivElement>(null)
+  const track =
+    useRef<HTMLDivElement>(null)
   return (
-    <div ref={track} className="h-[320svh]">
+    <div
+      ref={track}
+      className="h-[320svh]"
+    >
       <div className="sticky top-0 h-svh">
-        <PageWheel images={images} track={track} />
+        <PageWheel
+          images={images}
+          track={track}
+        />
       </div>
     </div>
   )

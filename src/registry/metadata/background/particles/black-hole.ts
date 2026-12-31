@@ -11,14 +11,22 @@ export const blackHole: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Move the cursor to shed dust that falls in, and click to drop a star",
-  files: ["black-hole.tsx"],
+  file: "black-hole.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import BlackHole and put your hero inside it. The hole sits a little right of the middle, which leaves the dark bottom left for your content.",
-    imports: `import { BlackHole } from "@/components/ui/black-hole"`,
-    example: `<BlackHole className="flex min-h-dvh items-end p-12">
-  <h1 className="max-w-lg text-7xl text-white">Your headline</h1>
+    imports: `import {
+  BlackHole,
+} from "@/components/ui/black-hole"`,
+    example: `<BlackHole
+  className="flex min-h-dvh items-end p-12"
+>
+  <h1
+    className="max-w-lg text-7xl text-white"
+  >
+    Your headline
+  </h1>
 </BlackHole>`,
   },
   usageNote:

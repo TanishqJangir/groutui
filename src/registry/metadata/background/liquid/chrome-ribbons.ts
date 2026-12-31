@@ -11,14 +11,20 @@ export const chromeRibbons: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Give it a few seconds: the glints run along the band and part where it does",
-  files: ["chrome-ribbons.tsx"],
+  file: "chrome-ribbons.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import ChromeRibbons and put your hero inside it. The ribbons part to the right, which leaves the top left open for a headline.",
-    imports: `import { ChromeRibbons } from "@/components/ui/chrome-ribbons"`,
+    imports: `import {
+  ChromeRibbons,
+} from "@/components/ui/chrome-ribbons"`,
     example: `<ChromeRibbons className="min-h-dvh p-10">
-  <h1 className="max-w-xl text-6xl font-medium text-[#17171c]">Your headline</h1>
+  <h1
+    className="max-w-xl text-6xl font-medium text-[#17171c]"
+  >
+    Your headline
+  </h1>
 </ChromeRibbons>`,
   },
   usageNote:

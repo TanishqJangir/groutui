@@ -9,7 +9,7 @@ import {
 } from "react";
 import { flushSync } from "react-dom";
 
-export type Tab = "overview" | "install" | "usage" | "props";
+export type Tab = "about" | "install" | "component" | "usage" | "props";
 export type Viewport = "desktop" | "tablet" | "mobile";
 export type PackageManager = "pnpm" | "npm" | "yarn" | "bun";
 

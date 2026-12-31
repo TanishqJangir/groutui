@@ -11,14 +11,20 @@ export const treeOfLight: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Touch the tree with the cursor: it blossoms from that spot and its petals rain down",
-  files: ["tree-of-light.tsx"],
+  file: "tree-of-light.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import TreeOfLight and put your hero inside it. The tree stands in the middle, which leaves the dark on its left open for a headline.",
-    imports: `import { TreeOfLight } from "@/components/ui/tree-of-light"`,
+    imports: `import {
+  TreeOfLight,
+} from "@/components/ui/tree-of-light"`,
     example: `<TreeOfLight className="min-h-dvh p-12">
-  <h1 className="max-w-sm text-5xl font-bold text-white">Your headline</h1>
+  <h1
+    className="max-w-sm text-5xl font-bold text-white"
+  >
+    Your headline
+  </h1>
 </TreeOfLight>`,
   },
   usageNote: "Use white text and keep it at the top left, beside the tree. On a phone, keep it above the tree. It looks the same in light and dark mode.",

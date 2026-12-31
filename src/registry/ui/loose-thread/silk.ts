@@ -146,7 +146,7 @@ void main() {
 const SHEET = `#version 300 es
 void main() { gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4. - 1., 0., 1.); }`;
 
-const CLOTH = `${COMMON}
+const CLOTH_SHADER = `${COMMON}
 uniform float weave; // pixels to a thread
 out vec4 result;
 float chance(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -203,7 +203,7 @@ export function createSilk(canvas: HTMLCanvasElement) {
     };
     return { program, at };
   }
-  const thread = link(VERTEX, THREAD), cloth = link(SHEET, CLOTH);
+  const thread = link(VERTEX, THREAD), cloth = link(SHEET, CLOTH_SHADER);
   if (!thread || !cloth) return;
 
   const plain = gl.createVertexArray();

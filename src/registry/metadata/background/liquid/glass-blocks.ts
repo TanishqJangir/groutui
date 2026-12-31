@@ -11,14 +11,22 @@ export const glassBlocks: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Move the cursor: the glass turns clear and shows the bay behind it",
-  files: ["glass-blocks.tsx"],
+  file: "glass-blocks.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import GlassBlocks and put your hero inside it. The sun is low, which leaves the top dark for a headline.",
-    imports: `import { GlassBlocks } from "@/components/ui/glass-blocks"`,
-    example: `<GlassBlocks className="min-h-dvh p-12 text-center">
-  <h1 className="text-6xl font-bold text-white">Your headline</h1>
+    imports: `import {
+  GlassBlocks,
+} from "@/components/ui/glass-blocks"`,
+    example: `<GlassBlocks
+  className="min-h-dvh p-12 text-center"
+>
+  <h1
+    className="text-6xl font-bold text-white"
+  >
+    Your headline
+  </h1>
 </GlassBlocks>`,
   },
   usageNote: "Use white text and keep it in the upper half, above the sun. It looks the same in light and dark mode.",

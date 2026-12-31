@@ -10,15 +10,21 @@ export const flockHome: ComponentDoc = {
   isNew: true,
   demoContent: true,
   hint: "Move over the hills to call the dog",
-  files: ["flock-home.tsx"],
+  file: "flock-home.tsx",
   assets: "demo/flock-home",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages to install. The scene needs the three files in public/demo/flock-home.",
   usage: {
     intro: "Import FlockHome and put your hero inside it. The sky above the hills is the place for a headline.",
-    imports: `import { FlockHome } from "@/components/ui/flock-home"`,
-    example: `<FlockHome className="min-h-dvh px-6 pt-28 text-center">
-  <h1 className="text-7xl font-medium">Your headline</h1>
+    imports: `import {
+  FlockHome,
+} from "@/components/ui/flock-home"`,
+    example: `<FlockHome
+  className="min-h-dvh px-6 pt-28 text-center"
+>
+  <h1 className="text-7xl font-medium">
+    Your headline
+  </h1>
 </FlockHome>`,
   },
   usageNote: "Text is dark by day and light by night on its own. Keep it on the sky, and leave the hills to the flock.",

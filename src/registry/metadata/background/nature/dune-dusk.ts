@@ -11,15 +11,21 @@ export const duneDusk: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Move the cursor over the sand: it stirs up dust that the wind carries off",
-  files: ["dune-dusk.tsx"],
+  file: "dune-dusk.tsx",
   assets: "demo/dune-dusk",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import DuneDusk and put your hero inside it. The dunes lie along the bottom, which leaves the whole sky for your content.",
-    imports: `import { DuneDusk } from "@/components/ui/dune-dusk"`,
-    example: `<DuneDusk className="min-h-dvh px-6 pt-32 text-center">
-  <h1 className="text-7xl text-[#0b2536]">Your headline</h1>
+    imports: `import {
+  DuneDusk,
+} from "@/components/ui/dune-dusk"`,
+    example: `<DuneDusk
+  className="min-h-dvh px-6 pt-32 text-center"
+>
+  <h1 className="text-7xl text-[#0b2536]">
+    Your headline
+  </h1>
 </DuneDusk>`,
   },
   usageNote: "Use dark text and keep it in the upper two thirds, in the sky. It looks the same in light and dark mode.",

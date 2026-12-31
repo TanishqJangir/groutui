@@ -11,14 +11,22 @@ export const dawnMeadow: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Turn on the demo content to see a page on it",
-  files: ["dawn-meadow.tsx"],
+  file: "dawn-meadow.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import DawnMeadow and put your hero inside it. The valley opens in the middle, which leaves clear sky for your content.",
-    imports: `import { DawnMeadow } from "@/components/ui/dawn-meadow"`,
-    example: `<DawnMeadow className="min-h-dvh px-6 pt-32 text-center">
-  <h1 className="text-7xl font-medium text-[#1b1a2b]">Your headline</h1>
+    imports: `import {
+  DawnMeadow,
+} from "@/components/ui/dawn-meadow"`,
+    example: `<DawnMeadow
+  className="min-h-dvh px-6 pt-32 text-center"
+>
+  <h1
+    className="text-7xl font-medium text-[#1b1a2b]"
+  >
+    Your headline
+  </h1>
 </DawnMeadow>`,
   },
   usageNote: "Use dark text and keep it in the middle of the sky, between the peak and the far hills. It looks the same in light and dark mode.",

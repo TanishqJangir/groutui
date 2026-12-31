@@ -11,15 +11,21 @@ export const blueCurls: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Turn on the demo content to see a page on it",
-  files: ["blue-curls.tsx"],
+  file: "blue-curls.tsx",
   assets: "demo/blue-curls",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages to install.",
   usage: {
     intro: "Import BlueCurls and put your hero inside it. The portrait fills the lower half, which leaves the plain upper half for your content.",
-    imports: `import { BlueCurls } from "@/components/ui/blue-curls"`,
-    example: `<BlueCurls className="min-h-dvh px-6 pt-32 text-center">
-  <h1 className="text-7xl text-[#14284f]">Your headline</h1>
+    imports: `import {
+  BlueCurls,
+} from "@/components/ui/blue-curls"`,
+    example: `<BlueCurls
+  className="min-h-dvh px-6 pt-32 text-center"
+>
+  <h1 className="text-7xl text-[#14284f]">
+    Your headline
+  </h1>
 </BlueCurls>`,
   },
   usageNote: "Use dark text and keep it in the upper half. It looks the same in light and dark mode.",

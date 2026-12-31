@@ -10,14 +10,23 @@ export const longShadows: ComponentDoc = {
   isNew: true,
   demoContent: true,
   hint: "Point at someone and they wave",
-  files: ["long-shadows.tsx"],
+  file: "long-shadows.tsx",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages, pictures or WebGL.",
   usage: {
     intro: "Import LongShadows and put your hero inside it. People keep to the lower part, so the open ground above them is the place for a headline.",
-    imports: `import { LongShadows } from "@/components/ui/long-shadows"`,
-    example: `<LongShadows ground="#8fd0c4" className="min-h-dvh px-6 pt-28 text-center">
-  <h1 className="text-7xl font-semibold tracking-tight">Your headline</h1>
+    imports: `import {
+  LongShadows,
+} from "@/components/ui/long-shadows"`,
+    example: `<LongShadows
+  ground="#8fd0c4"
+  className="min-h-dvh px-6 pt-28 text-center"
+>
+  <h1
+    className="text-7xl font-semibold tracking-tight"
+  >
+    Your headline
+  </h1>
 </LongShadows>`,
   },
   usageNote:

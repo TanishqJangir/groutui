@@ -11,14 +11,20 @@ export const alienShip: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Run the cursor across the strings",
-  files: ["alien-ship.tsx"],
+  file: "alien-ship.tsx",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages or pictures. The ship needs WebGL 2.",
   usage: {
     intro: "Import AlienShip and put your hero inside it. The upper half is open dark, so that is the place for a headline.",
-    imports: `import { AlienShip } from "@/components/ui/alien-ship"`,
-    example: `<AlienShip className="min-h-dvh px-6 pt-32 text-center">
-  <h1 className="text-7xl tracking-tight">Your headline</h1>
+    imports: `import {
+  AlienShip,
+} from "@/components/ui/alien-ship"`,
+    example: `<AlienShip
+  className="min-h-dvh px-6 pt-32 text-center"
+>
+  <h1 className="text-7xl tracking-tight">
+    Your headline
+  </h1>
 </AlienShip>`,
   },
   usageNote:

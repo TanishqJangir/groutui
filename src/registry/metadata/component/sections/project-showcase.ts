@@ -10,7 +10,7 @@ export const projectShowcase: ComponentDoc = {
     "An editorial index of projects: one big row each, opening in place to show the screenshot and links.",
   isNew: true,
   hint: "Click a row to open it",
-  files: ["project-showcase.tsx"],
+  file: "project-showcase.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
@@ -24,15 +24,22 @@ export const projectShowcase: ComponentDoc = {
   {
     title: "Orbit",
     kind: "Personal project",
-    description: "A tiny dashboard for watching satellites pass overhead.",
+    description:
+      "A tiny dashboard for watching satellites pass overhead.",
     image: "/projects/orbit.png",
-    tags: ["React", "TypeScript", "WebGL"],
+    tags: [
+      "React",
+      "TypeScript",
+      "WebGL",
+    ],
     href: "https://example.com",
-    codeUrl: "https://github.com/you/orbit",
+    codeUrl:
+      "https://github.com/you/orbit",
   },
   {
     title: "Ledger",
-    description: "Invoices, expenses and tax totals in one calm screen.",
+    description:
+      "Invoices, expenses and tax totals in one calm screen.",
     image: "/projects/ledger.png",
     tags: ["Next.js", "Postgres"],
     href: "https://example.com",
@@ -40,7 +47,12 @@ export const projectShowcase: ComponentDoc = {
 ]
 
 export function Projects() {
-  return <ProjectShowcase projects={projects} accentColor="#f97316" />
+  return (
+    <ProjectShowcase
+      projects={projects}
+      accentColor="#f97316"
+    />
+  )
 }`,
   },
   usageNote:

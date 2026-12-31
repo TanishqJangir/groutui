@@ -10,15 +10,19 @@ export const asciiSky: ComponentDoc = {
   isNew: true,
   demoContent: true,
   hint: "Move the cursor to part the clouds, and try the dusk theme",
-  files: ["ascii-sky.tsx"],
+  file: "ascii-sky.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL. No extra packages to install.",
   usage: {
     intro:
       "Import AsciiSky and put your hero inside it. The clouds sit low in the middle and tall at the sides, so a centred headline lands on open sky.",
-    imports: `import { AsciiSky } from "@/components/ui/ascii-sky"`,
+    imports: `import {
+  AsciiSky,
+} from "@/components/ui/ascii-sky"`,
     example: `<AsciiSky theme="dusk">
-  <h1 className="pt-40 text-center text-6xl font-bold text-white">
+  <h1
+    className="pt-40 text-center text-6xl font-bold text-white"
+  >
     Your headline
   </h1>
 </AsciiSky>`,

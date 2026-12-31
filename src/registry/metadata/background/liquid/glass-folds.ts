@@ -11,14 +11,20 @@ export const glassFolds: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Give it a few seconds: the folds never repeat",
-  files: ["glass-folds.tsx"],
+  file: "glass-folds.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL. No extra packages to install.",
   usage: {
     intro: "Import GlassFolds and put your hero inside it. The folds fill the whole width, at any shape of page.",
-    imports: `import { GlassFolds } from "@/components/ui/glass-folds"`,
-    example: `<GlassFolds className="grid min-h-dvh place-items-center">
-  <h1 className="text-center text-6xl font-bold text-white mix-blend-difference">
+    imports: `import {
+  GlassFolds,
+} from "@/components/ui/glass-folds"`,
+    example: `<GlassFolds
+  className="grid min-h-dvh place-items-center"
+>
+  <h1
+    className="text-center text-6xl font-bold text-white mix-blend-difference"
+  >
     Your headline
   </h1>
 </GlassFolds>`,

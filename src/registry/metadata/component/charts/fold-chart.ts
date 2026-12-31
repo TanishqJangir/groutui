@@ -10,7 +10,7 @@ export const foldChart: ComponentDoc = {
     "What came in and what went out, as one strip of two-sided paper. It climbs by one, turns over, falls by the other and lands on the new balance. Drag along it to read any stretch.",
   isNew: true,
   hint: "Drag across a few months, or fold them into quarters",
-  files: ["fold-chart.tsx"],
+  file: "fold-chart.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
@@ -18,16 +18,44 @@ export const foldChart: ComponentDoc = {
       "Import FoldChart and pass one row for each month, week or day, with what came in and what went out. Give rows a group to let readers fold them together.",
     imports: `"use client"
 
-import { FoldChart, type Fold } from "@/components/ui/fold-chart"`,
+import {
+  FoldChart,
+  type Fold,
+} from "@/components/ui/fold-chart"`,
     example: `const year: Fold[] = [
-  { label: "Jan", group: "Q1", in: 3120, out: 3480 },
-  { label: "Feb", group: "Q1", in: 3460, out: 3310 },
-  { label: "Mar", group: "Q1", in: 4280, out: 3620, note: "Spring classes began" },
-  { label: "Apr", group: "Q2", in: 4910, out: 3890 },
+  {
+    label: "Jan",
+    group: "Q1",
+    in: 3120,
+    out: 3480,
+  },
+  {
+    label: "Feb",
+    group: "Q1",
+    in: 3460,
+    out: 3310,
+  },
+  {
+    label: "Mar",
+    group: "Q1",
+    in: 4280,
+    out: 3620,
+    note: "Spring classes began",
+  },
+  {
+    label: "Apr",
+    group: "Q2",
+    in: 4910,
+    out: 3890,
+  },
 ]
 
 const dollars = (amount: number) =>
-  amount.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 })
+  amount.toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+    maximumFractionDigits: 0,
+  })
 
 export function Account() {
   return (

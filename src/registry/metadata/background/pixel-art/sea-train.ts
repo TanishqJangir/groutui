@@ -12,15 +12,22 @@ export const seaTrain: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Try the five themes, from dawn to rain",
-  files: ["sea-train.tsx"],
+  file: "sea-train.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
     intro:
       "Import SeaTrain and put your hero inside it. The sky keeps the top half calm, so a headline stays easy to read.",
-    imports: `import { SeaTrain } from "@/components/ui/sea-train"`,
-    example: `<SeaTrain theme="dusk" className="min-h-dvh">
-  <h1 className="pt-40 text-center text-6xl font-bold text-white">
+    imports: `import {
+  SeaTrain,
+} from "@/components/ui/sea-train"`,
+    example: `<SeaTrain
+  theme="dusk"
+  className="min-h-dvh"
+>
+  <h1
+    className="pt-40 text-center text-6xl font-bold text-white"
+  >
     Your headline
   </h1>
 </SeaTrain>`,

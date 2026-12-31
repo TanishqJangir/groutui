@@ -10,15 +10,25 @@ export const combedMarble: ComponentDoc = {
   isNew: true,
   demoContent: true,
   hint: "Draw through the paint with your cursor",
-  files: ["combed-marble.tsx"],
+  file: "combed-marble.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import CombedMarble and put your page inside it. Give your words a label of their own, as on the cover of a notebook.",
-    imports: `import { CombedMarble } from "@/components/ui/combed-marble"`,
-    example: `<CombedMarble className="grid min-h-dvh place-items-center px-6">
-  <div className="max-w-xl bg-[light-dark(#fffdf8,#0b1026)] px-10 py-14 text-center">
-    <h1 className="text-6xl font-semibold tracking-tight">Your headline</h1>
+    imports: `import {
+  CombedMarble,
+} from "@/components/ui/combed-marble"`,
+    example: `<CombedMarble
+  className="grid min-h-dvh place-items-center px-6"
+>
+  <div
+    className="max-w-xl bg-[light-dark(#fffdf8,#0b1026)] px-10 py-14 text-center"
+  >
+    <h1
+      className="text-6xl font-semibold tracking-tight"
+    >
+      Your headline
+    </h1>
   </div>
 </CombedMarble>`,
   },

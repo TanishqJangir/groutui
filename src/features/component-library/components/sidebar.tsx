@@ -13,6 +13,10 @@ export type SidebarLibrary = { title: string; groups: (Place & { items: Place[] 
 const row =
   "flex h-8 items-center rounded-lg px-3 text-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 aria-[current=page]:bg-accent aria-[current=page]:text-foreground";
 
+// The line down from a section: a branch to each entry, rounded off at the last. The docs panel's file tree has it too.
+export const branch =
+  "relative pl-3 before:absolute before:top-0 before:left-0 before:h-1/2 before:w-2.5 before:border-b before:border-l before:border-foreground/20 after:absolute after:bottom-0 after:left-0 after:h-1/2 after:w-px after:bg-foreground/20 last:before:rounded-bl-md last:after:hidden";
+
 // The rest of the library, beside an open component. Only there: the galleries have their tabs and tiles.
 export function Sidebar({ libraries }: { libraries: SidebarLibrary[] }) {
   const pathname = usePathname();
@@ -96,11 +100,7 @@ export function Sidebar({ libraries }: { libraries: SidebarLibrary[] }) {
                 </div>
                 <ul hidden={!open} className="ml-3">
                   {group.items.map(({ href, name }) => (
-                    <li
-                      key={href}
-                      // The line down from the section: a branch to each component, rounded off at the last.
-                      className="relative pl-3 before:absolute before:top-0 before:left-0 before:h-1/2 before:w-2.5 before:border-b before:border-l before:border-foreground/20 after:absolute after:bottom-0 after:left-0 after:h-1/2 after:w-px after:bg-foreground/20 last:before:rounded-bl-md last:after:hidden"
-                    >
+                    <li key={href} className={branch}>
                       <IntentLink href={href} aria-current={pathname === href ? "page" : undefined} className={`${row} pl-2 text-foreground/85`}>
                         {name}
                       </IntentLink>

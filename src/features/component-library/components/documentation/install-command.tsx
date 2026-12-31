@@ -47,7 +47,7 @@ export function InstallCommand({ packages, run = false }: { packages: string[]; 
               aria-selected={manager === packageManager}
               tabIndex={manager === packageManager ? 0 : -1}
               onClick={() => setPackageManager(manager)}
-              className="h-8 rounded-sm text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground/40 aria-selected:font-medium aria-selected:text-foreground"
+              className="h-8 cursor-pointer rounded-sm text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground/40 aria-selected:font-medium aria-selected:text-foreground"
             >
               {manager}
             </button>
@@ -55,7 +55,7 @@ export function InstallCommand({ packages, run = false }: { packages: string[]; 
         </div>
         <CopyButton text={command} label="Copy command" />
       </div>
-      <pre className="rounded-lg bg-surface px-4 py-3 font-mono text-[13px]/6 break-words whitespace-pre-wrap">
+      <pre className="rounded-lg bg-surface px-4 py-3.5 font-mono text-sm/6 break-words whitespace-pre-wrap">
         {/* Remounts per manager so the new command fades in. */}
         <code key={packageManager} className="block transition-opacity duration-200 starting:opacity-0">
           <span className="text-[#6f42c1] dark:text-[#b392f0]">{start}</span>{" "}

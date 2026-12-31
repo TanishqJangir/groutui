@@ -1,14 +1,12 @@
 "use client";
 
-import { CollapsibleCode } from "./collapsible-code";
 import { CopyButton } from "./copy-button";
 import { highlight } from "@/lib/highlight";
 
 // Highlighted in the browser, when its tab opens: sent as markup, long files made pages of over 1 MB.
-// Highlighted code with line numbers. Code too long for the collapsed box can be expanded.
 export function Code({ code, title }: { code: string; title: string }) {
   const lines = code.trimEnd().split("\n");
-  const pre = (
+  return (
     <pre
       tabIndex={0}
       aria-label={title}
@@ -30,7 +28,6 @@ export function Code({ code, title }: { code: string; title: string }) {
       </code>
     </pre>
   );
-  return lines.length > 15 ? <CollapsibleCode>{pre}</CollapsibleCode> : pre;
 }
 
 // Code with its label and a copy button above it.
@@ -46,20 +43,7 @@ export function CodeBlock({ code, title }: { code: string; title: string }) {
   );
 }
 
-export function FileIcon({ file }: { file: string }) {
-  return file.endsWith(".css") ? <CssIcon /> : <TypeScriptIcon />;
-}
-
-function CssIcon() {
-  return (
-    <svg viewBox="0 0 16 16" aria-label="CSS" role="img" className="size-3.5 shrink-0">
-      <rect width="16" height="16" rx="3" fill="#663399" />
-      <path d="M6.2 4 5 12M11 4 9.8 12M4 6.5h8M3.6 9.5h8" stroke="#fff" strokeWidth="1.2" />
-    </svg>
-  );
-}
-
-function TypeScriptIcon() {
+export function FileIcon() {
   return (
     <svg viewBox="0 0 16 16" aria-label="TypeScript" role="img" className="size-3.5 shrink-0">
       <rect width="16" height="16" rx="3" fill="#3178c6" />

@@ -10,7 +10,7 @@ export const projectStack: ComponentDoc = {
     "A deck of project cards that stack as you scroll, with screenshots that decode from ASCII.",
   isNew: true,
   hint: "Scroll inside the preview to stack the cards",
-  files: ["project-stack.tsx"],
+  file: "project-stack.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
@@ -24,15 +24,22 @@ export const projectStack: ComponentDoc = {
   {
     title: "Orbit",
     kind: "Personal project",
-    description: "A tiny dashboard for watching satellites pass overhead.",
+    description:
+      "A tiny dashboard for watching satellites pass overhead.",
     image: "/projects/orbit.png",
-    tags: ["React", "TypeScript", "WebGL"],
+    tags: [
+      "React",
+      "TypeScript",
+      "WebGL",
+    ],
     href: "https://example.com",
-    codeUrl: "https://github.com/you/orbit",
+    codeUrl:
+      "https://github.com/you/orbit",
   },
   {
     title: "Ledger",
-    description: "Invoices, expenses and tax totals in one calm screen.",
+    description:
+      "Invoices, expenses and tax totals in one calm screen.",
     image: "/projects/ledger.png",
     tags: ["Next.js", "Postgres"],
     href: "https://example.com",
@@ -40,7 +47,13 @@ export const projectStack: ComponentDoc = {
 ]
 
 export function Projects() {
-  return <ProjectStack projects={projects} top={88} accentColor="#f97316" />
+  return (
+    <ProjectStack
+      projects={projects}
+      top={88}
+      accentColor="#f97316"
+    />
+  )
 }`,
   },
   usageNote:

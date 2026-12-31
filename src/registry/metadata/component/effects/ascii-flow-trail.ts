@@ -9,13 +9,15 @@ export const asciiFlowTrail: ComponentDoc = {
   description: "A trail of dithered ASCII glyphs that follows the cursor.",
   isNew: true,
   hint: "Move your cursor across the canvas to draw",
-  files: ["ascii-flow-trail.tsx"],
+  file: "ascii-flow-trail.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
     intro:
       "Import AsciiFlowTrail and place it where the cursor should draw. Every prop is optional; without a tint the trail uses the text color.",
-    imports: `import { AsciiFlowTrail } from "@/components/ui/ascii-flow-trail"`,
+    imports: `import {
+  AsciiFlowTrail,
+} from "@/components/ui/ascii-flow-trail"`,
     example: `<AsciiFlowTrail
   glyphSet={2}
   tint="#3b82f6"

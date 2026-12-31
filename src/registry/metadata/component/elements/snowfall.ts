@@ -11,17 +11,27 @@ export const snowfall: ComponentDoc = {
   isNew: true,
   ownColours: true,
   hint: "Try the design, size and thickness",
-  files: ["snowfall.tsx"],
+  file: "snowfall.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
     intro: "Import Snowfall and drop it inside a box with position: relative.",
-    imports: `import { Snowfall } from "@/components/ui/snowfall"`,
+    imports: `import {
+  Snowfall,
+} from "@/components/ui/snowfall"`,
     example: `export function Hero() {
   return (
-    <section className="relative h-dvh bg-slate-900 text-white">
-      <h1>Winter is here</h1>
-      <Snowfall design="fern" size={36} thickness={2} />
+    <section
+      className="relative h-dvh bg-slate-900 text-white"
+    >
+      <h1>
+        Winter is here
+      </h1>
+      <Snowfall
+        design="fern"
+        size={36}
+        thickness={2}
+      />
     </section>
   )
 }`,

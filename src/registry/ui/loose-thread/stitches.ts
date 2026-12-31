@@ -6,7 +6,7 @@ export const STRIDE = 20;
 // What the shader treats apart. The bird's stitches are in its own units, with its feet at 0, 0.
 export const PART = { cloth: 0, raised: 1, bird: 2, eye: 3, star: 4, chalk: 5 };
 
-const { sin, cos, PI, floor, ceil, sqrt, min, max, abs, atan2, hypot } = Math;
+export const { sin, cos, PI, floor, ceil, sqrt, min, max, abs, atan2, hypot } = Math;
 const TAU = PI * 2;
 
 type Point = [number, number];

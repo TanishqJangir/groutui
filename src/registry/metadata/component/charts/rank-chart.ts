@@ -10,12 +10,15 @@ export const rankChart: ComponentDoc = {
     "Bars on their side with the longest on top. An arrow says how many places each has moved, and the one you point at also shows what it was before. On a new view the rows trade places.",
   isNew: true,
   hint: "Move over the rows, then switch to Summer",
-  files: ["chart-kit.tsx", "rank-chart.tsx"],
+  file: "rank-chart.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
-    intro: "Import RankChart and give it one or more views. chart-kit holds what the simple charts share, so it is needed once.",
-    imports: `import { RankChart, type RankView } from "@/components/ui/rank-chart"`,
+    intro: "Import RankChart and give it one or more views.",
+    imports: `import {
+  RankChart,
+  type RankView,
+} from "@/components/ui/rank-chart"`,
     example: `const views: RankView[] = [
   {
     name: "Winter",
@@ -36,7 +39,12 @@ export const rankChart: ComponentDoc = {
 ]
 
 export function Example() {
-  return <RankChart title="Most borrowed books" views={views} />
+  return (
+    <RankChart
+      title="Most borrowed books"
+      views={views}
+    />
+  )
 }`,
   },
   usageNote:

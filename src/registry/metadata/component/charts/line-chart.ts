@@ -10,25 +10,40 @@ export const lineChart: ComponentDoc = {
     "One or more smooth lines in a card. Move along them to read every line at the same moment.",
   isNew: true,
   hint: "Move along the lines, then switch to Yesterday",
-  files: ["chart-kit.tsx", "line-chart.tsx"],
+  file: "line-chart.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
-    intro: "Import LineChart and give it one or more views. chart-kit holds what the simple charts share, so it is needed once.",
-    imports: `import { LineChart, type LineView } from "@/components/ui/line-chart"`,
+    intro: "Import LineChart and give it one or more views.",
+    imports: `import {
+  LineChart,
+  type LineView,
+} from "@/components/ui/line-chart"`,
     example: `const views: LineView[] = [
   {
     name: "Today",
     labels: ["6am", "10am", "2pm", "6pm"],
     lines: [
-      { name: "Indoors", values: [18.2, 20.6, 22.1, 21.8] },
-      { name: "Outdoors", values: [9.1, 14.8, 19.2, 16.1] },
+      {
+        name: "Indoors",
+        values: [18.2, 20.6, 22.1, 21.8],
+      },
+      {
+        name: "Outdoors",
+        values: [9.1, 14.8, 19.2, 16.1],
+      },
     ],
   },
 ]
 
 export function Example() {
-  return <LineChart title="Temperature" views={views} suffix="°" />
+  return (
+    <LineChart
+      title="Temperature"
+      views={views}
+      suffix="°"
+    />
+  )
 }`,
   },
   usageNote:

@@ -11,15 +11,23 @@ export const longShot: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Try the props: new colours for the clouds also change the light on the hull",
-  files: ["long-shot.tsx"],
+  file: "long-shot.tsx",
   assets: "demo/long-shot",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages. The moving clouds need WebGL 2.",
   usage: {
     intro: "Import LongShot and put your hero inside it. The left side lies in dusk, so that is the place for words.",
-    imports: `import { LongShot } from "@/components/ui/long-shot"`,
-    example: `<LongShot className="grid min-h-dvh content-center px-10">
-  <h1 className="max-w-xl text-7xl font-medium tracking-tight">Your headline</h1>
+    imports: `import {
+  LongShot,
+} from "@/components/ui/long-shot"`,
+    example: `<LongShot
+  className="grid min-h-dvh content-center px-10"
+>
+  <h1
+    className="max-w-xl text-7xl font-medium tracking-tight"
+  >
+    Your headline
+  </h1>
 </LongShot>`,
   },
   usageNote:

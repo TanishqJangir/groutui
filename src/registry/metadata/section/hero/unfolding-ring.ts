@@ -10,22 +10,40 @@ export const unfoldingRing: ComponentDoc = {
     "A ring of portrait cards that unrolls into a wide arc as you scroll, then walks the cards along it.",
   isNew: true,
   hint: "Scroll to open the ring, then click a card to zoom",
-  files: ["unfolding-ring.tsx"],
+  file: "unfolding-ring.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
     intro:
       "Import UnfoldingRing and its RingItem type, list your images, and pass a heading as children. It fades in once the ring has opened.",
-    imports: `import { UnfoldingRing, type RingItem } from "@/components/ui/unfolding-ring"`,
+    imports: `import {
+  UnfoldingRing,
+  type RingItem,
+} from "@/components/ui/unfolding-ring"`,
     example: `const items: RingItem[] = [
-  { image: "/work/orbit.png", title: "Orbit dashboard", href: "/work/orbit" },
-  { image: "/work/ledger.png", title: "Ledger app", href: "/work/ledger" },
+  {
+    image: "/work/orbit.png",
+    title: "Orbit dashboard",
+    href: "/work/orbit",
+  },
+  {
+    image: "/work/ledger.png",
+    title: "Ledger app",
+    href: "/work/ledger",
+  },
 ]
 
 export function Work() {
   return (
-    <UnfoldingRing items={items} hint="Scroll to explore the work">
-      <h1 className="text-5xl font-extrabold">Things I've built.</h1>
+    <UnfoldingRing
+      items={items}
+      hint="Scroll to explore the work"
+    >
+      <h1
+        className="text-5xl font-extrabold"
+      >
+        Things I've built.
+      </h1>
     </UnfoldingRing>
   )
 }`,

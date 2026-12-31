@@ -9,14 +9,16 @@ export const stretchableIdCard: ComponentDoc = {
     "A photo ID card on a lanyard that hangs from the top of its box. Grab it and fling it anywhere on the screen: the strap stretches and the card swings back on real physics.",
   isNew: true,
   hint: "Drag the badge and let go",
-  files: ["stretchable-id-card.tsx", "lanyard-3d.ts"],
+  file: "stretchable-id-card.tsx",
   dependencies: ["three", "@types/three", "@dimforge/rapier3d-compat@0.19.2"],
   requirements:
-    "React and Tailwind CSS v4, plus three and Rapier for the physics. Keep both files side by side: the 3D badge is loaded from ./lanyard-3d only when it comes near the screen.",
+    "React and Tailwind CSS v4, plus three and Rapier for the physics. Both load only when the badge comes near the screen.",
   usage: {
     intro:
       "Import StretchableIdCard and pass a portrait for the front of the card and a white logo for the strap and the back. Set gravity to change how it falls.",
-    imports: `import { StretchableIdCard } from "@/components/ui/stretchable-id-card"`,
+    imports: `import {
+  StretchableIdCard,
+} from "@/components/ui/stretchable-id-card"`,
     example: `export function Badge() {
   return (
     <StretchableIdCard

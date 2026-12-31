@@ -11,15 +11,23 @@ export const pearlRibbon: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Turn on the demo content to see a page on it",
-  files: ["pearl-ribbon.tsx"],
+  file: "pearl-ribbon.tsx",
   assets: "demo/pearl-ribbon",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages to install. The motion needs WebGL 2.",
   usage: {
     intro: "Import PearlRibbon and put your hero inside it. The ribbons keep to the bottom and the right, which leaves the middle and the upper left for your content.",
-    imports: `import { PearlRibbon } from "@/components/ui/pearl-ribbon"`,
-    example: `<PearlRibbon className="min-h-dvh px-6 pt-32 text-center">
-  <h1 className="text-7xl font-medium tracking-tighter text-[#1f1a1e]">Your headline</h1>
+    imports: `import {
+  PearlRibbon,
+} from "@/components/ui/pearl-ribbon"`,
+    example: `<PearlRibbon
+  className="min-h-dvh px-6 pt-32 text-center"
+>
+  <h1
+    className="text-7xl font-medium tracking-tighter text-[#1f1a1e]"
+  >
+    Your headline
+  </h1>
 </PearlRibbon>`,
   },
   usageNote: "Use dark text and keep it in the upper half, in the middle or on the left. It looks the same in light and dark mode.",

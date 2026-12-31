@@ -11,14 +11,22 @@ export const emberLotus: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Sweep the cursor past the flower: the loose pollen drifts on the wind it makes",
-  files: ["ember-lotus.tsx"],
+  file: "ember-lotus.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import EmberLotus and put your hero inside it. On a wide screen the flower stands right of the middle, which leaves the dark on the left open for a headline. On a phone it sits low in the middle.",
-    imports: `import { EmberLotus } from "@/components/ui/ember-lotus"`,
-    example: `<EmberLotus className="min-h-dvh p-6 sm:p-12">
-  <h1 className="max-w-sm text-6xl font-medium tracking-tight text-[#fff0dc]">Your headline</h1>
+    imports: `import {
+  EmberLotus,
+} from "@/components/ui/ember-lotus"`,
+    example: `<EmberLotus
+  className="min-h-dvh p-6 sm:p-12"
+>
+  <h1
+    className="max-w-sm text-6xl font-medium tracking-tight text-[#fff0dc]"
+  >
+    Your headline
+  </h1>
 </EmberLotus>`,
   },
   usageNote: "Use light text and keep it on the left, or above the flower on a phone. It looks the same in light and dark mode.",

@@ -11,14 +11,22 @@ export const glassRings: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Stroke the rings with the cursor: they turn with it, then slowly drift back",
-  files: ["glass-rings.tsx"],
+  file: "glass-rings.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import GlassRings and put your hero inside it. The light rises from the bottom edge, which leaves the top dark for a headline.",
-    imports: `import { GlassRings } from "@/components/ui/glass-rings"`,
-    example: `<GlassRings className="min-h-dvh px-6 pt-24 text-center">
-  <h1 className="text-6xl font-bold text-white">Your headline</h1>
+    imports: `import {
+  GlassRings,
+} from "@/components/ui/glass-rings"`,
+    example: `<GlassRings
+  className="min-h-dvh px-6 pt-24 text-center"
+>
+  <h1
+    className="text-6xl font-bold text-white"
+  >
+    Your headline
+  </h1>
 </GlassRings>`,
   },
   usageNote: "Use white text and keep it in the upper third, above the light. It looks the same in light and dark mode.",

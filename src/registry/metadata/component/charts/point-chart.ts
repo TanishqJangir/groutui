@@ -10,20 +10,39 @@ export const pointChart: ComponentDoc = {
     "A scatter plot in a card. Every dot is tied to the line of what is usual, so you see at once which ones are above it, which are below, and by how much.",
   isNew: true,
   hint: "Move over the dots, then switch to Suburbs",
-  files: ["chart-kit.tsx", "point-chart.tsx"],
+  file: "point-chart.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
-    intro: "Import PointChart and give it one or more views. chart-kit holds what the simple charts share, so it is needed once.",
-    imports: `import { PointChart, type PointView } from "@/components/ui/point-chart"`,
+    intro: "Import PointChart and give it one or more views.",
+    imports: `import {
+  PointChart,
+  type PointView,
+} from "@/components/ui/point-chart"`,
     example: `const views: PointView[] = [
   {
     name: "City",
     points: [
-      { label: "Elm Road", x: 34, y: 1090 },
-      { label: "Mill Lane", x: 58, y: 1120 },
-      { label: "Rope Walk", x: 66, y: 1790 },
-      { label: "Park Side", x: 85, y: 2140 },
+      {
+        label: "Elm Road",
+        x: 34,
+        y: 1090,
+      },
+      {
+        label: "Mill Lane",
+        x: 58,
+        y: 1120,
+      },
+      {
+        label: "Rope Walk",
+        x: 66,
+        y: 1790,
+      },
+      {
+        label: "Park Side",
+        x: 85,
+        y: 2140,
+      },
     ],
   },
 ]
@@ -35,7 +54,10 @@ export function Example() {
       views={views}
       x={{ suffix: " m²" }}
       y={{ prefix: "$" }}
-      names={["Cheaper than usual", "Pricier than usual"]}
+      names={[
+        "Cheaper than usual",
+        "Pricier than usual",
+      ]}
     />
   )
 }`,

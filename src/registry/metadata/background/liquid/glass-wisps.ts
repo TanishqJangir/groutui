@@ -11,14 +11,20 @@ export const glassWisps: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Give it a few seconds: the glass comes and goes",
-  files: ["glass-wisps.tsx"],
+  file: "glass-wisps.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL. No extra packages to install.",
   usage: {
     intro: "Import GlassWisps and put your hero inside it. Most of the picture stays black, with a few pieces of glass drifting through it.",
-    imports: `import { GlassWisps } from "@/components/ui/glass-wisps"`,
-    example: `<GlassWisps className="grid min-h-dvh place-items-center">
-  <h1 className="text-center text-6xl font-bold text-white mix-blend-difference">
+    imports: `import {
+  GlassWisps,
+} from "@/components/ui/glass-wisps"`,
+    example: `<GlassWisps
+  className="grid min-h-dvh place-items-center"
+>
+  <h1
+    className="text-center text-6xl font-bold text-white mix-blend-difference"
+  >
     Your headline
   </h1>
 </GlassWisps>`,

@@ -55,7 +55,7 @@ export function Opening({
 
   useEffect(() => {
     if (open) return;
-    const key = (e: KeyboardEvent) => (e.key === "Escape" || e.key === "Tab") && setSkip(true);
+    const key = (e: globalThis.KeyboardEvent) => (e.key === "Escape" || e.key === "Tab") && setSkip(true);
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [open]);

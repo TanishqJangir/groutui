@@ -10,23 +10,36 @@ export const reelSlider: ComponentDoc = {
   isNew: true,
   ownColours: true,
   hint: "Drag the reel, or click a neighbour",
-  files: ["reel-slider.tsx"],
+  file: "reel-slider.tsx",
   dependencies: [],
   requirements: "React and Tailwind CSS v4, plus a cn helper at @/lib/utils. There are no other packages to install.",
   usage: {
     intro:
       "Import ReelSlider and its Reel type, list your portraits, then render the slider inside a box with a height.",
-    imports: `import { ReelSlider, type Reel } from "@/components/ui/reel-slider"`,
+    imports: `import {
+  ReelSlider,
+  type Reel,
+} from "@/components/ui/reel-slider"`,
     example: `const reels: Reel[] = [
-  { title: "Plaza session", image: "/reels/plaza.webp" },
-  { title: "Big canvas", image: "/reels/canvas.webp", focus: "50% 30%" },
+  {
+    title: "Plaza session",
+    image: "/reels/plaza.webp",
+  },
+  {
+    title: "Big canvas",
+    image: "/reels/canvas.webp",
+    focus: "50% 30%",
+  },
   // one entry per portrait
 ]
 
 export function Reels() {
   return (
     <div className="h-[640px]">
-      <ReelSlider reels={reels} label="Our reels" />
+      <ReelSlider
+        reels={reels}
+        label="Our reels"
+      />
     </div>
   )
 }`,

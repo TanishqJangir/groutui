@@ -9,27 +9,42 @@ export const processLineAbout: ComponentDoc = {
     "A thick line draws itself through six illustrated steps as you scroll, then loops into the About section and drops a hanging badge you can drag.",
   isNew: true,
   hint: "Scroll to draw the line, then drag the badge",
-  files: ["process-line-about.tsx", "lanyard-3d.ts"],
+  file: "process-line-about.tsx",
   dependencies: ["three", "@types/three", "@dimforge/rapier3d-compat@0.19.2"],
   requirements:
-    "React and Tailwind CSS v4, plus three and Rapier for the 3D badge. Keep both files side by side: the badge is loaded from ./lanyard-3d only when it comes near the screen.",
+    "React and Tailwind CSS v4, plus three and Rapier for the 3D badge. Both load only when the badge comes near the screen.",
   usage: {
     intro:
       "Import ProcessLineAbout and pass the About details: your name, the words the typewriter cycles through, a portrait for the badge, a white logo mark for its strap and back, your socials and your tools.",
-    imports: `import { ProcessLineAbout, type AboutSocial, type AboutTool } from "@/components/ui/process-line-about"`,
+    imports: `import {
+  ProcessLineAbout,
+  type AboutSocial,
+  type AboutTool,
+} from "@/components/ui/process-line-about"`,
     example: `const socials: AboutSocial[] = [
-  { label: "GitHub", href: "https://github.com/you", d: "M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5..." },
+  {
+    label: "GitHub",
+    href: "https://github.com/you",
+    d: "M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5...",
+  },
 ]
 
 const tools: AboutTool[] = [
-  { name: "React", color: "#61DAFB", d: "M14.23 12.004a2.236 2.236 0 0 1..." },
+  {
+    name: "React",
+    color: "#61DAFB",
+    d: "M14.23 12.004a2.236 2.236 0 0 1...",
+  },
 ]
 
 export function Story() {
   return (
     <ProcessLineAbout
       name="Ada"
-      words={["Ada", "a product designer"]}
+      words={[
+        "Ada",
+        "a product designer",
+      ]}
       role="Product Designer"
       bio="I design and build calm, careful products."
       photo="/me.webp"

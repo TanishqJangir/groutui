@@ -12,15 +12,23 @@ export const saturn: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Move the cursor over the rings to light them up",
-  files: ["saturn.tsx"],
+  file: "saturn.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
     intro:
       "Import Saturn and put your hero inside it. On a wide page the planet sits to the right, which leaves the left side open for a headline.",
-    imports: `import { Saturn } from "@/components/ui/saturn"`,
-    example: `<Saturn className="flex min-h-dvh items-center p-12">
-  <h1 className="max-w-md text-6xl font-bold text-white">Your headline</h1>
+    imports: `import {
+  Saturn,
+} from "@/components/ui/saturn"`,
+    example: `<Saturn
+  className="flex min-h-dvh items-center p-12"
+>
+  <h1
+    className="max-w-md text-6xl font-bold text-white"
+  >
+    Your headline
+  </h1>
 </Saturn>`,
   },
   usageNote:

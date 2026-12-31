@@ -11,15 +11,21 @@ export const deepCurrent: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Move the cursor slowly: its light wakes the particles, and the view leans with it",
-  files: ["deep-current.tsx"],
+  file: "deep-current.tsx",
   assets: "demo/deep-current",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import DeepCurrent and put your hero inside it. The sunlight falls on the right, which leaves the dark water in the middle and on the left for your content.",
-    imports: `import { DeepCurrent } from "@/components/ui/deep-current"`,
-    example: `<DeepCurrent className="min-h-dvh p-10 text-white">
-  <h1 className="max-w-md text-7xl">Your headline</h1>
+    imports: `import {
+  DeepCurrent,
+} from "@/components/ui/deep-current"`,
+    example: `<DeepCurrent
+  className="min-h-dvh p-10 text-white"
+>
+  <h1 className="max-w-md text-7xl">
+    Your headline
+  </h1>
 </DeepCurrent>`,
   },
   usageNote:

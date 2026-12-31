@@ -10,12 +10,15 @@ export const pieChart: ComponentDoc = {
     "A pie in the tones of one colour, with the names on the slices. Press a slice and the pie turns to bring it round to its share, written large beside it.",
   isNew: true,
   hint: "Press a slice to turn the pie, then switch to Filter",
-  files: ["chart-kit.tsx", "pie-chart.tsx"],
+  file: "pie-chart.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
-    intro: "Import PieChart and give it one or more views. chart-kit holds what the simple charts share, so it is needed once.",
-    imports: `import { PieChart, type PieView } from "@/components/ui/pie-chart"`,
+    intro: "Import PieChart and give it one or more views.",
+    imports: `import {
+  PieChart,
+  type PieView,
+} from "@/components/ui/pie-chart"`,
     example: `const views: PieView[] = [
   {
     name: "Flat white",
@@ -30,7 +33,13 @@ export const pieChart: ComponentDoc = {
 ]
 
 export function Example() {
-  return <PieChart title="What a coffee pays for" views={views} suffix="¢" />
+  return (
+    <PieChart
+      title="What a coffee pays for"
+      views={views}
+      suffix="¢"
+    />
+  )
 }`,
   },
   usageNote:

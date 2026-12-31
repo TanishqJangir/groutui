@@ -10,23 +10,46 @@ export const pageWheelHero: ComponentDoc = {
   isNew: true,
   ownColours: true,
   hint: "Scroll to hang the posters, or drag the wheel",
-  files: ["page-wheel.tsx", "page-wheel-hero.tsx"],
+  file: "page-wheel-hero.tsx",
   dependencies: [],
-  requirements: "React and Tailwind CSS v4. It imports Page Wheel from the same folder, so add both files.",
+  requirements: "React and Tailwind CSS v4. There are no other packages to install.",
   usage: {
     intro: "Import PageWheelHero, list your images, and pass a big title, your buttons as children, and an ending for the open grid.",
-    imports: `import { PageWheelHero } from "@/components/ui/page-wheel-hero"`,
-    example: `const images = ["/posters/one.webp", "/posters/two.webp" /* about forty */]
+    imports: `import {
+  PageWheelHero,
+} from "@/components/ui/page-wheel-hero"`,
+    example: `const images = [
+  "/posters/one.webp",
+  "/posters/two.webp" /* about forty */,
+]
 
 export function Hero() {
   return (
     <PageWheelHero
       images={images}
       className="bg-amber-300 text-black"
-      title={<h1 className="p-8 text-[18vw] leading-none font-black">Big title</h1>}
-      ending={<a href="/shop" className="bg-white p-6">Visit the shop</a>}
+      title={
+        <h1
+          className="p-8 text-[18vw] leading-none font-black"
+        >
+          Big title
+        </h1>
+      }
+      ending={
+        <a
+          href="/shop"
+          className="bg-white p-6"
+        >
+          Visit the shop
+        </a>
+      }
     >
-      <a href="/shop" className="absolute bottom-8 left-8">Browse</a>
+      <a
+        href="/shop"
+        className="absolute bottom-8 left-8"
+      >
+        Browse
+      </a>
     </PageWheelHero>
   )
 }`,

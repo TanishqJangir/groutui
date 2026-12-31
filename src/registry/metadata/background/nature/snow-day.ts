@@ -10,21 +10,14 @@ export const snowDay: ComponentDoc = {
   isNew: true,
   ownColours: true,
   hint: "Turn the snow off and on with the snowflake. Sweep over the snow on the card to roll a ball, then drop one ball on another",
-  files: [
-    "snow-day/snow-day.tsx",
-    "snow-day/snow-scene.tsx",
-    "snow-day/engine.ts",
-    "snow-day/pile.ts",
-    "snow-day/renderer.ts",
-    "snow-day/config.ts",
-    "snow-day/types.ts",
-    "snow-day/math.ts",
-  ],
+  file: "snow-day/snow-day.tsx",
   dependencies: ["@fontsource/instrument-serif", "lucide-react"],
-  requirements: "React and Tailwind CSS v4. Keep the eight files together in one folder.",
+  requirements: "React and Tailwind CSS v4.",
   usage: {
     intro: "SnowDay is the whole page, words and search box included. Change them in snow-day.tsx.",
-    imports: `import { SnowDay } from "@/components/ui/snow-day/snow-day"`,
+    imports: `import {
+  SnowDay,
+} from "@/components/ui/snow-day"`,
     example: `<SnowDay />`,
   },
   usageNote:

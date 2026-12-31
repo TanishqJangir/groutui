@@ -10,7 +10,7 @@ export const tileChart: ComponentDoc = {
     "A chart where every record is one glazed tile. Each question lays the same tiles out again, as columns, a grid or a clock, and the ones you pick stay lit throughout.",
   isNew: true,
   hint: "Drag across some tiles, then ask another question",
-  files: ["tile-chart.tsx"],
+  file: "tile-chart.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
@@ -29,23 +29,41 @@ import {
 }
 
 const orders: Order[] = [
-  { dish: "Ramen", hour: 12.5, rating: 5 },
-  { dish: "Gyoza", hour: 19.2, rating: null },
+  {
+    dish: "Ramen",
+    hour: 12.5,
+    rating: 5,
+  },
+  {
+    dish: "Gyoza",
+    hour: 19.2,
+    rating: null,
+  },
   // one object per order
 ]
 
 const views: TileView<Order>[] = [
-  { ask: "What sells?", shape: "columns", x: "dish" },
+  {
+    ask: "What sells?",
+    shape: "columns",
+    x: "dish",
+  },
   {
     ask: "At what hour?",
     answer: "Lunch, then a long dinner.",
     shape: "clock",
-    x: { key: "hour", bins: { from: 0, to: 24, step: 1 } },
+    x: {
+      key: "hour",
+      bins: { from: 0, to: 24, step: 1 },
+    },
   },
   {
     ask: "Do people like it?",
     shape: "grid",
-    x: { key: "rating", none: "Not rated" },
+    x: {
+      key: "rating",
+      none: "Not rated",
+    },
     y: "dish",
   },
 ]
@@ -57,7 +75,9 @@ export function Orders() {
       views={views}
       color="dish"
       noun="orders"
-      describe={(order) => \`\${order.dish} at \${Math.floor(order.hour)}:00\`}
+      describe={(order) =>
+        \`\${order.dish} at \${Math.floor(order.hour)}:00\`
+      }
     />
   )
 }`,

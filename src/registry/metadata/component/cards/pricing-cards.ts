@@ -10,7 +10,7 @@ export const pricingCards: ComponentDoc = {
     "Plan cards with a price panel on top and an icon list of what is included below, one featured in chili red.",
   isNew: true,
   hint: "Hover the buttons",
-  files: ["pricing-cards.tsx"],
+  file: "pricing-cards.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
@@ -23,34 +23,49 @@ export const pricingCards: ComponentDoc = {
     example: `const plans: PricingPlan[] = [
   {
     name: "Launch",
-    description: "A premium one-page website that helps you stand out online.",
+    description:
+      "A premium one-page website that helps you stand out online.",
     price: "$1119",
     priceNote: "starting price",
     button: "Start your project",
     href: "/contact",
-    details: ["Typical delivery: 7 to 10 days"],
+    details: [
+      "Typical delivery: 7 to 10 days",
+    ],
     features: [
-      { icon: "browser", text: "1 custom landing page" },
-      { icon: "rocket", text: "Deployment included" },
+      {
+        icon: "browser",
+        text: "1 custom landing page",
+      },
+      {
+        icon: "rocket",
+        text: "Deployment included",
+      },
     ],
     addOn: "Extra page $200",
   },
   {
     name: "Startup",
-    description: "Everything needed for a real company website.",
+    description:
+      "Everything needed for a real company website.",
     price: "$2999",
     priceNote: "starting price",
     button: "Build with me",
     href: "/contact",
     featured: true,
     features: [
-      { icon: "files", text: "4 to 6 custom pages" },
-      { icon: "database", text: "CMS integration" },
+      {
+        icon: "files",
+        text: "4 to 6 custom pages",
+      },
+      {
+        icon: "database",
+        text: "CMS integration",
+      },
     ],
     plus: "Everything in Launch",
   },
 ]
-
 
 export function Pricing() {
   return <PricingCards plans={plans} />

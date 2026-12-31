@@ -11,15 +11,23 @@ export const underTheGinkgo: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Click the water or a koi, or hold the cursor still and one comes to look",
-  files: ["under-the-ginkgo.tsx"],
+  file: "under-the-ginkgo.tsx",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages. Needs WebGL 2.",
   usage: {
     intro:
       "Import UnderTheGinkgo and put your section inside it. The leaves gather on the right and along the bottom, so the middle and the left stay clear for words.",
-    imports: `import { UnderTheGinkgo } from "@/components/ui/under-the-ginkgo"`,
-    example: `<UnderTheGinkgo className="grid min-h-dvh content-center px-10">
-  <h1 className="max-w-xl text-6xl tracking-tight text-balance">Your headline</h1>
+    imports: `import {
+  UnderTheGinkgo,
+} from "@/components/ui/under-the-ginkgo"`,
+    example: `<UnderTheGinkgo
+  className="grid min-h-dvh content-center px-10"
+>
+  <h1
+    className="max-w-xl text-6xl tracking-tight text-balance"
+  >
+    Your headline
+  </h1>
 </UnderTheGinkgo>`,
   },
   usageNote:

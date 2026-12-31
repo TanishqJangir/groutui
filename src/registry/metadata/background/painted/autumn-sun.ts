@@ -11,15 +11,23 @@ export const autumnSun: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Watch the sun come up, then wait for a gust of wind",
-  files: ["autumn-sun.tsx"],
+  file: "autumn-sun.tsx",
   assets: "demo/autumn-sun",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages to install.",
   usage: {
     intro: "Import AutumnSun and put your hero inside it. The middle of the sky is left empty for your content.",
-    imports: `import { AutumnSun } from "@/components/ui/autumn-sun"`,
-    example: `<AutumnSun className="min-h-dvh px-6 pt-40 text-center">
-  <h1 className="font-serif text-7xl text-[#1f3a31]">Your headline</h1>
+    imports: `import {
+  AutumnSun,
+} from "@/components/ui/autumn-sun"`,
+    example: `<AutumnSun
+  className="min-h-dvh px-6 pt-40 text-center"
+>
+  <h1
+    className="font-serif text-7xl text-[#1f3a31]"
+  >
+    Your headline
+  </h1>
 </AutumnSun>`,
   },
   usageNote: "Use dark text and keep it in the middle, above the sun. It looks the same in light and dark mode.",

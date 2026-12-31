@@ -10,12 +10,15 @@ export const mirrorHills: ComponentDoc = {
     "What came in as a range of hills, and what went out as their reflection in the water. The solid part of a hill is what was left, and months spread into years.",
   isNew: true,
   hint: "Move along the hills, then switch to Yearly",
-  files: ["mirror-hills.tsx"],
+  file: "mirror-hills.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
     intro: "Import MirrorHills and give it one or more views, each with a name to switch by and its rows.",
-    imports: `import { MirrorHills, type HillView } from "@/components/ui/mirror-hills"`,
+    imports: `import {
+  MirrorHills,
+  type HillView,
+} from "@/components/ui/mirror-hills"`,
     example: `const views: HillView[] = [
   {
     name: "Monthly",
@@ -28,8 +31,16 @@ export const mirrorHills: ComponentDoc = {
   {
     name: "Yearly",
     data: [
-      { label: "2024", in: 2140, out: 1560 },
-      { label: "2025", in: 2610, out: 1625 },
+      {
+        label: "2024",
+        in: 2140,
+        out: 1560,
+      },
+      {
+        label: "2025",
+        in: 2610,
+        out: 1625,
+      },
     ],
   },
 ]
@@ -39,7 +50,11 @@ export function Woodpile() {
     <MirrorHills
       title="The woodpile"
       views={views}
-      names={["stacked", "burned", "logs"]}
+      names={[
+        "stacked",
+        "burned",
+        "logs",
+      ]}
     />
   )
 }`,

@@ -9,23 +9,39 @@ export const arcWave: ComponentDoc = {
     "Team portraits on the inside of a slowly turning drum, bowing toward you at the edges. Drag or scroll to move it, hover a card to stop it and read the name and role.",
   isNew: true,
   hint: "Drag or scroll the drum, then hover a card",
-  files: ["arc-wave.tsx"],
+  file: "arc-wave.tsx",
   dependencies: [],
   requirements: "React and Tailwind CSS v4, plus a cn helper at @/lib/utils. There are no other packages to install.",
   usage: {
     intro:
       "Import ArcWave and its ArcWavePerson type, list your people, then render the drum inside a box with a height.",
-    imports: `import { ArcWave, type ArcWavePerson } from "@/components/ui/arc-wave"`,
+    imports: `import {
+  ArcWave,
+  type ArcWavePerson,
+} from "@/components/ui/arc-wave"`,
     example: `const team: ArcWavePerson[] = [
-  { id: "alex", name: "Alex Morgan", role: "Creative Director", image: "/team/alex.webp" },
-  { id: "olivia", name: "Olivia Bennett", role: "Product Designer", image: "/team/olivia.webp" },
+  {
+    id: "alex",
+    name: "Alex Morgan",
+    role: "Creative Director",
+    image: "/team/alex.webp",
+  },
+  {
+    id: "olivia",
+    name: "Olivia Bennett",
+    role: "Product Designer",
+    image: "/team/olivia.webp",
+  },
   // one entry per person
 ]
 
 export function Team() {
   return (
     <div className="h-[600px]">
-      <ArcWave people={team} label="Meet the team" />
+      <ArcWave
+        people={team}
+        label="Meet the team"
+      />
     </div>
   )
 }`,

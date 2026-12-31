@@ -11,14 +11,22 @@ export const grassSwing: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Move the cursor over the grass: the blades open around it",
-  files: ["grass-swing.tsx"],
+  file: "grass-swing.tsx",
   dependencies: [],
   requirements: "React, Tailwind CSS v4 and a browser with WebGL 2. No extra packages to install.",
   usage: {
     intro: "Import GrassSwing and put your hero inside it. The sky above the grass leaves room for a headline.",
-    imports: `import { GrassSwing } from "@/components/ui/grass-swing"`,
-    example: `<GrassSwing className="min-h-dvh p-12 text-center">
-  <h1 className="text-6xl font-bold text-white">Your headline</h1>
+    imports: `import {
+  GrassSwing,
+} from "@/components/ui/grass-swing"`,
+    example: `<GrassSwing
+  className="min-h-dvh p-12 text-center"
+>
+  <h1
+    className="text-6xl font-bold text-white"
+  >
+    Your headline
+  </h1>
 </GrassSwing>`,
   },
   usageNote: "Use white text and keep it in the upper half, in the sky. It looks the same in light and dark mode.",

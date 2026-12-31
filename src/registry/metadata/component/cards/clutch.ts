@@ -10,13 +10,16 @@ export const clutch: ComponentDoc = {
     "A fanned deck of portrait cards to drag and flick through. Press the front one to turn it over to its data sheet.",
   isNew: true,
   hint: "Drag the deck, then click the front card to flip it",
-  files: ["clutch.tsx"],
+  file: "clutch.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
     intro:
       "Import Clutch and its ClutchItem type, describe your cards, then render the deck inside a box with a height.",
-    imports: `import { Clutch, type ClutchItem } from "@/components/ui/clutch"`,
+    imports: `import {
+  Clutch,
+  type ClutchItem,
+} from "@/components/ui/clutch"`,
     example: `const items: ClutchItem[] = [
   {
     name: "Zoro",
@@ -27,7 +30,12 @@ export const clutch: ComponentDoc = {
       ["series", "One Piece"],
       ["age", "21"],
     ],
-    meter: { label: "height", value: 181, max: 200, unit: "cm" },
+    meter: {
+      label: "height",
+      value: 181,
+      max: 200,
+      unit: "cm",
+    },
   },
   // one entry per card
 ]
@@ -35,7 +43,10 @@ export const clutch: ComponentDoc = {
 export function Deck() {
   return (
     <div className="h-[600px]">
-      <Clutch items={items} label="Heroes" />
+      <Clutch
+        items={items}
+        label="Heroes"
+      />
     </div>
   )
 }`,

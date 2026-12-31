@@ -10,14 +10,18 @@ export const asciiClouds: ComponentDoc = {
     "A sky of drifting ASCII clouds with a sun by day and a moon by night.",
   isNew: true,
   hint: "Hover the clouds, switch the preview theme for night",
-  files: ["ascii-clouds.tsx"],
+  file: "ascii-clouds.tsx",
   dependencies: [],
   requirements: plainRequirements,
   usage: {
     intro:
       "Import AsciiClouds and set its height with a class. It fills the full width and switches to night when the page is dark.",
-    imports: `import { AsciiClouds } from "@/components/ui/ascii-clouds"`,
-    example: `<AsciiClouds className="h-64 rounded-lg" />`,
+    imports: `import {
+  AsciiClouds,
+} from "@/components/ui/ascii-clouds"`,
+    example: `<AsciiClouds
+  className="h-64 rounded-lg"
+/>`,
   },
   usageNote:
     "The sky turns to night when the page is in dark mode, following the data-theme attribute or the system setting. Move the cursor over the clouds to light them up.",

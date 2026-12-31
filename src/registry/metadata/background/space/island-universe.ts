@@ -11,14 +11,22 @@ export const islandUniverse: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Try the props to rise above it, or to turn it faster",
-  files: ["island-universe.tsx"],
+  file: "island-universe.tsx",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages or pictures. The galaxy needs WebGL 2.",
   usage: {
     intro: "Import IslandUniverse and put your hero inside it. The upper half is open sky, so that is the place for a headline.",
-    imports: `import { IslandUniverse } from "@/components/ui/island-universe"`,
-    example: `<IslandUniverse className="min-h-dvh px-6 pt-32 text-center">
-  <h1 className="text-7xl font-medium tracking-tight">Your headline</h1>
+    imports: `import {
+  IslandUniverse,
+} from "@/components/ui/island-universe"`,
+    example: `<IslandUniverse
+  className="min-h-dvh px-6 pt-32 text-center"
+>
+  <h1
+    className="text-7xl font-medium tracking-tight"
+  >
+    Your headline
+  </h1>
 </IslandUniverse>`,
   },
   usageNote:

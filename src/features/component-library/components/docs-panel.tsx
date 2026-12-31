@@ -2,20 +2,20 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { IconButton } from "@/components/ui/icon-button";
-import type { IconName } from "@/components/ui/icons";
 import { useWorkspace, type Tab } from "@/features/component-library/workspace-context";
 
-export const docTabs: { id: Tab; label: string; icon: IconName }[] = [
-  { id: "overview", label: "Overview", icon: "info" },
-  { id: "install", label: "Install", icon: "download" },
-  { id: "usage", label: "Usage", icon: "code" },
-  { id: "props", label: "Props", icon: "sliders" },
+const docTabs: { id: Tab; label: string }[] = [
+  { id: "about", label: "About" },
+  { id: "install", label: "Install" },
+  { id: "component", label: "Component" },
+  { id: "usage", label: "Usage" },
+  { id: "props", label: "Props" },
 ];
 
 export function DocsPanel({ name, sections }: { name: string; sections: Record<Tab, ReactNode> }) {
   const { panel, setPanel } = useWorkspace();
   // Keep the last tab while the panel slides closed, so it does not go blank.
-  const [shown, setShown] = useState<Tab>("overview");
+  const [shown, setShown] = useState<Tab>("install");
   const tab = panel ?? shown;
   if (panel && panel !== shown) setShown(panel);
   const open = panel !== null;
@@ -45,17 +45,9 @@ export function DocsPanel({ name, sections }: { name: string; sections: Record<T
     >
       {/* Fixed width inside, so the text never reflows while the panel slides. */}
       <div className="flex h-full w-full flex-col md:w-[min(440px,100vw)] xl:w-[420px]">
-        <div className="shrink-0 border-b border-border">
-          <div className="flex h-16 items-center gap-2 pr-3 pl-6">
-            <p className="truncate text-xl font-medium tracking-[-0.025em]">{name}</p>
-            <IconButton
-              icon="x"
-              label="Close panel"
-              onClick={() => setPanel(null)}
-              className="ml-auto"
-            />
-          </div>
-          <div role="tablist" aria-label="Documentation sections" onKeyDown={onTabKey} className="flex gap-5 px-6">
+        {/* As high as the preview's toolbar, so the two read as one bar. */}
+        <div className="flex h-14 shrink-0 items-center justify-between pr-4 pl-3.5 max-sm:pr-2 max-sm:pl-2">
+          <div role="tablist" aria-label="Documentation sections" onKeyDown={onTabKey} className="flex gap-0.5">
             {docTabs.map((t) => (
               <button
                 key={t.id}
@@ -69,19 +61,20 @@ export function DocsPanel({ name, sections }: { name: string; sections: Record<T
                 aria-controls="docs-panel"
                 tabIndex={tab === t.id ? 0 : -1}
                 onClick={() => setPanel(t.id)}
-                className="relative pb-3 text-sm text-muted-foreground transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-px after:scale-x-0 after:bg-foreground after:transition-transform after:duration-200 hover:text-foreground aria-selected:font-medium aria-selected:text-foreground aria-selected:after:scale-x-100 focus-visible:outline-none focus-visible:after:h-0.5 focus-visible:after:scale-x-100"
+                className="h-8 cursor-pointer rounded-lg px-2.5 text-sm max-sm:px-1.5 text-muted-foreground transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground/40 aria-selected:bg-accent aria-selected:text-foreground"
               >
                 {t.label}
               </button>
             ))}
           </div>
+          <IconButton icon="x" label="Close panel" onClick={() => setPanel(null)} />
         </div>
         <div
           ref={body}
           id="docs-panel"
           role="tabpanel"
           aria-labelledby={`tab-${tab}`}
-          className="min-h-0 flex-1 overflow-y-auto px-6 pt-6 pb-12"
+          className="min-h-0 flex-1 overflow-y-auto px-6 pt-4 pb-6"
         >
           {sections[tab]}
         </div>

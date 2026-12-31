@@ -11,15 +11,23 @@ export const tMinus: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Try the props: move the sun over the tiles, or slide dusk until it has set",
-  files: ["t-minus.tsx"],
+  file: "t-minus.tsx",
   assets: "demo/t-minus",
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages. The turning Earth and the moving light need WebGL 2.",
   usage: {
     intro: "Import TMinus and put your hero inside it. The open sea on the left is the place for words. On a phone it is at the top.",
-    imports: `import { TMinus } from "@/components/ui/t-minus"`,
-    example: `<TMinus className="grid min-h-dvh content-center px-10">
-  <h1 className="max-w-xl text-7xl font-medium tracking-tight">Your headline</h1>
+    imports: `import {
+  TMinus,
+} from "@/components/ui/t-minus"`,
+    example: `<TMinus
+  className="grid min-h-dvh content-center px-10"
+>
+  <h1
+    className="max-w-xl text-7xl font-medium tracking-tight"
+  >
+    Your headline
+  </h1>
 </TMinus>`,
   },
   usageNote:
