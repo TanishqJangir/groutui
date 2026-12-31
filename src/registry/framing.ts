@@ -1,4 +1,4 @@
-// How a component is framed in its gallery picture (scripts/previews.mjs). Only for those the plain view does not flatter.
+// How a component is framed in its gallery tile and its picture (scripts/previews.mjs). Only for those the plain view does not flatter.
 export type Framing = {
   // Width of the page the component is laid out on, in pixels.
   page?: number;
@@ -9,8 +9,9 @@ export type Framing = {
   y?: number;
   // How far down the page to start.
   scroll?: number;
-  // Moves a cursor over it, for components that only answer to one.
-  stroke?: boolean;
+  // Moves a cursor over it, for components that only answer to one. In the gallery only while its tile is pointed at,
+  // unless "always", for one that shows nothing without a cursor.
+  stroke?: boolean | "always";
   // The same with the button held, from side to side, for components that are dragged.
   drag?: boolean;
   // Scrolls this far down and back while it is recorded, in pixels.
@@ -30,7 +31,7 @@ const framing: Record<string, Framing> = {
   "/component/cards/pixel-weather": { page: 480, zoom: 1.12 },
   "/component/banners/ascii-banner": { zoom: 1.12, stroke: true },
   "/component/cards/ascii-card": { zoom: 1.5, stroke: true },
-  "/component/effects/ascii-flow-trail": { stroke: true },
+  "/component/effects/ascii-flow-trail": { stroke: "always" },
   "/component/effects/misprint": { zoom: 1.15, stroke: true },
   "/component/banners/ascii-clouds": { page: 640 },
   "/background/pixel-art/sea-train": { page: 1280 },

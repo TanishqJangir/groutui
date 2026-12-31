@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { componentHref, library, type LibraryKind } from "@/registry";
-import { newestFirst, previewOf } from "../lib/previews";
+import { newestFirst } from "../lib/previews";
 import { CategoryTabs } from "./category-tabs";
 import { Tile } from "./tile";
 
@@ -20,8 +20,6 @@ export function Gallery({ kind, category }: { kind: LibraryKind; category?: stri
   const group = lib.groups.find(({ slug }) => slug === category);
   if (category && !group) notFound();
   const docs = newestFirst(group?.items ?? lib.items);
-  // Two share the width; otherwise the newest is as large as four, with smaller ones beside it.
-  const pair = docs.length === 2;
 
   return (
     <main className="flex-1 pb-24">
@@ -39,24 +37,12 @@ export function Gallery({ kind, category }: { kind: LibraryKind; category?: stri
           {docs.length > 3 && <p className="shrink-0 text-sm text-muted-foreground max-xl:hidden">Newest first</p>}
         </div>
       </div>
-      <ul className={`${gutters} mt-5 grid gap-x-3 gap-y-8 sm:grid-cols-2 ${pair ? "" : "lg:grid-cols-3 min-[1800px]:grid-cols-4"}`}>
-        {docs.map((doc, index) => {
-          const lead = index === 0 && !pair;
-          return (
-            <li key={componentHref(doc)} className={lead ? `sm:col-span-2 ${docs.length > 1 ? "lg:row-span-2" : ""}` : ""}>
-              <Tile
-                href={componentHref(doc)}
-                name={doc.name}
-                note={group ? undefined : doc.category}
-                preview={previewOf(doc)}
-                lead={lead}
-                about={lead ? doc.description : undefined}
-                first={index < 3}
-                sizes={lead || pair ? "(min-width: 1800px) 940px, (min-width: 1024px) 66vw, 100vw" : "(min-width: 1800px) 460px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
-              />
-            </li>
-          );
-        })}
+      <ul className={`${gutters} mt-5 grid gap-x-3 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 min-[1800px]:grid-cols-4`}>
+        {docs.map((doc) => (
+          <li key={componentHref(doc)}>
+            <Tile href={componentHref(doc)} name={doc.name} note={group ? undefined : doc.category} />
+          </li>
+        ))}
       </ul>
     </main>
   );
@@ -72,7 +58,7 @@ export function GallerySkeleton() {
       <div className="h-[clamp(2.34rem,4.16vw,3.64rem)] w-56 rounded-md bg-muted" />
       <div className="mt-3 h-7 w-80 max-w-full rounded-md bg-muted" />
       <div className="mt-24 grid gap-x-3 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-        <div className="aspect-[16/10] rounded-md bg-surface sm:col-span-2 lg:row-span-2" />
+        <div className="aspect-[16/10] rounded-md bg-surface" />
         <div className="aspect-[16/10] rounded-md bg-surface" />
         <div className="aspect-[16/10] rounded-md bg-surface" />
       </div>

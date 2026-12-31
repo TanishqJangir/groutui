@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { componentHref, getComponentDoc, groupOf, library, type LibraryKind } from "@/registry";
 import { documentedProps, readAssets, readComponentSources } from "../lib/component-source";
-import { newestFirst, previewOf } from "../lib/previews";
+import { newestFirst } from "../lib/previews";
 import { Installation } from "./documentation/installation";
 import { Overview } from "./documentation/overview";
 import { PropsTable } from "./documentation/props-table";
@@ -69,7 +69,7 @@ export async function ComponentDocView({
             <ul className="mt-6 grid gap-x-3 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
               {more.map((other) => (
                 <li key={componentHref(other)}>
-                  <Tile href={componentHref(other)} name={other.name} note={other.category} preview={previewOf(other)} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw" />
+                  <Tile href={componentHref(other)} name={other.name} note={other.category} />
                 </li>
               ))}
             </ul>

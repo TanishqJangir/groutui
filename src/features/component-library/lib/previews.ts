@@ -8,17 +8,15 @@ export type Preview = {
   v: string;
   // Has a picture for each theme; otherwise it looks the same in both.
   themed: boolean;
-  // Has a short loop as well as a still.
-  clip: boolean;
 };
 
 type Made = Omit<Preview, "href"> & { added: string };
 const madeOf = (doc: ComponentDoc) => (list as Record<string, Made>)[componentHref(doc)] as Made | undefined;
 
-// Undefined until the script has run for a new component; its tile then shows only its name.
+// The picture the search shows. Undefined until the script has run for a new component.
 export function previewOf(doc: ComponentDoc): Preview | undefined {
   const made = madeOf(doc);
-  return made && { href: componentHref(doc), v: made.v, themed: made.themed, clip: made.clip };
+  return made && { href: componentHref(doc), v: made.v, themed: made.themed };
 }
 
 // One the script has not seen yet comes last: it has no picture to open the gallery with.
