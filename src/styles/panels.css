@@ -5,10 +5,7 @@
   [data-moves="preview"] { view-transition-name: preview; }
   [data-moves="title"] { view-transition-name: title; }
   [data-moves="tools"] { view-transition-name: tools; }
-  [data-moves="hint"] { view-transition-name: hint; }
   [data-moves="docs"] { view-transition-name: docs; }
-  /* So the preview stays under it on a scrolled page. */
-  header { view-transition-name: site-header; }
 
   &::view-transition-group(*),
   &::view-transition-old(*),

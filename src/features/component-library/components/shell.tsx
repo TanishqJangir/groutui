@@ -36,7 +36,8 @@ const libraries: SidebarLibrary[] = (["component", "background", "section", "lan
 export function Shell({ children }: { children: ReactNode }) {
   return (
     <WorkspaceProvider>
-      <div className={`${monaSans.className} flex min-h-dvh flex-1 flex-col`}>
+      {/* No site header where the sidebar is: an open component has the whole window. */}
+      <div className={`${monaSans.className} [&:has(#sidebar)>header]:hidden flex min-h-dvh flex-1 flex-col`}>
         <SiteHeader
           className="sticky top-0 z-30 mx-auto w-full max-w-[1920px] bg-background px-5! sm:px-8! lg:px-10!"
           search={<SearchButton />}

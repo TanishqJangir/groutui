@@ -15,7 +15,7 @@ const viewports: { id: Viewport; label: string; icon: IconName; width?: number; 
   { id: "mobile", label: "Mobile · 390px", icon: "phone", width: 390, height: 844 },
 ];
 
-export function ComponentPreview({ href, name, library, category, wholePage, ownColours = false, demoContent = false }: PreviewDoc) {
+export function ComponentPreview({ href, name, hint, category, wholePage, ownColours = false, demoContent = false }: PreviewDoc) {
   const { panel, setPanel, sidebarOpen, setSidebarOpen, viewport, setViewport, previewTheme, setPreviewTheme, setSearchOpen } =
     useWorkspace();
   const night = useDark();
@@ -53,9 +53,9 @@ export function ComponentPreview({ href, name, library, category, wholePage, own
   return (
     <section
       aria-label={`${name} preview`}
-      className="flex min-h-[400px] flex-1 flex-col px-3 sm:px-4"
+      className="flex min-h-[400px] flex-1 flex-col px-3 pb-3 sm:px-4 sm:pb-4"
     >
-      <div className="flex h-14 shrink-0 items-center gap-2 px-2 sm:px-4 lg:px-6">
+      <div className="flex h-14 shrink-0 items-center gap-2">
         <div data-moves="title" className="flex min-w-0 items-center gap-2 text-[15px]">
           {/* Small screens have no sidebar. */}
           <IconButton
@@ -65,26 +65,19 @@ export function ComponentPreview({ href, name, library, category, wholePage, own
             aria-expanded={sidebarOpen}
             aria-controls="sidebar"
             onClick={() => setSidebarOpen(!sidebarOpen)}
-            className="max-lg:hidden"
+            className="-ml-1.5 max-lg:hidden"
           />
-          {/* Beside both the sidebar and the open panel there is only room for the name. */}
-          <nav aria-label="Breadcrumb" className={`shrink-0 text-muted-foreground ${panel ? "xl:max-2xl:hidden" : ""}`}>
-            <ol className="flex items-center gap-2">
-              {[library, category].map((up, index) => (
-                <li key={up.href} className={`flex items-center gap-2 ${index ? "" : "max-xl:hidden"}`}>
-                  <IntentLink
-                    href={up.href}
-                    className="flex h-9 items-center gap-1.5 rounded-sm transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground"
-                  >
-                    {index === 1 && <Icon name="arrowLeft" className="size-4 xl:hidden" />}
-                    <span className={index ? "max-sm:sr-only" : ""}>{up.name}</span>
-                  </IntentLink>
-                  <span aria-hidden className="opacity-50 max-sm:hidden">/</span>
-                </li>
-              ))}
-            </ol>
-          </nav>
-          <h1 className="truncate font-medium">{name}</h1>
+          {/* And no header, so this is their way back. */}
+          <IntentLink
+            href={category.href}
+            aria-label={`Back to ${category.name}`}
+            className="-ml-2.5 flex size-9 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground lg:hidden"
+          >
+            <Icon name="arrowLeft" className="size-4" />
+          </IntentLink>
+          <h1 className="truncate font-medium md:shrink-0">{name}</h1>
+          {/* Beside the open panel there is only room for the name. */}
+          {!panel && <p className="ml-2 min-w-0 truncate text-sm text-muted-foreground max-xl:hidden">{hint}</p>}
         </div>
 
         <div data-moves="tools" className="ml-auto flex shrink-0 items-center gap-0.5">

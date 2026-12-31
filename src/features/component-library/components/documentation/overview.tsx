@@ -21,6 +21,7 @@ export function Overview({ doc }: { doc: ComponentDoc }) {
   return (
     <div className="space-y-8 text-sm/6">
       <p className="text-[15px]/6.5 text-pretty">{doc.description}</p>
+      <p className="text-muted-foreground">{doc.hint}.</p>
 
       <dl className="divide-y divide-border border-y border-border">
         {meta.map(([term, value]) => (

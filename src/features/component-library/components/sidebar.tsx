@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/ui/icons";
 import { IntentLink } from "@/components/ui/intent-link";
+import { HomeLink } from "@/components/ui/site-header";
 import { useWorkspace } from "../workspace-context";
 
 type Place = { href: string; name: string };
@@ -15,7 +16,10 @@ const row =
 // The rest of the library, beside an open component. Only there: the galleries have their tabs and tiles.
 export function Sidebar({ libraries }: { libraries: SidebarLibrary[] }) {
   const pathname = usePathname();
-  const lib = libraries.find(({ groups }) => groups.some(({ items }) => items.some(({ href }) => href === pathname)));
+  const here = libraries.find(({ groups }) => groups.some(({ items }) => items.some(({ href }) => href === pathname)));
+  // Another library picked in the dropdown, to look through without leaving the component.
+  const [picked, setPicked] = useState<string | null>(null);
+  const lib = here && (libraries.find(({ title }) => title === picked) ?? here);
   const { sidebarOpen } = useWorkspace();
   const nav = useRef<HTMLElement>(null);
   const [closed, setClosed] = useState<string[]>([]);
@@ -27,21 +31,39 @@ export function Sidebar({ libraries }: { libraries: SidebarLibrary[] }) {
     setClosed(closed.filter((href) => !pathname.startsWith(`${href}/`)));
   }
 
+  // Also when Next hides this page, so coming back shows the library of the open component.
+  useEffect(() => () => setPicked(null), [pathname]);
+
   // In a long library the current entry can sit below the fold.
   useEffect(() => {
     nav.current?.querySelector("[aria-current=page]")?.scrollIntoView({ block: "nearest" });
-  }, [pathname, sidebarOpen]);
+  }, [pathname, sidebarOpen, picked]);
 
   if (!lib) return null;
   return (
-    // As wide as leaves the preview the proportions of the window: 10.5rem is the height of the bars around it,
-    // 3rem the padding beside it and the scrollbar.
     <aside
       id="sidebar"
       data-moves="sidebar"
-      className={`sticky top-16 hidden h-[calc(100dvh-4rem)] w-[clamp(16rem,100vw*tan(atan2(10.5rem,100svh))-3rem,22rem)] shrink-0 border-r border-border ${sidebarOpen ? "lg:block" : ""}`}
+      className={`sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-border ${sidebarOpen ? "lg:flex" : ""}`}
     >
-      <nav ref={nav} aria-label={lib.title} className="h-full scroll-py-6 overflow-y-auto px-5 pb-6 [scrollbar-width:thin]">
+      <HomeLink className="mx-8 mt-4 w-fit" />
+      <div className="relative mx-5 mt-4">
+        <select
+          aria-label="Library"
+          value={lib.title}
+          onChange={(event) => setPicked(event.target.value)}
+          className="h-9 w-full cursor-pointer appearance-none rounded-lg bg-muted pr-9 pl-3 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground"
+        >
+          {libraries.map(({ title }) => (
+            <option key={title} className="bg-background text-foreground">
+              {title}
+            </option>
+          ))}
+        </select>
+        <Icon name="chevronDown" className="pointer-events-none absolute top-1/2 right-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
+      </div>
+      {/* The key starts each library at its top. */}
+      <nav key={lib.title} ref={nav} aria-label={lib.title} className="min-h-0 flex-1 scroll-py-6 overflow-y-auto px-5 pb-6 [scrollbar-width:thin]">
         {lib.groups.map((group) => {
           const open = !closed.includes(group.href);
           return (

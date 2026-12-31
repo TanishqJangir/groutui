@@ -4,7 +4,7 @@ import { newestFirst } from "../lib/previews";
 import { CategoryTabs } from "./category-tabs";
 import { Tile } from "./tile";
 
-export const gutters = "mx-auto w-full max-w-[1920px] px-5 sm:px-8 lg:px-10";
+const gutters = "mx-auto w-full max-w-[1920px] px-5 sm:px-8 lg:px-10";
 const title = "text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.04] font-[540] tracking-[-0.04em] text-balance";
 
 const intro: Record<LibraryKind, string> = {
