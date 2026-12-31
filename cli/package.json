@@ -2,6 +2,7 @@
   "name": "groutui",
   "version": "0.1.0",
   "description": "Add Grout UI components, sections and backgrounds to your project.",
+  "license": "MIT",
   "type": "module",
   "bin": {
     "groutui": "index.mjs"
