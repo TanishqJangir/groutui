@@ -45,6 +45,7 @@ import {
   ChromeRibbons,
   GlassBlocks,
   Ferrofluid,
+  UnderTheGinkgo,
   StillWater,
   DeepCurrent,
   Jellyfish,
@@ -136,6 +137,7 @@ import {
   LetterSite,
   SlimOddsSite,
   PianoSite,
+  GardenSite,
   RingSite,
   DogEaredSite,
   AroundTownSite,
@@ -911,6 +913,22 @@ export const previews: Record<string, ReactNode> = {
       of={InkFlow}
       props={{ children: <DemoContent content={<ArtWeekSite />} />, colors: inks[0].colors }}
       controls={{ colors: { type: "colors", palettes: inks } }}
+    />
+  ),
+  "/background/water/under-the-ginkgo": (
+    <Playground
+      of={UnderTheGinkgo}
+      props={{ children: <DemoContent content={<GardenSite />} />, className: "min-h-dvh" }}
+      controls={{
+        fish: { type: "range", value: 6, min: 0, max: 16 },
+        leaves: { type: "range", value: 1, min: 0, max: 1.5, step: 0.1 },
+        leaf: { type: "color", value: "#f2b90f" },
+        water: { type: "color", value: "#0a1c2b" },
+        sky: { type: "color", value: "#a3b1dc" },
+        ripple: { type: "range", value: 1, min: 0, max: 2, step: 0.1 },
+        speed: { type: "range", value: 1, min: 0, max: 3, step: 0.1 },
+        startle: { type: "toggle", label: "Startle on click", value: true },
+      }}
     />
   ),
   "/background/water/still-water": (

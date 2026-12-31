@@ -49,6 +49,7 @@ export const GlassRings = dynamic(() => import("./ui/glass-rings").then((m) => m
 export const ChromeRibbons = dynamic(() => import("./ui/chrome-ribbons").then((m) => m.ChromeRibbons));
 export const GlassBlocks = dynamic(() => import("./ui/glass-blocks").then((m) => m.GlassBlocks));
 export const Ferrofluid = dynamic(() => import("./ui/ferrofluid").then((m) => m.Ferrofluid));
+export const UnderTheGinkgo = dynamic(() => import("./ui/under-the-ginkgo").then((m) => m.UnderTheGinkgo));
 export const StillWater = dynamic(() => import("./ui/still-water").then((m) => m.StillWater));
 export const DeepCurrent = dynamic(() => import("./ui/deep-current").then((m) => m.DeepCurrent));
 export const Jellyfish = dynamic(() => import("./ui/jellyfish").then((m) => m.Jellyfish));

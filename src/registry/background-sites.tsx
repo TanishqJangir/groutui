@@ -1386,6 +1386,27 @@ export function PianoSite() {
   );
 }
 
+// Under the Ginkgo: people who design gardens. On the left, over the open water.
+export function GardenSite() {
+  return (
+    <div className="mx-auto flex h-full max-w-[88rem] flex-col px-5 sm:px-10">
+      <header className="flex items-center justify-between py-6 text-[15px] sm:justify-start sm:gap-10">
+        <span className={`text-2xl leading-none ${serif}`}>Slow Acre</span>
+        <span className="hidden gap-7 text-white/80 sm:flex">
+          <span>Gardens</span>
+          <span>Ponds</span>
+          <span>Visit us</span>
+        </span>
+      </header>
+      <div className="flex flex-1 flex-col pt-[7svh] pb-16 landscape:justify-center landscape:pt-0 landscape:pb-[12svh]">
+        <h1 className={`max-w-[11ch] text-[clamp(3.25rem,min(7.4vw,15svh),7.5rem)] leading-[0.94] tracking-[-0.025em] text-balance ${serif}`}>Gardens worth sitting still for</h1>
+        <p className="mt-6 max-w-[21rem] text-lg leading-snug text-balance text-white/85">We design and plant small gardens, then look after them until they can look after you.</p>
+        <span className="mt-8 self-start rounded-full bg-[#f6f1e4] px-6 py-3 text-[15px] font-medium text-[#16232b]">Plan your garden</span>
+      </div>
+    </div>
+  );
+}
+
 // Diamond Ring: a jeweller who sets one stone at a time. On the dark face of the moon.
 export function RingSite() {
   return (
