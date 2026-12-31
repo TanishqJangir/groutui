@@ -1376,6 +1376,30 @@ export function DownmassSite() {
   );
 }
 
+// Earthrise: a support team that follows the sun. Everything in the sky, over the top of the Earth.
+export function SunupSite() {
+  return (
+    <div className="mx-auto flex h-full max-w-6xl flex-col items-center px-5 text-center sm:px-8">
+      <header className="flex w-full items-center justify-between py-6 text-[15px]">
+        <span className="text-lg font-semibold tracking-tight">Sunup</span>
+        <span className="hidden gap-8 text-white/80 sm:flex">
+          <span>How it works</span>
+          <span>Our teams</span>
+          <span>Pricing</span>
+        </span>
+        <span>Sign in</span>
+      </header>
+      <h1 className="mt-[min(5svh,3rem)] text-[clamp(2.75rem,min(6vw,10svh),5.5rem)] leading-[0.98] font-medium tracking-[-0.05em] text-balance">
+        It’s morning somewhere
+      </h1>
+      <p className="mt-4 max-w-md text-lg leading-snug text-balance text-white/80">
+        Customer support from nine cities, so whoever answers at 3 am has just had breakfast.
+      </p>
+      <span className="mt-6 rounded-full bg-white px-6 py-3 text-[15px] font-medium text-[#0a1526]">Hand us your nights</span>
+    </div>
+  );
+}
+
 // Blossom Pond: a small inn with a pond. One big line on the water, and a card for everything small.
 export function InnSite() {
   return (

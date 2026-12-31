@@ -20,6 +20,7 @@ export const IslandUniverse = dynamic(() => import("./ui/island-universe").then(
 export const LongShot = dynamic(() => import("./ui/long-shot").then((m) => m.LongShot));
 export const AlienShip = dynamic(() => import("./ui/alien-ship").then((m) => m.AlienShip));
 export const TMinus = dynamic(() => import("./ui/t-minus").then((m) => m.TMinus));
+export const Earthrise = dynamic(() => import("./ui/earthrise").then((m) => m.Earthrise));
 export const DiamondRing = dynamic(() => import("./ui/diamond-ring").then((m) => m.DiamondRing));
 export const LongExposure = dynamic(() => import("./ui/long-exposure").then((m) => m.LongExposure));
 export const Ghosted = dynamic(() => import("./ui/ghosted/ghosted").then((m) => m.Ghosted));

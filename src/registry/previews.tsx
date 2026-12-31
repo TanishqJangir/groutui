@@ -17,6 +17,7 @@ import {
   LongShot,
   AlienShip,
   TMinus,
+  Earthrise,
   DiamondRing,
   Ghosted,
   Saturn,
@@ -145,6 +146,7 @@ import {
   SlimOddsSite,
   FirstSignalSite,
   DownmassSite,
+  SunupSite,
   GardenSite,
   InnSite,
   RingSite,
@@ -774,6 +776,17 @@ export const previews: Record<string, ReactNode> = {
         dusk: { type: "range", value: 0, min: 0, max: 1, step: 0.05 },
         size: { type: "range", value: 1, min: 0.8, max: 2, step: 0.05 },
         speed: { type: "range", value: 3, min: 0, max: 8, step: 0.5 },
+      }}
+    />
+  ),
+  "/background/space/earthrise": (
+    <Playground
+      of={Earthrise}
+      props={{ children: <DemoContent content={<SunupSite />} />, className: "min-h-dvh" }}
+      controls={{
+        size: { type: "range", value: 1, min: 0.6, max: 1.5, step: 0.05 },
+        sun: { type: "range", value: 60, min: -180, max: 180, step: 5 },
+        speed: { type: "range", value: 1, min: 0, max: 6, step: 0.5 },
       }}
     />
   ),
