@@ -20,7 +20,11 @@ export async function generateMetadata({
   params,
 }: PageProps<"/preview/[...path]">): Promise<Metadata> {
   const doc = getComponentDoc(`/${(await params).path.join("/")}`);
-  return { title: doc ? `${doc.name} preview - Grout UI` : "Preview - Grout UI" };
+  return {
+    title: doc ? `${doc.name} preview - Grout UI` : "Preview - Grout UI",
+    // Search should lead to the component's own page, not to the bare demo.
+    robots: { index: false },
+  };
 }
 
 // In a gallery tile the page is shown scaled down, so canvases are told of only as many pixels as can be seen there.
