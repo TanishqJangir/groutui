@@ -10,7 +10,7 @@ export const processLineAbout: ComponentDoc = {
   isNew: true,
   hint: "Scroll to draw the line, then drag the badge",
   files: ["process-line-about.tsx", "lanyard-3d.ts"],
-  dependencies: ["three", "@dimforge/rapier3d-compat@0.19.2"],
+  dependencies: ["three", "@types/three", "@dimforge/rapier3d-compat@0.19.2"],
   requirements:
     "React and Tailwind CSS v4, plus three and Rapier for the 3D badge. Keep both files side by side: the badge is loaded from ./lanyard-3d only when it comes near the screen.",
   usage: {
