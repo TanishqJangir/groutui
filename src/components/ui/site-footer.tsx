@@ -26,7 +26,7 @@ export function SiteFooter({ className = "" }: { className?: string }) {
             <li><Link href="/sponsor" className={link}>Sponsor</Link></li>
             <li><a href={siteConfig.repoUrl} target="_blank" rel="noopener noreferrer" className={link}>GitHub</a></li>
             <li><a href={siteConfig.coffeeUrl} target="_blank" rel="noopener noreferrer" className={link}>Buy me a coffee</a></li>
-            <li><a href={`mailto:${siteConfig.email}`} className={link}>Contact</a></li>
+            <li><Link href="/contact" className={link}>Contact</Link></li>
           </ul>
           <ul className="-my-1.5">
             <li><Link href="/terms" className={link}>Terms</Link></li>
