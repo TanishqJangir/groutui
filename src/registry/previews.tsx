@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cacheLife } from "next/cache";
 import {
   UnfoldingRing,
   PhotoRing,
@@ -541,6 +542,27 @@ const paints = [
   { name: "Lagoon", colors: ["#00c2a8", "#0a7dff", "#6a3dff"] },
   { name: "Garden", colors: ["#ffb300", "#19b34a", "#00a3c7"] },
 ];
+
+// Cached for a day, so the year in the note turns over without a new deploy.
+async function HillsidePreview() {
+  "use cache";
+  cacheLife("days");
+  return (
+    <Playground
+      of={HillsideFooter}
+      props={{
+        brand: "meander",
+        logo: walkLogo,
+        tagline: "Quiet walks through open country, each a short train ride from home.",
+        columns: walkLinks,
+        socials: aboutSocials.map((social) => ({ ...social, href: "#" })),
+        note: `© ${new Date().getFullYear()} Meander. Leave the gate as you found it.`,
+        className: "min-h-dvh",
+      }}
+      controls={{ brand: { type: "text" } }}
+    />
+  );
+}
 
 // Only components and backgrounds get a Playground: sections and landing pages show no props bar.
 export const previews: Record<string, ReactNode> = {
@@ -1400,19 +1422,7 @@ export const previews: Record<string, ReactNode> = {
     />
   ),
   "/section/footer/hillside-footer": (
-    <Playground
-      of={HillsideFooter}
-      props={{
-        brand: "meander",
-        logo: walkLogo,
-        tagline: "Quiet walks through open country, each a short train ride from home.",
-        columns: walkLinks,
-        socials: aboutSocials.map((social) => ({ ...social, href: "#" })),
-        note: "© 2026 Meander. Leave the gate as you found it.",
-        className: "min-h-dvh",
-      }}
-      controls={{ brand: { type: "text" } }}
-    />
+    <HillsidePreview />
   ),
   "/section/footer/elastic-footer": (
     <Playground

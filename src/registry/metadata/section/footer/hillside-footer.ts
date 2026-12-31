@@ -42,12 +42,14 @@ export const hillsideFooter: ComponentDoc = {
 ]
 
 export function SiteFooter() {
+  const year = new Date().getFullYear()
+
   return (
     <HillsideFooter
       brand="meander"
       tagline="Quiet walks, a short train ride from home."
       columns={columns}
-      note="© 2026 Meander"
+      note={\`© \${year} Meander\`}
     />
   )
 }`,

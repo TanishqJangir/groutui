@@ -30,12 +30,14 @@ export const elasticFooter: ComponentDoc = {
 ]
 
 export function SiteFooter() {
+  const year = new Date().getFullYear()
+
   return (
     <ElasticFooter
       name="Rubato"
       tagline="Dance classes for everyone."
       columns={columns}
-      note="© 2026 Rubato"
+      note={\`© \${year} Rubato\`}
     />
   )
 }`,

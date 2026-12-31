@@ -30,12 +30,14 @@ export const poolFooter: ComponentDoc = {
 ]
 
 export function SiteFooter() {
+  const year = new Date().getFullYear()
+
   return (
     <PoolFooter
       name="The Lido"
       tagline="Open-air swimming, all year round."
       columns={columns}
-      note="© 2026 The Lido"
+      note={\`© \${year} The Lido\`}
     />
   )
 }`,
