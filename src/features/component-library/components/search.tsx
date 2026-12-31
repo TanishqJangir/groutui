@@ -3,61 +3,38 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { allDocs, allGroups, componentHref } from "@/registry";
-import { Icon } from "@/components/ui/icons";
-import { useWorkspace } from "@/features/component-library/workspace-context";
+import { Icon, Logo } from "@/components/ui/icons";
+import { useIsMac, useWorkspace } from "@/features/component-library/workspace-context";
+import type { Preview } from "../lib/previews";
+import { Still } from "./still";
 
-const entries = [
-  {
-    name: "All components",
-    category: "Browse",
-    description: "Every component, grouped by category",
-    href: "/component",
-  },
-  {
-    name: "All backgrounds",
-    category: "Browse",
-    description: "Every background, grouped by look",
-    href: "/background",
-  },
-  {
-    name: "All sections",
-    category: "Browse",
-    description: "Every whole page section, grouped by type",
-    href: "/section",
-  },
-  {
-    name: "All landing pages",
-    category: "Browse",
-    description: "Every full landing page, grouped by type",
-    href: "/landing-page",
-  },
-  // Before the components, so a category wins a tie with one of the same name.
-  ...allGroups.map((group) => ({
-    name: group.name,
-    category: "Category",
-    description: group.description,
-    href: group.href,
-  })),
-  ...allDocs.map((doc) => ({
-    name: doc.name,
-    category: doc.category,
-    description: doc.description,
-    href: componentHref(doc),
-  })),
-];
+export type SearchEntry = {
+  name: string;
+  description: string;
+  href: string;
+  // The library and category it is in.
+  where: string;
+  // Only components have one.
+  preview?: Preview;
+};
 
 // Drawn at once. The footer still counts every match, and typing narrows them.
-const shownAtOnce = 50;
+const shownAtOnce = 30;
 
-function rank(entry: (typeof entries)[number], query: string) {
+function rank(entry: SearchEntry, word: string) {
   const name = entry.name.toLowerCase();
-  if (name.startsWith(query)) return 4;
-  if (name.split(" ").some((word) => word.startsWith(query))) return 3;
-  if (name.includes(query)) return 2;
-  if (entry.category.toLowerCase().includes(query)) return 1.5;
-  if (entry.description.toLowerCase().includes(query)) return 1;
+  if (name.startsWith(word)) return 4;
+  if (name.split(" ").some((part) => part.startsWith(word))) return 3;
+  if (name.includes(word)) return 2;
+  if (entry.where.toLowerCase().includes(word)) return 1.5;
+  if (entry.description.toLowerCase().includes(word)) return 1;
   return 0;
+}
+
+// Every word has to be found somewhere, so "dark water" and "water background" both work.
+function score(entry: SearchEntry, words: string[]) {
+  const ranks = words.map((word) => rank(entry, word));
+  return ranks.includes(0) ? 0 : ranks.reduce<number>((sum, r) => sum + r, 0);
 }
 
 function Highlight({ text, query }: { text: string; query: string }) {
@@ -74,7 +51,25 @@ function Highlight({ text, query }: { text: string; query: string }) {
   );
 }
 
-export function Search() {
+export function SearchButton() {
+  const { setSearchOpen } = useWorkspace();
+  const isMac = useIsMac();
+  return (
+    <button
+      type="button"
+      onClick={() => setSearchOpen(true)}
+      aria-label="Search"
+      aria-keyshortcuts={isMac ? "Meta+K" : "Control+K"}
+      className="flex size-9 items-center justify-center gap-2.5 rounded-lg text-sm text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground lg:mr-2 lg:w-56 lg:justify-start lg:bg-muted lg:px-3"
+    >
+      <Icon name="search" className="size-4" />
+      <span className="max-lg:hidden">Search</span>
+      <kbd className="ml-auto font-sans text-xs max-lg:hidden">{isMac ? "⌘K" : "Ctrl K"}</kbd>
+    </button>
+  );
+}
+
+export function Search({ entries }: { entries: SearchEntry[] }) {
   const { searchOpen, setSearchOpen } = useWorkspace();
   const dialog = useRef<HTMLDialogElement>(null);
   const list = useRef<HTMLUListElement>(null);
@@ -83,13 +78,15 @@ export function Search() {
   const [active, setActive] = useState(0);
 
   const q = query.trim().toLowerCase();
+  const words = q.split(/\s+/);
+  // Before anything is typed, the components: the categories are already on the page.
   const matches = q
     ? entries
-        .map((entry) => ({ entry, score: rank(entry, q) }))
+        .map((entry) => ({ entry, score: score(entry, words) }))
         .filter((result) => result.score > 0)
         .sort((a, b) => b.score - a.score)
         .map((result) => result.entry)
-    : entries;
+    : entries.filter((entry) => entry.preview);
   const results = matches.slice(0, shownAtOnce);
 
   useEffect(() => {
@@ -143,7 +140,7 @@ export function Search() {
         search("");
       }}
       onClick={(event) => event.target === dialog.current && setSearchOpen(false)}
-      className="mx-auto mt-[12vh] w-[min(620px,calc(100vw-2rem))] max-w-none scale-[0.98] overflow-hidden rounded-2xl bg-surface p-0 ring-1 ring-border text-foreground opacity-0 shadow-2xl shadow-black/20 transition-[opacity,scale,display,overlay] transition-discrete duration-200 ease-snappy backdrop:bg-black/60 backdrop:opacity-0 backdrop:backdrop-blur-sm backdrop:transition-[opacity,display,overlay] backdrop:transition-discrete backdrop:duration-200 open:scale-100 open:opacity-100 open:backdrop:opacity-100 starting:open:scale-[0.98] starting:open:opacity-0 starting:open:backdrop:opacity-0"
+      className="mx-auto mt-[min(12vh,6rem)] w-[min(680px,calc(100vw-1.5rem))] max-w-none scale-[0.98] overflow-hidden rounded-xl bg-background p-0 ring-1 ring-border text-foreground opacity-0 shadow-2xl shadow-black/20 transition-[opacity,scale,display,overlay] transition-discrete duration-200 ease-snappy backdrop:bg-black/60 backdrop:opacity-0 backdrop:backdrop-blur-sm backdrop:transition-[opacity,display,overlay] backdrop:transition-discrete backdrop:duration-200 open:scale-100 open:opacity-100 open:backdrop:opacity-100 starting:open:scale-[0.98] starting:open:opacity-0 starting:open:backdrop:opacity-0"
     >
       <div className="flex h-14 items-center gap-3 border-b border-border px-5">
         <Icon name="search" className="size-4 text-muted-foreground" />
@@ -161,7 +158,7 @@ export function Search() {
               go(results[active].href);
             }
           }}
-          placeholder="Search by name, category or description…"
+          placeholder="Try glass, water or chart"
           role="combobox"
           aria-expanded="true"
           aria-controls="search-results"
@@ -178,7 +175,7 @@ export function Search() {
             Clear
           </button>
         )}
-        <kbd className="rounded border border-border px-1.5 py-0.5 font-sans text-[10.5px] text-muted-foreground">
+        <kbd className="rounded border border-border px-1.5 py-0.5 font-sans text-xs text-muted-foreground">
           Esc
         </kbd>
       </div>
@@ -189,7 +186,7 @@ export function Search() {
           id="search-results"
           role="listbox"
           aria-label="Results"
-          className="max-h-[min(380px,60vh)] overflow-y-auto p-1.5"
+          className="max-h-[min(480px,60vh)] overflow-y-auto p-1.5"
         >
           {results.map((entry, index) => (
             <li
@@ -205,32 +202,33 @@ export function Search() {
                 tabIndex={-1}
                 onClick={() => setSearchOpen(false)}
                 onMouseMove={() => setActive(index)}
-                className="group flex items-center gap-3 rounded-lg px-3 py-2.5 in-data-active:bg-accent"
+                className="flex items-center gap-3.5 rounded-lg p-2 in-data-active:bg-accent"
               >
+                <span className="relative flex h-12.5 w-20 shrink-0 items-center justify-center overflow-hidden rounded-[5px] bg-muted text-muted-foreground">
+                  {entry.preview ? <Still preview={entry.preview} sizes="80px" /> : <Logo className="size-4" />}
+                </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-medium">
+                  <span className="block text-[15px] font-medium">
                     <Highlight text={entry.name} query={q} />
                   </span>
-                  <span className="mt-0.5 block truncate text-xs text-muted-foreground">
+                  <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">
                     {entry.description}
                   </span>
                 </span>
-                <span className="shrink-0 text-[11px] text-muted-foreground">
-                  <Highlight text={entry.category} query={q} />
-                </span>
+                <span className="shrink-0 text-[13px] text-muted-foreground max-sm:hidden">{entry.where}</span>
                 <Icon
                   name="enter"
-                  className="size-3.5 text-muted-foreground opacity-0 in-data-active:opacity-100"
+                  className="mr-2 size-3.5 text-muted-foreground opacity-0 in-data-active:opacity-100 max-sm:hidden"
                 />
               </Link>
             </li>
           ))}
         </ul>
       ) : (
-        <div className="flex flex-col items-center px-6 py-12 text-center">
-          <p className="text-sm font-medium">No components match “{query.trim()}”</p>
+        <div className="flex flex-col items-center px-6 py-14 text-center">
+          <p className="text-sm font-medium">Nothing matches “{query.trim()}”</p>
           <p className="mt-1 text-[13px] text-muted-foreground">
-            Try a name like “banner” or a category like “cards”.
+            Try a look, such as “space”, or a part, such as “card”.
           </p>
           <button
             type="button"
@@ -242,7 +240,7 @@ export function Search() {
         </div>
       )}
 
-      <div className="flex h-9 items-center gap-4 border-t border-border px-5 text-[11px] text-muted-foreground">
+      <div className="flex h-9 items-center gap-4 border-t border-border px-5 text-xs text-muted-foreground">
         <span className="flex items-center gap-1.5">
           <kbd className="font-sans">↑↓</kbd> Navigate
         </span>

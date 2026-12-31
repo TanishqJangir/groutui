@@ -1,0 +1,590 @@
+{
+  "/background/ascii/ascii-sky": {
+    "v": "68c8ac0825",
+    "added": "2026-12-24T02:01:04+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/background/city/long-shadows": {
+    "v": "5f1f0a2376",
+    "added": "2026-12-30T19:02:33+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/background/city/night-flight": {
+    "v": "e2f42b3a",
+    "added": "2026-12-25T20:14:51+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/gradients/gradient-drift": {
+    "v": "7a8c4a9d",
+    "added": "2026-12-27T20:31:01+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/gradients/pearl-ribbon": {
+    "v": "27c118ed",
+    "added": "2026-12-29T23:20:30+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/liquid/chrome-ribbons": {
+    "v": "9a90ff92",
+    "added": "2026-12-27T17:51:22+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/liquid/ferrofluid": {
+    "v": "6f1475fe",
+    "added": "2026-12-25T08:42:37+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/liquid/fluted-glass": {
+    "v": "36f52bbe",
+    "added": "2026-12-24T23:35:10+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/liquid/glass-blocks": {
+    "v": "d4d8ecd2",
+    "added": "2026-12-25T23:51:19+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/liquid/glass-drops": {
+    "v": "2335de13c5",
+    "added": "2026-12-25T09:37:56+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/background/liquid/glass-folds": {
+    "v": "0193315e",
+    "added": "2026-12-24T22:44:33+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/liquid/glass-loop": {
+    "v": "fcadd4dd",
+    "added": "2026-12-24T23:10:46+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/liquid/glass-rings": {
+    "v": "0499b8e5",
+    "added": "2026-12-26T09:13:37+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/liquid/glass-wisps": {
+    "v": "71833c6c",
+    "added": "2026-12-24T22:44:33+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/liquid/ink-flow": {
+    "v": "574cca86",
+    "added": "2026-12-25T15:42:15+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/nature/dawn-meadow": {
+    "v": "367e7ee4",
+    "added": "2026-12-28T22:32:11+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/nature/dune-dusk": {
+    "v": "d5d10008",
+    "added": "2026-12-26T12:54:16+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/nature/flock-home": {
+    "v": "f01003931d",
+    "added": "2026-12-30T21:28:44+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/background/nature/grass-swing": {
+    "v": "9eb56d9b",
+    "added": "2026-12-25T23:40:31+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/nature/snow-day": {
+    "v": "5a0b20cf",
+    "added": "2026-12-29T16:26:06+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/nature/winged-tree": {
+    "v": "e4d578aa",
+    "added": "2026-12-26T00:12:22+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/painted/autumn-sun": {
+    "v": "b67d27d3",
+    "added": "2026-12-28T15:04:21+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/painted/blue-curls": {
+    "v": "ab0a11c0",
+    "added": "2026-12-28T14:02:15+05:30",
+    "themed": false,
+    "clip": false
+  },
+  "/background/painted/ghost-meadow": {
+    "v": "c5ed3b63",
+    "added": "2026-12-24T22:00:33+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/painted/half-under": {
+    "v": "c10e35b3",
+    "added": "2026-12-28T14:14:04+05:30",
+    "themed": false,
+    "clip": false
+  },
+  "/background/painted/hilltop-sunset": {
+    "v": "f63cbaa1",
+    "added": "2026-12-28T14:02:16+05:30",
+    "themed": false,
+    "clip": false
+  },
+  "/background/painted/loose-thread": {
+    "v": "a4ec1091",
+    "added": "2026-12-30T14:09:17+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/painted/red-fringe": {
+    "v": "c5b15952",
+    "added": "2026-12-28T14:02:15+05:30",
+    "themed": false,
+    "clip": false
+  },
+  "/background/painted/wash-day": {
+    "v": "fc4f4c34f7",
+    "added": "2026-12-30T17:19:59+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/background/paper/paper-blush": {
+    "v": "8f8d1d31cb",
+    "added": "2026-12-30T23:22:16+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/background/particles/black-hole": {
+    "v": "ea68dad7",
+    "added": "2026-12-27T19:30:37+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/particles/ember-lotus": {
+    "v": "04b4bae8",
+    "added": "2026-12-29T23:41:52+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/particles/planet-parade": {
+    "v": "85feb78e",
+    "added": "2026-12-25T16:38:39+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/particles/ring-flyby": {
+    "v": "3c85827c",
+    "added": "2026-12-25T17:05:36+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/particles/saturn": {
+    "v": "1f7fa987",
+    "added": "2026-12-31T11:10:42+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/particles/saturn-edge": {
+    "v": "75ce645c",
+    "added": "2026-12-25T19:12:29+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/particles/saturn-rings": {
+    "v": "01dbf3b2",
+    "added": "2026-12-25T19:12:29+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/particles/solar-system": {
+    "v": "bb63533f",
+    "added": "2026-12-25T16:38:39+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/particles/star-falls": {
+    "v": "e85f41d9",
+    "added": "2026-12-25T19:37:19+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/particles/success-path": {
+    "v": "451ff7b0",
+    "added": "2026-12-25T19:23:48+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/particles/tree-of-light": {
+    "v": "6dfab760",
+    "added": "2026-12-25T18:27:02+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/patterns/combed-marble": {
+    "v": "5729caf7da",
+    "added": "2026-12-31T06:42:27.205Z",
+    "themed": true,
+    "clip": true
+  },
+  "/background/patterns/folding-fans": {
+    "v": "682616a7a2",
+    "added": "2026-12-31T06:43:12.485Z",
+    "themed": true,
+    "clip": true
+  },
+  "/background/patterns/turning-tiles": {
+    "v": "09b0858c5e",
+    "added": "2026-12-31T10:11:53+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/background/pixel-art/blossom-pond": {
+    "v": "7c90ca20",
+    "added": "2026-12-31T10:05:37+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/pixel-art/pixel-valley": {
+    "v": "e3738592",
+    "added": "2026-12-27T21:09:27+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/pixel-art/sea-train": {
+    "v": "324ae700",
+    "added": "2026-12-24T01:21:46+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/space/alien-ship": {
+    "v": "86fa268e",
+    "added": "2026-12-31T00:38:52+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/space/diamond-ring": {
+    "v": "74491fed",
+    "added": "2026-12-31T01:03:17+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/space/earthrise": {
+    "v": "c02eda00",
+    "added": "2026-12-31T06:42:07.095Z",
+    "themed": false,
+    "clip": true
+  },
+  "/background/space/island-universe": {
+    "v": "20fcf5cb",
+    "added": "2026-12-31T00:04:20+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/space/long-exposure": {
+    "v": "0dd188fc41",
+    "added": "2026-12-30T23:48:19+05:30",
+    "themed": true,
+    "clip": false
+  },
+  "/background/space/long-shot": {
+    "v": "1070150e",
+    "added": "2026-12-31T00:38:52+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/space/mars-plain": {
+    "v": "232f737a",
+    "added": "2026-12-26T00:45:43+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/space/t-minus": {
+    "v": "ad065cf8",
+    "added": "2026-12-31T11:16:29+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/water/deep-current": {
+    "v": "651a6769",
+    "added": "2026-12-29T17:21:59+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/water/jellyfish": {
+    "v": "b5a147a4",
+    "added": "2026-12-27T19:08:20+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/background/water/still-water": {
+    "v": "c99723a909",
+    "added": "2026-12-25T09:37:56+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/background/water/under-the-ginkgo": {
+    "v": "7d19ff78",
+    "added": "2026-12-31T09:42:23+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/component/3d/arc-wave": {
+    "v": "a0946025ad",
+    "added": "2026-12-19T21:10:23+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/3d/deal-wheel": {
+    "v": "ceaa8a2829",
+    "added": "2026-12-23T20:57:15+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/3d/page-wheel": {
+    "v": "cb62275804",
+    "added": "2026-12-30T21:37:15+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/3d/picture-floor": {
+    "v": "02d32ecfa8",
+    "added": "2026-12-31T10:09:37+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/3d/reel-slider": {
+    "v": "efdbbc25",
+    "added": "2026-12-19T23:24:27+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/component/3d/ring-intro": {
+    "v": "0544060c61",
+    "added": "2026-12-20T11:55:29+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/banners/ascii-banner": {
+    "v": "b5b8cbe203",
+    "added": "2026-12-16T19:06:14+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/banners/ascii-clouds": {
+    "v": "a962127a13",
+    "added": "2026-12-16T19:06:14+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/cards/ascii-card": {
+    "v": "9e1c9b3366",
+    "added": "2026-12-16T19:06:14+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/cards/clutch": {
+    "v": "990809b3c8",
+    "added": "2026-12-19T14:44:39+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/cards/pixel-weather": {
+    "v": "1bca9efa",
+    "added": "2026-12-27T20:05:52+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/component/cards/pricing-cards": {
+    "v": "c7bb6d1cbb",
+    "added": "2026-12-18T23:49:49+05:30",
+    "themed": true,
+    "clip": false
+  },
+  "/component/cards/stretchable-id-card": {
+    "v": "09052f8d8a",
+    "added": "2026-12-18T19:46:35+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/charts/area-chart": {
+    "v": "39089c877e",
+    "added": "2026-12-30T22:47:59+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/charts/bar-chart": {
+    "v": "2154daaa46",
+    "added": "2026-12-30T22:47:57+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/charts/donut-chart": {
+    "v": "dbcf387bb3",
+    "added": "2026-12-30T22:48:00+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/charts/fold-chart": {
+    "v": "72ac07e5cd",
+    "added": "2026-12-30T19:32:21+05:30",
+    "themed": true,
+    "clip": false
+  },
+  "/component/charts/line-chart": {
+    "v": "890c063ae9",
+    "added": "2026-12-30T22:47:58+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/charts/mirror-hills": {
+    "v": "bee3cce781",
+    "added": "2026-12-30T19:59:29+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/charts/pie-chart": {
+    "v": "d62bd57f81",
+    "added": "2026-12-30T22:48:01+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/charts/point-chart": {
+    "v": "4deb2f2c68",
+    "added": "2026-12-30T22:47:59+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/charts/rank-chart": {
+    "v": "a46e2f8861",
+    "added": "2026-12-30T22:48:01+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/charts/tile-chart": {
+    "v": "db262065cf",
+    "added": "2026-12-30T19:03:08+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/effects/ascii-flow-trail": {
+    "v": "7343d90314",
+    "added": "2026-12-16T19:06:14+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/effects/misprint": {
+    "v": "45d5f0bc55",
+    "added": "2026-12-31T10:02:02+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/elements/card-orbit": {
+    "v": "5a22a63e0c",
+    "added": "2026-12-18T11:42:33+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/elements/globe-orb": {
+    "v": "95b9cafd5a",
+    "added": "2026-12-19T01:25:28+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/elements/petals": {
+    "v": "0ddc744a84",
+    "added": "2026-12-20T12:18:42+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/elements/snowfall": {
+    "v": "4674638d",
+    "added": "2026-12-26T09:22:35+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/component/sections/project-showcase": {
+    "v": "2c0fdcc84b",
+    "added": "2026-12-16T19:06:14+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/component/sections/project-stack": {
+    "v": "c996ab4287",
+    "added": "2026-12-16T19:06:14+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/landing-page/immersive/hanabi": {
+    "v": "c4b292ba",
+    "added": "2026-12-22T22:37:50+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/landing-page/immersive/nanairo": {
+    "v": "03da3885",
+    "added": "2026-12-31T11:10:42+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/section/footer/hillside-footer": {
+    "v": "ebb1274b",
+    "added": "2026-12-31T06:43:54.604Z",
+    "themed": false,
+    "clip": true
+  },
+  "/section/hero/page-wheel-hero": {
+    "v": "92576dd1",
+    "added": "2026-12-30T21:37:15+05:30",
+    "themed": false,
+    "clip": true
+  },
+  "/section/hero/photo-ring": {
+    "v": "e74d3c739e",
+    "added": "2026-12-28T12:06:22+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/section/hero/rope-gallery": {
+    "v": "c0b6661b54",
+    "added": "2026-12-31T10:22:59+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/section/hero/unfolding-ring": {
+    "v": "da2225f1d4",
+    "added": "2026-12-18T17:08:07+05:30",
+    "themed": true,
+    "clip": true
+  },
+  "/section/process/process-line-about": {
+    "v": "ec743463c8",
+    "added": "2026-12-18T19:46:35+05:30",
+    "themed": true,
+    "clip": true
+  }
+}

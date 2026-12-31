@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { IntentLink } from "@/components/ui/intent-link";
 import { IconButton, Tooltip } from "@/components/ui/icon-button";
 import { Icon, type IconName } from "@/components/ui/icons";
 import { usePreviewFrame } from "@/hooks/use-preview-frame";
-import { libraryOf } from "@/registry";
-import { useNight } from "@/registry/ui/ascii-clouds";
+import { useDark } from "@/hooks/use-dark";
 import { forwardSearchKey, useWorkspace, type Viewport } from "@/features/component-library/workspace-context";
 import type { PreviewDoc } from "./workspace";
-import { SidebarToggle } from "./sidebar-toggle";
+import { Still } from "./still";
 
 const viewports: { id: Viewport; label: string; icon: IconName; width?: number; height?: number }[] = [
   { id: "desktop", label: "Desktop · full width", icon: "monitor" },
@@ -16,10 +16,10 @@ const viewports: { id: Viewport; label: string; icon: IconName; width?: number; 
   { id: "mobile", label: "Mobile · 390px", icon: "phone", width: 390, height: 844 },
 ];
 
-export function ComponentPreview({ href, name, hint, ownColours = false, demoContent = false }: PreviewDoc) {
+export function ComponentPreview({ href, name, library, category, wholePage, still, ownColours = false, demoContent = false }: PreviewDoc) {
   const { panel, setPanel, viewport, setViewport, previewTheme, setPreviewTheme, setSearchOpen } =
     useWorkspace();
-  const night = useNight();
+  const night = useDark();
   const theme = previewTheme ?? (night ? "dark" : "light");
   const stage = useRef<HTMLElement>(null);
   const [fullscreen, setFullscreen] = useState(false);
@@ -31,7 +31,6 @@ export function ComponentPreview({ href, name, hint, ownColours = false, demoCon
   // A landing page is made for a whole window. In a shorter box it is laid out 720px tall and
   // scaled down to fit, so its parts keep the room they need. On desktop the box is half as
   // tall as it is wide, but never taller than fits on the screen with the bar above it.
-  const wholePage = libraryOf(href) === "landing page";
   const tall = wholePage && !width && !fullscreen;
   const room = width ? "(100cqh - 1.5rem)" : "100cqh";
   // Beside the open docs panel the desktop preview shrinks like a picture: it stays laid out at
@@ -55,16 +54,40 @@ export function ComponentPreview({ href, name, hint, ownColours = false, demoCon
     return () => document.removeEventListener("fullscreenchange", onChange);
   }, []);
 
+  // Next keeps the page you left, hidden. Its component goes, so nothing of it keeps running or holds the graphics card.
+  const [here, setHere] = useState(true);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- on coming back to a page that was hidden
+    setHere(true);
+    return () => setHere(false);
+  }, []);
+
   return (
     <section
       ref={stage}
       aria-label={`${name} preview`}
-      className={`flex min-h-[440px] flex-col ${tall ? "flex-[1_0_auto]" : "flex-1"} px-3 pb-3 [&:fullscreen]:bg-background`}
+      className={`flex min-h-[400px] flex-col ${tall ? "flex-[1_0_auto]" : "flex-1"} px-3 sm:px-4 [&:fullscreen]:bg-background`}
     >
-      <div className="flex h-16 shrink-0 items-center gap-2 px-2">
-        <SidebarToggle />
-        <h1 className="truncate text-[17px] font-medium md:shrink-0 tracking-[-0.02em]">{name}</h1>
-        <p className="ml-2 min-w-0 truncate text-sm text-muted-foreground max-xl:hidden">{hint}</p>
+      <div className="flex h-14 shrink-0 items-center gap-2 px-2 sm:px-4 lg:px-6">
+        <div className="flex min-w-0 items-center gap-2 text-[15px]">
+          <nav aria-label="Breadcrumb" className="shrink-0 text-muted-foreground">
+            <ol className="flex items-center gap-2">
+              {[library, category].map((up, index) => (
+                <li key={up.href} className={`flex items-center gap-2 ${index ? "" : "max-lg:hidden"}`}>
+                  <IntentLink
+                    href={up.href}
+                    className="flex h-9 items-center gap-1.5 rounded-sm transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground"
+                  >
+                    {index === 1 && <Icon name="arrowLeft" className="size-4 lg:hidden" />}
+                    <span className={index ? "max-sm:sr-only" : ""}>{up.name}</span>
+                  </IntentLink>
+                  <span aria-hidden className="opacity-50 max-sm:hidden">/</span>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          <h1 className="truncate font-medium">{name}</h1>
+        </div>
 
         <div className="ml-auto flex shrink-0 items-center gap-0.5">
           {demoContent && (
@@ -107,7 +130,7 @@ export function ComponentPreview({ href, name, hint, ownColours = false, demoCon
               />
               <label
                 title="Background colour"
-                className="relative flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md transition-colors duration-150 hover:bg-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-1 has-focus-visible:outline-foreground/40"
+                className="relative flex size-7 shrink-0 cursor-pointer max-sm:hidden items-center justify-center rounded-md transition-colors duration-150 hover:bg-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-1 has-focus-visible:outline-foreground/40"
               >
                 <span
                   aria-hidden
@@ -145,6 +168,8 @@ export function ComponentPreview({ href, name, hint, ownColours = false, demoCon
           <IconButton
             icon={fullscreen ? "minimize" : "maximize"}
             label={fullscreen ? "Exit fullscreen" : "Fullscreen"}
+            // Phones have no room for it, and iPhones no full screen.
+            className="max-sm:hidden"
             onClick={() =>
               fullscreen ? document.exitFullscreen() : stage.current?.requestFullscreen()
             }
@@ -155,7 +180,7 @@ export function ComponentPreview({ href, name, hint, ownColours = false, demoCon
               type="button"
               aria-expanded={panel !== null}
               onClick={() => setPanel(panel ? null : "install")}
-              className="ml-2 h-9 shrink-0 rounded-full bg-primary px-4 text-sm font-medium whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+              className="ml-2 h-9 shrink-0 rounded-lg bg-primary px-4 text-sm font-medium whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
             >
               {panel ? "Close" : "Get code"}
             </button>
@@ -164,11 +189,13 @@ export function ComponentPreview({ href, name, hint, ownColours = false, demoCon
       </div>
 
       <div
-        className={`relative flex justify-center overflow-hidden rounded-2xl bg-canvas ring-1 ring-border [container-type:size] ${
-          tall ? "aspect-2/1 max-h-[calc(100dvh-4.75rem)] flex-[1_0_auto]" : "flex-1"
+        className={`relative flex justify-center overflow-hidden rounded-md bg-canvas ring-1 ring-border [container-type:size] ${
+          tall ? "aspect-2/1 max-h-[calc(100svh-11rem)] flex-[1_0_auto]" : "flex-1"
         } ${shrink}`}
       >
-        <iframe
+        {/* What is about to start, until it has. Only where it fills the stage just as the component will. */}
+        {still && !width && !loaded && <Still preview={still} sizes="100vw" first />}
+        {here && <iframe
           key={run}
           ref={frame}
           src={src}
@@ -188,8 +215,8 @@ export function ComponentPreview({ href, name, hint, ownColours = false, demoCon
           className={`max-w-full shrink-0 origin-top bg-background transition-[width,opacity] duration-500 ease-snappy ${
             width ? "my-3 h-[calc(100%-1.5rem)] rounded-lg ring-1 ring-border" : "h-full"
           } ${loaded ? "opacity-100" : "opacity-0"}`}
-        />
-        {!loaded && (
+        />}
+        {!loaded && !still && (
           <div role="status" className="absolute inset-0 grid place-items-center">
             <span className="flex items-center gap-2 text-xs text-muted-foreground">
               <span className="size-3.5 animate-spin rounded-full border-[1.5px] border-current border-t-transparent" />

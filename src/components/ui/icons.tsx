@@ -41,6 +41,8 @@ const icons = {
   panelRightOpen: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM15 3v18m-5-6-3-3 3-3",
   panelRightClose: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM15 3v18M8 9l3 3-3 3",
   terminal: "m4 17 6-6-6-6M12 19h8",
+  play: "M7 4v16l13-8Z",
+  pause: "M8 5v14M16 5v14",
 };
 
 export type IconName = keyof typeof icons;

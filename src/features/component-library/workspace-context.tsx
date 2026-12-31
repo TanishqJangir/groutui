@@ -5,6 +5,7 @@ import {
   useContext,
   useState,
   useSyncExternalStore,
+  type ReactNode,
 } from "react";
 
 export type Tab = "overview" | "install" | "usage" | "props";
@@ -13,16 +14,14 @@ export type PackageManager = "pnpm" | "npm" | "yarn" | "bun";
 
 // Lives in the layout, so preview settings and the docs panel survive
 // moving from one component to the next.
-export function useWorkspaceState() {
+function useWorkspaceState() {
   const [panel, setPanel] = useState<Tab | null>(null);
-  const [navCollapsed, setNavCollapsed] = useState(false);
   const [packageManager, setPackageManager] = useState<PackageManager>("npm");
   const [viewport, setViewport] = useState<Viewport>("desktop");
   const [previewTheme, setPreviewTheme] = useState<"light" | "dark" | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   return {
     panel, setPanel,
-    navCollapsed, setNavCollapsed,
     packageManager, setPackageManager,
     viewport, setViewport,
     previewTheme, setPreviewTheme,
@@ -30,7 +29,11 @@ export function useWorkspaceState() {
   };
 }
 
-export const WorkspaceContext = createContext<ReturnType<typeof useWorkspaceState> | null>(null);
+const WorkspaceContext = createContext<ReturnType<typeof useWorkspaceState> | null>(null);
+
+export function WorkspaceProvider({ children }: { children: ReactNode }) {
+  return <WorkspaceContext value={useWorkspaceState()}>{children}</WorkspaceContext>;
+}
 
 export function useWorkspace() {
   const value = useContext(WorkspaceContext);

@@ -4,6 +4,12 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Asked for with the picture's own version in the address, so a changed one is a new address.
+  async headers() {
+    return [
+      { source: "/previews/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }] },
+    ];
+  },
   // Components that moved, so old links keep working.
   async redirects() {
     return [

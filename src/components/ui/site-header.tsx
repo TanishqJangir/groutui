@@ -4,13 +4,11 @@ import { Logo } from "./icons";
 import { GitHubLink, SiteNav } from "./site-nav";
 import { ThemeToggle } from "./theme-toggle";
 
-// The bar across the top of every page. `before` sits left of the logo (the
-// docs menu button), `after` right of the icons (the docs search, the homepage's menu).
-export function SiteHeader({ before, after, className = "" }: { before?: ReactNode; after?: ReactNode; className?: string }) {
+// The bar across the top of every page. `search` sits left of the icons, `after` right of them (the menu on phones).
+export function SiteHeader({ search, after, className = "" }: { search?: ReactNode; after?: ReactNode; className?: string }) {
   return (
     <header className={`flex h-16 shrink-0 items-center justify-between gap-4 px-4 sm:px-6 ${className}`}>
       <div className="flex items-center gap-1">
-        {before}
         <Link
           href="/"
           aria-label="Grout UI home"
@@ -22,6 +20,7 @@ export function SiteHeader({ before, after, className = "" }: { before?: ReactNo
         <SiteNav className="ml-6 hidden md:flex" />
       </div>
       <div className="flex items-center gap-1">
+        {search}
         <GitHubLink />
         <ThemeToggle />
         {after}

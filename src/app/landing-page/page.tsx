@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ComponentIndex } from "@/features/component-library";
+import { Gallery } from "@/features/component-library";
 
 export const metadata: Metadata = {
   title: "Landing pages - Grout UI",
@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function LandingPageIndexPage() {
-  return <ComponentIndex kind="landing page" />;
+  return <Gallery kind="landing page" />;
 }

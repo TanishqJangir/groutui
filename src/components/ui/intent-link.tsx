@@ -8,5 +8,15 @@ import { useState, type ComponentProps } from "react";
 export function IntentLink(props: ComponentProps<typeof Link>) {
   const [wanted, setWanted] = useState(false);
   const want = () => setWanted(true);
-  return <Link {...props} prefetch={wanted ? true : "auto"} onPointerEnter={want} onFocus={want} />;
+  return (
+    <Link
+      {...props}
+      prefetch={wanted ? true : "auto"}
+      onPointerEnter={want}
+      onFocus={(event) => {
+        want();
+        props.onFocus?.(event);
+      }}
+    />
+  );
 }

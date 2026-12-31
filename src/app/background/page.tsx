@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ComponentIndex } from "@/features/component-library";
+import { Gallery } from "@/features/component-library";
 
 export const metadata: Metadata = {
   title: "Backgrounds - Grout UI",
@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function BackgroundIndexPage() {
-  return <ComponentIndex kind="background" />;
+  return <Gallery kind="background" />;
 }

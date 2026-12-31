@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { CategoryIndex, CategoryIndexSkeleton } from "@/features/component-library";
+import { CategoryGallery, GallerySkeleton } from "@/features/component-library";
 import { library } from "@/registry";
 
 const { groups, title } = library("landing page");
@@ -23,8 +23,8 @@ export default function LandingPageCategoryPage({
 }: PageProps<"/landing-page/[category]">) {
   // The param is read inside Suspense so every category shares one prefetched shell.
   return (
-    <Suspense fallback={<CategoryIndexSkeleton />}>
-      <CategoryIndex params={params} kind="landing page" />
+    <Suspense fallback={<GallerySkeleton />}>
+      <CategoryGallery params={params} kind="landing page" />
     </Suspense>
   );
 }
