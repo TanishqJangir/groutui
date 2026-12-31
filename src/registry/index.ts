@@ -59,7 +59,7 @@ import { dawnMeadow } from "./metadata/background/nature/dawn-meadow";
 import { flockHome } from "./metadata/background/nature/flock-home";
 import { islandUniverse } from "./metadata/background/space/island-universe";
 import { longShot } from "./metadata/background/space/long-shot";
-import { thousandStrings } from "./metadata/background/space/thousand-strings";
+import { alienShip } from "./metadata/background/space/alien-ship";
 import { diamondRing } from "./metadata/background/space/diamond-ring";
 import { longExposure } from "./metadata/background/space/long-exposure";
 import { marsPlain } from "./metadata/background/space/mars-plain";
@@ -143,7 +143,7 @@ export const registry: ComponentDoc[] = [
 ];
 
 // Backgrounds, shown under /background in the same order.
-export const backgrounds: ComponentDoc[] = [seaTrain, blossomPond, pixelValley, asciiSky, looseThread, washDay, turningTiles, paperBlush, ghostMeadow, saturn, ringFlyby, solarSystem, planetParade, treeOfLight, emberLotus, saturnRings, saturnEdge, successPath, starFalls, blackHole, glassFolds, glassWisps, glassLoop, flutedGlass, glassRings, chromeRibbons, glassBlocks, ferrofluid, glassDrops, inkFlow, gradientDrift, pearlRibbon, underTheGinkgo, stillWater, deepCurrent, jellyfish, longShadows, nightFlight, grassSwing, wingedTree, snowDay, duneDusk, flockHome, dawnMeadow, longExposure, islandUniverse, longShot, thousandStrings, diamondRing, marsPlain, autumnSun, halfUnder, redFringe, blueCurls, hilltopSunset];
+export const backgrounds: ComponentDoc[] = [seaTrain, blossomPond, pixelValley, asciiSky, looseThread, washDay, turningTiles, paperBlush, ghostMeadow, saturn, ringFlyby, solarSystem, planetParade, treeOfLight, emberLotus, saturnRings, saturnEdge, successPath, starFalls, blackHole, glassFolds, glassWisps, glassLoop, flutedGlass, glassRings, chromeRibbons, glassBlocks, ferrofluid, glassDrops, inkFlow, gradientDrift, pearlRibbon, underTheGinkgo, stillWater, deepCurrent, jellyfish, longShadows, nightFlight, grassSwing, wingedTree, snowDay, duneDusk, flockHome, dawnMeadow, longExposure, islandUniverse, longShot, alienShip, diamondRing, marsPlain, autumnSun, halfUnder, redFringe, blueCurls, hilltopSunset];
 
 // Whole page sections, shown under /section in the same order.
 export const sections: ComponentDoc[] = [unfoldingRing, photoRing, ropeGallery, pageWheelHero, processLineAbout];

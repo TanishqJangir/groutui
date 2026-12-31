@@ -1331,26 +1331,26 @@ export function SlimOddsSite() {
   );
 }
 
-// Thousand Strings: a workshop that restores pianos. In the centre, in the dark above the ship.
-export function PianoSite() {
+// Alien Ship: the people listening to a ship that has just arrived. In the centre, in the dark above it.
+export function FirstSignalSite() {
   return (
     <div className="mx-auto flex h-full max-w-6xl flex-col items-center px-5 text-center sm:px-8">
       <header className="flex w-full items-center justify-between py-6 text-[15px]">
-        <span className={`text-2xl ${serif}`}>Halloran &amp; Daughter</span>
+        <span className={`text-2xl ${serif}`}>First Signal</span>
         <span className="hidden gap-8 sm:flex">
-          <span>Restoration</span>
-          <span>Tuning</span>
-          <span>The workshop</span>
+          <span>The ship</span>
+          <span>Signals</span>
+          <span>Who we are</span>
         </span>
-        <span>Book a visit</span>
+        <span>Listen live</span>
       </header>
       <h1 className={`mt-[min(4svh,2.5rem)] max-w-3xl text-[clamp(2.9rem,min(6.4vw,11svh),6rem)] leading-[0.95] tracking-[-0.02em] text-balance ${serif}`}>
-        Your piano remembers how it sounded
+        We are not alone
       </h1>
       <p className="mt-4 max-w-md text-lg leading-snug text-balance [@media(max-height:480px)]:hidden">
-        Two hundred and thirty strings, brought back one at a time, by ear.
+        A ship has stopped just past Mars. Every ten seconds it plays the same chord, and we are working out how to answer.
       </p>
-      <span className="mt-5 rounded-full bg-[#f3dcbc] px-6 py-3 text-[15px] font-medium text-[#1d1208]">Tell us about yours</span>
+      <span className="mt-5 rounded-full bg-[#f3dcbc] px-6 py-3 text-[15px] font-medium text-[#1d1208]">Help us reply</span>
     </div>
   );
 }

@@ -15,7 +15,7 @@ export const TurningTiles = dynamic(() => import("./ui/turning-tiles").then((m) 
 export const LongShadows = dynamic(() => import("./ui/long-shadows").then((m) => m.LongShadows));
 export const IslandUniverse = dynamic(() => import("./ui/island-universe").then((m) => m.IslandUniverse));
 export const LongShot = dynamic(() => import("./ui/long-shot").then((m) => m.LongShot));
-export const ThousandStrings = dynamic(() => import("./ui/thousand-strings").then((m) => m.ThousandStrings));
+export const AlienShip = dynamic(() => import("./ui/alien-ship").then((m) => m.AlienShip));
 export const DiamondRing = dynamic(() => import("./ui/diamond-ring").then((m) => m.DiamondRing));
 export const LongExposure = dynamic(() => import("./ui/long-exposure").then((m) => m.LongExposure));
 export const Ghosted = dynamic(() => import("./ui/ghosted/ghosted").then((m) => m.Ghosted));

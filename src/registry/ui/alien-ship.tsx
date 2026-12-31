@@ -4,7 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 
 // A vast ship made of thousands of golden rods, drifting in the dark. Run the cursor across them and they ring:
 // light runs out along each one from where it was struck. Your page goes on top.
-export function ThousandStrings({
+export function AlienShip({
   turn = 34,
   rise = 5,
   distance = 1,
@@ -557,7 +557,7 @@ function mountStrings(scene: HTMLDivElement) {
       ["aFrom", "aTo", "aLit", "aStruck"].forEach((name, place) => context.bindAttribLocation(program, place, name));
       context.linkProgram(program);
       if (!context.getProgramParameter(program, context.LINK_STATUS) && !context.isContextLost())
-        throw new Error(context.getProgramInfoLog(program) ?? "ThousandStrings: shader failed");
+        throw new Error(context.getProgramInfoLog(program) ?? "AlienShip: shader failed");
       const places = new Map<string, WebGLUniformLocation | null>();
       const at = (name: string) => {
         if (!places.has(name)) places.set(name, context.getUniformLocation(program, name));

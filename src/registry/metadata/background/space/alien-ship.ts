@@ -1,9 +1,9 @@
 import type { ComponentDoc } from "@/registry/types";
 
-export const thousandStrings: ComponentDoc = {
-  slug: "thousand-strings",
-  name: "Thousand Strings",
-  component: "ThousandStrings",
+export const alienShip: ComponentDoc = {
+  slug: "alien-ship",
+  name: "Alien Ship",
+  component: "AlienShip",
   category: "Space",
   description:
     "A vast alien ship made of thousands of golden rods, drifting in the dark. Run the cursor across them and they ring like the strings of an instrument, with light instead of sound. Inspired by the Blip-A.",
@@ -11,15 +11,15 @@ export const thousandStrings: ComponentDoc = {
   ownColours: true,
   demoContent: true,
   hint: "Run the cursor across the strings",
-  files: ["thousand-strings.tsx"],
+  files: ["alien-ship.tsx"],
   dependencies: [],
   requirements: "React and Tailwind CSS v4. No extra packages or pictures. The ship needs WebGL 2.",
   usage: {
-    intro: "Import ThousandStrings and put your hero inside it. The upper half is open dark, so that is the place for a headline.",
-    imports: `import { ThousandStrings } from "@/components/ui/thousand-strings"`,
-    example: `<ThousandStrings className="min-h-dvh px-6 pt-32 text-center">
+    intro: "Import AlienShip and put your hero inside it. The upper half is open dark, so that is the place for a headline.",
+    imports: `import { AlienShip } from "@/components/ui/alien-ship"`,
+    example: `<AlienShip className="min-h-dvh px-6 pt-32 text-center">
   <h1 className="text-7xl tracking-tight">Your headline</h1>
-</ThousandStrings>`,
+</AlienShip>`,
   },
   usageNote:
     "It is always dark, whatever the page's theme, and text inside is a warm white unless you give it another colour. To see the whole ship from the side, use turn={0} rise={4} distance={2}.",

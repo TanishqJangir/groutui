@@ -12,7 +12,7 @@ import {
   LongExposure,
   IslandUniverse,
   LongShot,
-  ThousandStrings,
+  AlienShip,
   DiamondRing,
   Ghosted,
   Saturn,
@@ -139,7 +139,7 @@ import {
   DarkSkySite,
   LetterSite,
   SlimOddsSite,
-  PianoSite,
+  FirstSignalSite,
   GardenSite,
   InnSite,
   RingSite,
@@ -684,10 +684,10 @@ export const previews: Record<string, ReactNode> = {
       }}
     />
   ),
-  "/background/space/thousand-strings": (
+  "/background/space/alien-ship": (
     <Playground
-      of={ThousandStrings}
-      props={{ children: <DemoContent content={<PianoSite />} />, className: "min-h-dvh" }}
+      of={AlienShip}
+      props={{ children: <DemoContent content={<FirstSignalSite />} />, className: "min-h-dvh" }}
       controls={{
         colour: { type: "color", value: "#ffa64a" },
         turn: { type: "range", value: 34, min: -90, max: 90, step: 1 },
