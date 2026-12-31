@@ -1,26 +1,28 @@
 import Link from "next/link";
-import { button, display, frame } from "../components/styles";
-import { Wall } from "./wall";
+import { button, frame } from "../components/styles";
+import { Layers } from "./layers";
 
 export function Hero() {
   return (
-    <section className={`${frame} grid items-center gap-16 pt-14 pb-24 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2 lg:gap-20 lg:py-12`}>
+    <section className={`${frame} grid items-center gap-y-6 overflow-hidden pt-12 lg:min-h-[min(calc(100svh-4rem),900px)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:py-6`}>
       <div>
-        <h1 className={`${display} text-[clamp(2.9rem,5.2vw,4.75rem)]`}>The web has enough plain tiles.</h1>
-        <p className="mt-6 max-w-[40ch] text-lg leading-relaxed text-muted-foreground">
-          Grout UI is a library of animated React components, backgrounds and pages. Copy the code, paste it into your project
-          and make it yours.
+        <h1 className="max-sm:max-w-[7em] lg:max-w-[7em] text-[clamp(2.75rem,5.3vw,5.25rem)] leading-[0.98] font-[540] tracking-[-0.045em] text-balance">
+          React components people want to touch.
+        </h1>
+        <p className="mt-6 max-w-[40ch] text-[17px] leading-relaxed text-pretty text-muted-foreground lg:mt-7 lg:text-lg">
+          Grout UI is a library of animated components, backgrounds, sections and landing pages. Copy the code into your
+          project and make it yours.
         </p>
-        <div className="mt-9 flex flex-wrap gap-3">
+        <div className="mt-8 flex flex-wrap gap-3 lg:mt-9">
           <Link href="/component" className={`${button} bg-primary text-primary-foreground hover:bg-primary/85`}>
             Browse components
           </Link>
-          <a href="#how" className={`${button} ring-1 ring-border ring-inset hover:bg-muted`}>
-            How it works
-          </a>
+          <Link href="/background" className={`${button} bg-foreground/8 hover:bg-foreground/14`}>
+            See backgrounds
+          </Link>
         </div>
       </div>
-      <Wall />
+      <Layers />
     </section>
   );
 }

@@ -1,0 +1,106 @@
+.stage {
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+}
+
+/* Seen from above and to the side, with no perspective, as a drawing of parts is. */
+.stack {
+  position: relative;
+  width: 62em;
+  height: 45em;
+  font-size: 1.32cqw;
+  line-height: 1.3;
+  transform-style: preserve-3d;
+  transform: translate(7em, 25em) rotateX(54deg) rotateZ(-36deg);
+}
+
+.layer {
+  --z: 0em;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--z));
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
+  outline: none;
+}
+
+.layer:nth-child(2) {
+  --z: 15em;
+}
+
+.layer:nth-child(3) {
+  --z: 30em;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 1em;
+  box-shadow: inset 0 0 0 1px var(--edge-strong);
+}
+
+.layer:nth-child(1) .sheet {
+  background: var(--card);
+}
+
+.layer:nth-child(2) .sheet {
+  background: var(--glass);
+}
+
+/* Only what can be seen on a sheet is there to point at, so the sheets below stay in reach. */
+.layer {
+  pointer-events: none;
+}
+
+.name,
+.sheet > *,
+.layer:nth-child(1) .sheet {
+  pointer-events: auto;
+}
+
+.first {
+  position: absolute;
+  right: 3em;
+  top: 7em;
+}
+
+.second {
+  position: absolute;
+  right: 8em;
+  bottom: 3em;
+}
+
+.name {
+  position: absolute;
+  top: 100%;
+  right: 0.5em;
+  padding-top: 0.6em;
+  font-size: 1.5em;
+  font-weight: 540;
+  color: var(--muted-foreground);
+  transition: color 200ms ease;
+}
+
+.layer:focus-visible .sheet {
+  box-shadow: inset 0 0 0 2px var(--foreground);
+}
+
+.layer:focus-visible .name {
+  color: var(--foreground);
+}
+
+.stack:has(.layer:focus-visible) .layer:not(:focus-visible) {
+  opacity: 0.35;
+}
+
+@media (hover: hover) {
+  .layer:hover .name {
+    color: var(--foreground);
+  }
+
+  .stack:has(.layer:hover) .layer:not(:hover) {
+    opacity: 0.35;
+  }
+}

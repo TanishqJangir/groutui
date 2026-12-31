@@ -1,0 +1,12 @@
+/* What the homepage's pictures are drawn with, on top of the site's own colours. */
+.page {
+  --card: light-dark(#ffffff, #101012);
+  --glass: light-dark(rgb(255 255 255 / 0.62), rgb(16 16 18 / 0.62));
+  --edge: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.1));
+  --edge-strong: light-dark(rgb(0 0 0 / 0.22), rgb(255 255 255 / 0.24));
+  --shade: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.08));
+  --drop: light-dark(rgb(20 20 40 / 0.16), rgb(0 0 0 / 0.7));
+  --line: light-dark(#d2d2d6, #37373c);
+  --line-heavy: light-dark(#a2a2a9, #66666e);
+  --summit: light-dark(#c2562a, #f2a477);
+}

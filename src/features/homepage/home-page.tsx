@@ -1,29 +1,29 @@
 import localFont from "next/font/local";
 import { SiteHeader } from "@/components/ui/site-header";
 import { MobileMenu } from "@/components/ui/site-nav";
+import { ContourSource } from "./components/contours";
 import { Footer } from "./components/footer";
+import styles from "./home-page.module.css";
+import { File } from "./sections/file";
 import { Hero } from "./sections/hero";
-import { How } from "./sections/how";
 import { Inside } from "./sections/inside";
+import { Start } from "./sections/start";
 
-// Anybody: squarish letters that sit on a tile as if made for it.
-const anybody = localFont({
-  src: "../../../node_modules/@fontsource-variable/anybody/files/anybody-latin-wdth-normal.woff2",
-  variable: "--font-display",
-  weight: "100 900",
-  declarations: [{ prop: "font-stretch", value: "50% 150%" }],
+const monaSans = localFont({
+  src: "../../../node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-wght-normal.woff2",
+  weight: "200 900",
 });
 
 export function HomePage() {
   return (
-    <div className={`${anybody.variable} flex-1`}>
-      <div className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-lg">
-        <SiteHeader className="mx-auto max-w-[1200px] px-5! sm:px-8!" after={<MobileMenu />} />
-      </div>
+    <div className={`${monaSans.className} ${styles.page} flex-1`}>
+      <ContourSource />
+      <SiteHeader className="mx-auto max-w-[1400px] px-5! sm:px-8! lg:px-12!" after={<MobileMenu />} />
       <main>
         <Hero />
-        <How />
         <Inside />
+        <File />
+        <Start />
       </main>
       <Footer />
     </div>

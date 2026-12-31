@@ -1,0 +1,161 @@
+.pane {
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.scaled {
+  position: absolute;
+  inset: 0;
+  line-height: 1.3;
+  color: var(--foreground);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1.8em;
+  padding: 1.7em 2.4em;
+  color: var(--muted-foreground);
+}
+
+.brand {
+  margin-right: auto;
+  font-size: 1.25em;
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  color: var(--foreground);
+}
+
+.hero {
+  padding: 4.2em 2.4em 0;
+}
+
+.title {
+  max-width: 7em;
+  font-size: 4.9em;
+  font-weight: 560;
+  line-height: 0.96;
+  letter-spacing: -0.05em;
+}
+
+.lead {
+  max-width: 25em;
+  margin-top: 1.3em;
+  font-size: 1.15em;
+  line-height: 1.5;
+  color: var(--muted-foreground);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+  margin-top: 1.9em;
+  font-weight: 540;
+}
+
+.action {
+  padding: 0.7em 1.15em;
+  border-radius: 0.5em;
+  font-weight: 540;
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.card {
+  padding: 1.35em;
+  border-radius: 0.9em;
+  color: var(--muted-foreground);
+  background: var(--card);
+  box-shadow: 0 0 0 1px var(--edge), 0 1.6em 3em -1em var(--drop);
+}
+
+.strong {
+  font-weight: 560;
+  color: var(--foreground);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+}
+
+.profile {
+  width: 21em;
+}
+
+.chart {
+  display: block;
+  width: calc(100% + 2.7em);
+  max-width: none;
+  margin: 0.9em -1.35em 1em;
+  overflow: visible;
+  color: var(--foreground);
+}
+
+.stay {
+  width: 18.5em;
+}
+
+.days {
+  display: flex;
+  justify-content: space-between;
+  margin: 1.2em 0 1.3em;
+  color: var(--foreground);
+}
+
+.days span {
+  flex: 1;
+  padding: 0.6em 0;
+  text-align: center;
+}
+
+.days [data-on] {
+  background: var(--shade);
+}
+
+.days [data-on]:nth-child(2) {
+  border-radius: 0.5em 0 0 0.5em;
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.days [data-on]:nth-child(4) {
+  border-radius: 0 0.5em 0.5em 0;
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+.weather {
+  width: 11em;
+}
+
+.degrees {
+  font-size: 3.4em;
+  font-weight: 480;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  margin-bottom: 0.3em;
+  color: var(--foreground);
+}
+
+.list {
+  padding: 3em 2.4em;
+}
+
+.list .row {
+  padding: 1.05em 0;
+  border-top: 1px solid var(--edge);
+  color: var(--muted-foreground);
+}
+
+.subtitle {
+  margin-bottom: 0.9em;
+  font-size: 2em;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+}
