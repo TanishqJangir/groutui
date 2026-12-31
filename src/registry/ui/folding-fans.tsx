@@ -52,6 +52,7 @@ const REST = 9; // seconds between one wave of fans and the next
 const REACH = 950; // pixels a wave travels in a second
 const TIME = 1.05; // seconds a fan takes to shut and open
 const SHUT = 0.36; // how far into that it is shut
+const STEPS = 64; // ways a fan is drawn between shut and open, close enough together to look smooth
 const QUIET = 18; // pixels of blank paper round the words
 const EDGE = 18; // room for the shadow round a fan
 
@@ -79,7 +80,8 @@ function fanWall(root: HTMLElement, canvas: HTMLCanvasElement, wanted: number) {
     last = 0,
     visible = false,
     under: Fan | undefined;
-  // Open fans are all alike, so each print is drawn once and stamped.
+  // Fans with the same print, as far open, are all alike: each is drawn once and stamped. A wall in full motion
+  // would otherwise be thousands of shapes a frame.
   const stamps = new Map<number, HTMLCanvasElement>();
 
   function lay() {
@@ -152,27 +154,27 @@ function fanWall(root: HTMLElement, canvas: HTMLCanvasElement, wanted: number) {
     ctx.clearRect(0, 0, root.clientWidth, root.clientHeight);
     for (const fan of fans) {
       const print = fan.plain ? -1 : fan.print % PRINTS.length;
-      if (fan.time === 1) ctx.drawImage(stamp(print), fan.x - R - EDGE, fan.y - R - EDGE, 2 * (R + EDGE), R + 2 * EDGE);
-      else {
-        ctx.save();
-        ctx.translate(fan.x, fan.y);
-        draw(ctx, print, spread(fan.time));
-        ctx.restore();
-      }
+      const step = fan.time === 1 ? STEPS : round(spread(fan.time) * STEPS);
+      const half = side(step);
+      ctx.drawImage(stamp(print, step), fan.x - half, fan.y - R - EDGE, 2 * half, R + 2 * EDGE);
     }
   }
 
-  function stamp(print: number) {
-    let made = stamps.get(print);
+  // How far a fan reaches to either side, with its shadow. A shut one needs only a narrow stamp.
+  const side = (step: number) => R * sin(min(1, step / STEPS) * (PI / 2)) + EDGE;
+
+  function stamp(print: number, step: number) {
+    const key = print * 2 * STEPS + step;
+    let made = stamps.get(key);
     if (!made) {
       made = document.createElement("canvas");
-      made.width = ceil(2 * (R + EDGE) * ratio);
+      made.width = ceil(2 * side(step) * ratio);
       made.height = ceil((R + 2 * EDGE) * ratio);
       const pen = made.getContext("2d")!;
-      pen.scale(made.width / (2 * (R + EDGE)), made.height / (R + 2 * EDGE));
-      pen.translate(R + EDGE, R + EDGE);
-      draw(pen, print, 1);
-      stamps.set(print, made);
+      pen.scale(made.width / (2 * side(step)), made.height / (R + 2 * EDGE));
+      pen.translate(side(step), R + EDGE);
+      draw(pen, print, step / STEPS);
+      stamps.set(key, made);
     }
     return made;
   }
