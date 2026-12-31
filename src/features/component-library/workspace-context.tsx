@@ -38,6 +38,8 @@ function useWorkspaceState() {
   const [viewport, setViewport] = useState<Viewport>("desktop");
   const [previewTheme, setPreviewTheme] = useState<"light" | "dark" | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
+  // The component whose tile was pressed, until the tile has grown into its preview.
+  const [opening, setOpening] = useState<string | null>(null);
   return {
     panel,
     setPanel: (next: Tab | null) => {
@@ -52,6 +54,7 @@ function useWorkspaceState() {
     setViewport: (next: Viewport) => animatePanels(() => setViewport(next)),
     previewTheme, setPreviewTheme,
     searchOpen, setSearchOpen,
+    opening, setOpening,
   };
 }
 

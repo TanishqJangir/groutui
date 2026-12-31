@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, ViewTransition } from "react";
 import { IntentLink } from "@/components/ui/intent-link";
 import { IconButton, Tooltip } from "@/components/ui/icon-button";
 import { Icon, type IconName } from "@/components/ui/icons";
 import { usePreviewFrame } from "@/hooks/use-preview-frame";
 import { useDark } from "@/hooks/use-dark";
+import { framingOf } from "@/registry/framing";
 import { forwardSearchKey, useWorkspace, type Viewport } from "@/features/component-library/workspace-context";
 import type { PreviewDoc } from "./workspace";
 
@@ -16,7 +17,7 @@ const viewports: { id: Viewport; label: string; icon: IconName; width?: number; 
 ];
 
 export function ComponentPreview({ href, name, hint, category, wholePage, ownColours = false, demoContent = false }: PreviewDoc) {
-  const { panel, setPanel, sidebarOpen, setSidebarOpen, viewport, setViewport, previewTheme, setPreviewTheme, setSearchOpen } =
+  const { panel, setPanel, sidebarOpen, setSidebarOpen, viewport, setViewport, previewTheme, setPreviewTheme, setSearchOpen, opening, setOpening } =
     useWorkspace();
   const night = useDark();
   const theme = previewTheme ?? (night ? "dark" : "light");
@@ -49,6 +50,32 @@ export function ComponentPreview({ href, name, hint, category, wholePage, ownCol
     setHere(true);
     return () => setHere(false);
   }, []);
+
+  // Loading the component would hold up the growing of its tile, so it starts right after.
+  const growing = opening === href;
+  useEffect(() => {
+    if (!growing) return;
+    const timer = setTimeout(() => setOpening(null), 450);
+    return () => clearTimeout(timer);
+  }, [growing, setOpening]);
+
+  // A tile that is closer in on its component ends at the size the component has here. The others fill the preview.
+  useLayoutEffect(() => {
+    if (!growing) return;
+    const { offsetWidth: w, offsetHeight: h } = box.current!;
+    const { width: page, zoom } = framingOf(href);
+    const margin = width ? 24 : 0;
+    const shown = Math.min(1, (w - margin) / (width ?? innerWidth), (h - margin) / (height ?? innerHeight));
+    const fit = zoom > 1 ? ((page / zoom) * shown) / Math.max(w, h * 1.6) : 1;
+    document.documentElement.style.setProperty("--tile-fit", String(fit));
+  }, [growing, href, width, height]);
+
+  // The picture of the tile waits over the preview (see styles/panels.css). Once the component is there, only 250ms more.
+  useEffect(() => {
+    if (!loaded) return;
+    const wait = document.getAnimations().find((a) => a instanceof CSSAnimation && a.animationName === "tile-picture-out");
+    if (wait) wait.currentTime = Math.max(1250, Number(wait.currentTime));
+  }, [loaded]);
 
   return (
     <section
@@ -175,38 +202,40 @@ export function ComponentPreview({ href, name, hint, category, wholePage, ownCol
         </div>
       </div>
 
-      <div
-        ref={box}
-        className={`relative flex flex-1 items-center justify-center overflow-hidden rounded-md bg-canvas ring-1 ring-border [container-type:size] [&:fullscreen]:rounded-none ${
-          squeezed ? "xl:my-auto xl:max-h-[calc((100cqw-28.25rem)*tan(atan2(100svh,100vw)))]" : ""
-        }`}
-        data-moves="preview"
-      >
-        {here && <iframe
-          key={run}
-          ref={frame}
-          src={src}
-          title={`${name} live preview`}
-          onLoad={onLoad}
-          style={{
-            width: width ? frameWidth : `calc(100cqw / ${scale})`,
-            height: height ? frameHeight : `calc(100cqh / ${scale})`,
-            scale,
-          }}
-          className={`shrink-0 bg-background transition-opacity duration-500 ease-snappy ${
-            width ? "rounded-lg ring-1 ring-border" : ""
-          } ${loaded ? "opacity-100" : "opacity-0"}`}
-        />}
-        {/* Said only when it takes a while, so a quick load goes straight to the component. */}
-        {!loaded && (
-          <div role="status" className="absolute inset-0 grid place-items-center transition-opacity delay-1000 duration-300 starting:opacity-0">
-            <span className="flex items-center gap-2 text-xs text-muted-foreground">
-              <span className="size-3.5 animate-spin rounded-full border-[1.5px] border-current border-t-transparent" />
-              Loading preview
-            </span>
-          </div>
-        )}
-      </div>
+      <ViewTransition name={href} share={{ open: "open", default: "none" }} default="none">
+        <div
+          ref={box}
+          className={`relative flex flex-1 items-center justify-center overflow-hidden rounded-md bg-canvas ring-1 ring-border [container-type:size] [&:fullscreen]:rounded-none ${
+            squeezed ? "xl:my-auto xl:max-h-[calc((100cqw-28.25rem)*tan(atan2(100svh,100vw)))]" : ""
+          }`}
+          data-moves="preview"
+        >
+          {here && !growing && <iframe
+            key={run}
+            ref={frame}
+            src={src}
+            title={`${name} live preview`}
+            onLoad={onLoad}
+            style={{
+              width: width ? frameWidth : `calc(100cqw / ${scale})`,
+              height: height ? frameHeight : `calc(100cqh / ${scale})`,
+              scale,
+            }}
+            className={`shrink-0 bg-background transition-opacity duration-500 ease-snappy ${
+              width ? "rounded-lg ring-1 ring-border" : ""
+            } ${loaded ? "opacity-100" : "opacity-0"}`}
+          />}
+          {/* Said only when it takes a while, so a quick load goes straight to the component. */}
+          {!loaded && (
+            <div role="status" className="absolute inset-0 grid place-items-center transition-opacity delay-1000 duration-300 starting:opacity-0">
+              <span className="flex items-center gap-2 text-xs text-muted-foreground">
+                <span className="size-3.5 animate-spin rounded-full border-[1.5px] border-current border-t-transparent" />
+                Loading preview
+              </span>
+            </div>
+          )}
+        </div>
+      </ViewTransition>
     </section>
   );
 }

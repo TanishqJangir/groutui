@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, ViewTransition } from "react";
 import { Icon } from "@/components/ui/icons";
 import { IntentLink } from "@/components/ui/intent-link";
 import { HomeLink } from "@/components/ui/site-header";
@@ -41,64 +41,66 @@ export function Sidebar({ libraries }: { libraries: SidebarLibrary[] }) {
 
   if (!lib) return null;
   return (
-    <aside
-      id="sidebar"
-      data-moves="sidebar"
-      className={`sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-border ${sidebarOpen ? "lg:flex" : ""}`}
-    >
-      <HomeLink className="mx-8 mt-4 w-fit" />
-      <div className="relative mx-5 mt-4">
-        <select
-          aria-label="Library"
-          value={lib.title}
-          onChange={(event) => setPicked(event.target.value)}
-          className="h-9 w-full cursor-pointer appearance-none rounded-lg bg-muted pr-9 pl-3 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground"
-        >
-          {libraries.map(({ title }) => (
-            <option key={title} className="bg-background text-foreground">
-              {title}
-            </option>
-          ))}
-        </select>
-        <Icon name="chevronDown" className="pointer-events-none absolute top-1/2 right-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
-      </div>
-      {/* The key starts each library at its top. */}
-      <nav key={lib.title} ref={nav} aria-label={lib.title} className="min-h-0 flex-1 scroll-py-6 overflow-y-auto px-5 pb-6 [scrollbar-width:thin]">
-        {lib.groups.map((group) => {
-          const open = !closed.includes(group.href);
-          return (
-            <div key={group.href} className="mt-4">
-              <div className="relative">
-                <IntentLink href={group.href} className={`${row} pr-9 text-[13px] text-muted-foreground`}>
-                  {group.name}
-                </IntentLink>
-                <button
-                  type="button"
-                  aria-label={`${group.name} section`}
-                  aria-expanded={open}
-                  onClick={() => setClosed(open ? [...closed, group.href] : closed.filter((href) => href !== group.href))}
-                  className="absolute top-0.5 right-0.5 flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2"
-                >
-                  <Icon name="chevronRight" className={`size-3.5 transition-transform duration-200 ${open ? "rotate-90" : ""}`} />
-                </button>
-              </div>
-              <ul hidden={!open} className="ml-3">
-                {group.items.map(({ href, name }) => (
-                  <li
-                    key={href}
-                    // The line down from the section: a branch to each component, rounded off at the last.
-                    className="relative pl-3 before:absolute before:top-0 before:left-0 before:h-1/2 before:w-2.5 before:border-b before:border-l before:border-foreground/20 after:absolute after:bottom-0 after:left-0 after:h-1/2 after:w-px after:bg-foreground/20 last:before:rounded-bl-md last:after:hidden"
+    <ViewTransition enter="from-left" default="none">
+      <aside
+        id="sidebar"
+        data-moves="sidebar"
+        className={`sticky top-0 hidden h-dvh w-64 shrink-0 flex-col border-r border-border ${sidebarOpen ? "lg:flex" : ""}`}
+      >
+        <HomeLink className="mx-8 mt-4 w-fit" />
+        <div className="relative mx-5 mt-4">
+          <select
+            aria-label="Library"
+            value={lib.title}
+            onChange={(event) => setPicked(event.target.value)}
+            className="h-9 w-full cursor-pointer appearance-none rounded-lg bg-muted pr-9 pl-3 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-foreground"
+          >
+            {libraries.map(({ title }) => (
+              <option key={title} className="bg-background text-foreground">
+                {title}
+              </option>
+            ))}
+          </select>
+          <Icon name="chevronDown" className="pointer-events-none absolute top-1/2 right-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
+        </div>
+        {/* The key starts each library at its top. */}
+        <nav key={lib.title} ref={nav} aria-label={lib.title} className="min-h-0 flex-1 scroll-py-6 overflow-y-auto px-5 pb-6 [scrollbar-width:thin]">
+          {lib.groups.map((group) => {
+            const open = !closed.includes(group.href);
+            return (
+              <div key={group.href} className="mt-4">
+                <div className="relative">
+                  <IntentLink href={group.href} className={`${row} pr-9 text-[13px] text-muted-foreground`}>
+                    {group.name}
+                  </IntentLink>
+                  <button
+                    type="button"
+                    aria-label={`${group.name} section`}
+                    aria-expanded={open}
+                    onClick={() => setClosed(open ? [...closed, group.href] : closed.filter((href) => href !== group.href))}
+                    className="absolute top-0.5 right-0.5 flex size-7 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2"
                   >
-                    <IntentLink href={href} aria-current={pathname === href ? "page" : undefined} className={`${row} pl-2 text-foreground/85`}>
-                      {name}
-                    </IntentLink>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
-      </nav>
-    </aside>
+                    <Icon name="chevronRight" className={`size-3.5 transition-transform duration-200 ${open ? "rotate-90" : ""}`} />
+                  </button>
+                </div>
+                <ul hidden={!open} className="ml-3">
+                  {group.items.map(({ href, name }) => (
+                    <li
+                      key={href}
+                      // The line down from the section: a branch to each component, rounded off at the last.
+                      className="relative pl-3 before:absolute before:top-0 before:left-0 before:h-1/2 before:w-2.5 before:border-b before:border-l before:border-foreground/20 after:absolute after:bottom-0 after:left-0 after:h-1/2 after:w-px after:bg-foreground/20 last:before:rounded-bl-md last:after:hidden"
+                    >
+                      <IntentLink href={href} aria-current={pathname === href ? "page" : undefined} className={`${row} pl-2 text-foreground/85`}>
+                        {name}
+                      </IntentLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </nav>
+      </aside>
+    </ViewTransition>
   );
 }

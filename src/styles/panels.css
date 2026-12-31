@@ -27,6 +27,29 @@
   &::view-transition-old(docs):only-child { animation-name: to-right; }
 }
 
+/* Opening a component from its tile: the tile grows into the preview while the sidebar comes in from the left. */
+::view-transition { pointer-events: none; }
+::view-transition-group(.open),
+::view-transition-new(.from-left) {
+  animation-duration: 450ms;
+  animation-timing-function: var(--ease-snappy);
+}
+/* Above the sidebar, and cropped to the growing frame, never stretched. */
+::view-transition-group(.open) { z-index: 1; overflow: clip; border-radius: var(--radius-md); }
+::view-transition-old(.open),
+::view-transition-new(.open) { height: 100%; object-fit: cover; animation: none; mix-blend-mode: normal; }
+/* On top until the component has loaded: component-preview.tsx cuts the wait short. */
+::view-transition-old(.open) { z-index: 1; animation: tile-picture-fit 450ms var(--ease-snappy) both, tile-picture-out 250ms 1500ms both; }
+::view-transition-new(.from-left) { animation-name: from-left; }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+@keyframes tile-picture-fit { to { scale: var(--tile-fit, 1); } }
+@keyframes tile-picture-out { to { opacity: 0; } }
 @keyframes from-left { from { translate: -100%; } }
 @keyframes to-left { to { translate: -100%; } }
 @keyframes from-right { from { translate: 100%; } }

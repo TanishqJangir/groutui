@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState, ViewTransition, type PointerEvent as ReactPointerEvent } from "react";
 import { IntentLink } from "@/components/ui/intent-link";
 import { useDark } from "@/hooks/use-dark";
 import { usePreviewFrame } from "@/hooks/use-preview-frame";
 import { framingOf } from "@/registry/framing";
+import { useWorkspace } from "../workspace-context";
 
 // When the next tile may start. They start one after another, so a screen of them does not hold up the page.
 let nextStart = 0;
@@ -14,10 +16,17 @@ const noteScroll = () => {
   lastScroll = performance.now();
 };
 
+// A plain press of the mouse, which opens a tile. Not a finger, which may be starting to scroll.
+const opens = (event: PointerEvent | ReactPointerEvent) =>
+  event.pointerType === "mouse" && event.button === 0 && !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey);
+
 // A component in the gallery, running for as long as it can be seen, with its name and a link to its page.
 export function Tile({ href, name, note }: { href: string; name: string; note?: string }) {
   const box = useRef<HTMLDivElement>(null);
   const [live, setLive] = useState(false);
+  const { setOpening } = useWorkspace();
+  const router = useRouter();
+  const pressed = useRef(false);
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
@@ -45,20 +54,24 @@ export function Tile({ href, name, note }: { href: string; name: string; note?: 
     // The same function for every tile, so the page only ever has one of these.
     addEventListener("scroll", noteScroll, { passive: true });
     // The tiles share one thread with the page and would slow the opening of a link. A hidden frame draws nothing,
-    // so they pause as soon as a link is pressed, and go on if no page opens.
+    // so they pause as soon as a link is pressed, and go on if no page opens. Not the opened one: it is seen growing.
     const pause = (event: Event) => {
       const frame = box.current?.querySelector("iframe");
-      if (!frame || !(event.target as Element).closest("a[href]")) return;
+      const link = (event.target as Element).closest("a[href]");
+      if (!frame || !link || link.closest(".group")?.contains(frame)) return;
       frame.style.display = "none";
       clearTimeout(resume);
       resume = setTimeout(() => (frame.style.display = ""), 1500);
     };
+    const press = (event: PointerEvent) => opens(event) && pause(event);
     document.addEventListener("click", pause, true);
+    document.addEventListener("pointerdown", press, true);
     // Next keeps the page you left, hidden, and runs this clean-up then too.
     return () => {
       clearTimeout(timer);
       clearTimeout(resume);
       document.removeEventListener("click", pause, true);
+      document.removeEventListener("pointerdown", press, true);
       seen.disconnect();
       setLive(false);
     };
@@ -66,14 +79,32 @@ export function Tile({ href, name, note }: { href: string; name: string; note?: 
 
   return (
     <div className="group relative">
-      <div ref={box} className="@container relative aspect-[16/10] overflow-hidden rounded-md bg-surface">
-        {live && <Frame href={href} name={name} />}
-        {/* Over the component, so its edge shows whatever its colours. */}
-        <span aria-hidden className="pointer-events-none absolute inset-0 rounded-md ring-1 ring-foreground/10 ring-inset" />
-      </div>
+      {/* Grows into the preview of the same name on the component's page (see styles/panels.css). */}
+      <ViewTransition name={href} share={{ open: "open", default: "none" }} default="none">
+        <div ref={box} className="@container relative aspect-[16/10] overflow-hidden rounded-md bg-surface">
+          {live && <Frame href={href} name={name} />}
+          {/* Over the component, so its edge shows whatever its colours. */}
+          <span aria-hidden className="pointer-events-none absolute inset-0 rounded-md ring-1 ring-foreground/10 ring-inset" />
+        </div>
+      </ViewTransition>
       <p className="mt-2.5 flex items-baseline justify-between gap-4 text-[15px] leading-snug">
         <IntentLink
           href={href}
+          // About 10 KB, and there before the press: a tile can only grow into a page that has loaded.
+          prefetch={live || undefined}
+          transitionTypes={["open"]}
+          // Opens as the button goes down: waiting for it to come up again is most of the delay of a click.
+          onPointerDown={(event) => {
+            pressed.current = opens(event);
+            if (!pressed.current) return;
+            setOpening(href);
+            router.push(href, { transitionTypes: ["open"] });
+          }}
+          onClick={(event) => {
+            // The keyboard's click has no press before it (detail 0).
+            if (pressed.current && event.detail) event.preventDefault();
+            else if (!event.ctrlKey && !event.metaKey && !event.shiftKey) setOpening(href);
+          }}
           className="truncate font-medium outline-none after:absolute after:inset-0 after:rounded-md focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-foreground"
         >
           <span className="underline decoration-transparent underline-offset-4 transition-colors duration-150 group-hover:decoration-current">{name}</span>

@@ -11,7 +11,7 @@ export function IntentLink(props: ComponentProps<typeof Link>) {
   return (
     <Link
       {...props}
-      prefetch={wanted ? true : "auto"}
+      prefetch={wanted || (props.prefetch ?? "auto")}
       onPointerEnter={want}
       onFocus={(event) => {
         want();
