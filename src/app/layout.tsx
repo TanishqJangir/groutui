@@ -3,12 +3,17 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { SiteAnalytics } from "@/components/ui/site-analytics";
+import { siteConfig } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteConfig.url),
   title: "Grout UI",
   description: "React components to copy and make your own.",
   applicationName: "Grout UI",
+  // Each page fills in its own title and description. The picture is opengraph-image.jpg.
+  openGraph: { siteName: "Grout UI", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 // Runs before anything is painted, so a saved theme never flashes the other one first.
