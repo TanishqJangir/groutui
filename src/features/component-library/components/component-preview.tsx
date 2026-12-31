@@ -20,8 +20,7 @@ export function ComponentPreview({ href, name, library, category, wholePage, own
     useWorkspace();
   const night = useDark();
   const theme = previewTheme ?? (night ? "dark" : "light");
-  const stage = useRef<HTMLElement>(null);
-  const [fullscreen, setFullscreen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
   // A page colour to try the component on; empty is the theme's own background.
   const [bg, setBg] = useState("");
   // Off, a background is shown bare; on, with its sample content.
@@ -35,19 +34,13 @@ export function ComponentPreview({ href, name, library, category, wholePage, own
   const scale = `min(1, tan(atan2(100cqw - ${gap}, ${frameWidth})), tan(atan2(100cqh - ${gap}, ${frameHeight})))`;
   // Between the sidebar and the docs panel the desktop preview gets lower too, to keep the proportions of the
   // window (28.25rem is the 420px panel and the padding). With only one of them open it keeps its full height.
-  const squeezed = panel && sidebarOpen && !width && !fullscreen;
+  const squeezed = panel && sidebarOpen && !width;
   const src = `/preview${href}`;
   const { ref: frame, run, loaded, onLoad, reload } = usePreviewFrame(src, { theme, canvas: "plain", bg, content: content ? "on" : "off" }, (win) => {
     forwardSearchKey(win, () => setSearchOpen(true));
     // Its scrollbar would be a dark strip beside a page with its own colours.
     if (wholePage) win.document.documentElement.style.scrollbarWidth = "none";
   });
-
-  useEffect(() => {
-    const onChange = () => setFullscreen(document.fullscreenElement === stage.current);
-    document.addEventListener("fullscreenchange", onChange);
-    return () => document.removeEventListener("fullscreenchange", onChange);
-  }, []);
 
   // Next keeps the page you left, hidden. Its component goes, so nothing of it keeps running or holds the graphics card.
   const [here, setHere] = useState(true);
@@ -59,24 +52,21 @@ export function ComponentPreview({ href, name, library, category, wholePage, own
 
   return (
     <section
-      ref={stage}
       aria-label={`${name} preview`}
-      className="flex min-h-[400px] flex-1 flex-col px-3 sm:px-4 [&:fullscreen]:bg-background"
+      className="flex min-h-[400px] flex-1 flex-col px-3 sm:px-4"
     >
       <div className="flex h-14 shrink-0 items-center gap-2 px-2 sm:px-4 lg:px-6">
         <div data-moves="title" className="flex min-w-0 items-center gap-2 text-[15px]">
-          {/* The sidebar is outside the fullscreen stage, and small screens have none. */}
-          {!fullscreen && (
-            <IconButton
-              icon={sidebarOpen ? "panelLeftClose" : "panelLeftOpen"}
-              label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
-              side="bottomStart"
-              aria-expanded={sidebarOpen}
-              aria-controls="sidebar"
-              onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="max-lg:hidden"
-            />
-          )}
+          {/* Small screens have no sidebar. */}
+          <IconButton
+            icon={sidebarOpen ? "panelLeftClose" : "panelLeftOpen"}
+            label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+            side="bottomStart"
+            aria-expanded={sidebarOpen}
+            aria-controls="sidebar"
+            onClick={() => setSidebarOpen(!sidebarOpen)}
+            className="max-lg:hidden"
+          />
           {/* Beside both the sidebar and the open panel there is only room for the name. */}
           <nav aria-label="Breadcrumb" className={`shrink-0 text-muted-foreground ${panel ? "xl:max-2xl:hidden" : ""}`}>
             <ol className="flex items-center gap-2">
@@ -174,30 +164,27 @@ export function ComponentPreview({ href, name, library, category, wholePage, own
             <Icon name="external" className="size-4" />
           </a>
           <IconButton
-            icon={fullscreen ? "minimize" : "maximize"}
-            label={fullscreen ? "Exit fullscreen" : "Fullscreen"}
+            icon="maximize"
+            label="Fullscreen"
             // Phones have no room for it, and iPhones no full screen.
             className="max-sm:hidden"
-            onClick={() =>
-              fullscreen ? document.exitFullscreen() : stage.current?.requestFullscreen()
-            }
+            // Only the preview, without this bar. Esc leaves it.
+            onClick={() => box.current?.requestFullscreen()}
           />
-          {/* The panel opens outside the fullscreen stage. */}
-          {!fullscreen && (
-            <button
-              type="button"
-              aria-expanded={panel !== null}
-              onClick={() => setPanel(panel ? null : "install")}
-              className="ml-2 h-9 w-24 shrink-0 rounded-lg bg-primary text-sm font-medium whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-            >
-              {panel ? "Close" : "Get code"}
-            </button>
-          )}
+          <button
+            type="button"
+            aria-expanded={panel !== null}
+            onClick={() => setPanel(panel ? null : "install")}
+            className="ml-2 h-9 w-24 shrink-0 rounded-lg bg-primary text-sm font-medium whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          >
+            {panel ? "Close" : "Get code"}
+          </button>
         </div>
       </div>
 
       <div
-        className={`relative flex flex-1 items-center justify-center overflow-hidden rounded-md bg-canvas ring-1 ring-border [container-type:size] ${
+        ref={box}
+        className={`relative flex flex-1 items-center justify-center overflow-hidden rounded-md bg-canvas ring-1 ring-border [container-type:size] [&:fullscreen]:rounded-none ${
           squeezed ? "xl:my-auto xl:max-h-[calc((100cqw-28.25rem)*tan(atan2(100svh,100vw)))]" : ""
         }`}
         data-moves="preview"
