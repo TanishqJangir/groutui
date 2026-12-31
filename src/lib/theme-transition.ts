@@ -1,3 +1,13 @@
+// Sets the site's theme and remembers it. The script in app/layout.tsx puts it back on the next visit.
+export function setTheme(theme: "light" | "dark") {
+  document.documentElement.dataset.theme = theme;
+  try {
+    localStorage.setItem("theme", theme);
+  } catch {
+    // Storage can be blocked; the theme then lasts until a reload.
+  }
+}
+
 // Switches a document's theme with a circle of the new theme growing from
 // (x, y), in that document's viewport pixels. Without View Transitions, or
 // with reduced motion, it just switches.

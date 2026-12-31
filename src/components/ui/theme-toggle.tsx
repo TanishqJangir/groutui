@@ -1,10 +1,9 @@
 "use client";
 
 import type { MouseEvent } from "react";
-import { switchTheme } from "@/lib/theme-transition";
+import { setTheme, switchTheme } from "@/lib/theme-transition";
 import { Icon } from "./icons";
 
-// shortcut: the choice resets on reload, persist it when theming becomes a real feature
 // The new theme grows as a circle from the button.
 function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
   const root = document.documentElement;
@@ -14,9 +13,7 @@ function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
   const r = event.currentTarget.getBoundingClientRect();
   switchTheme(
     document,
-    () => {
-      root.dataset.theme = current === "dark" ? "light" : "dark";
-    },
+    () => setTheme(current === "dark" ? "light" : "dark"),
     r.left + r.width / 2,
     r.top + r.height / 2,
   );

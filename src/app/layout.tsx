@@ -11,17 +11,21 @@ export const metadata: Metadata = {
   applicationName: "Grout UI",
 };
 
+// Runs before anything is painted, so a saved theme never flashes the other one first.
+const savedTheme = `try{const t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      // Dark is the site's own look; the toggle switches it.
+      // Dark is the site's own look; the toggle switches it, and savedTheme puts the choice back.
       data-theme="dark"
       // The theme toggle and the docs preview set data-theme on this element.
       suppressHydrationWarning
       className={`${GeistSans.variable} ${GeistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script dangerouslySetInnerHTML={{ __html: savedTheme }} />
         {children}
         <SiteAnalytics />
       </body>

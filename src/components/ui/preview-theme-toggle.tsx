@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/ui/icons";
-import { switchTheme } from "@/lib/theme-transition";
+import { setTheme, switchTheme } from "@/lib/theme-transition";
 
 const isDark = (root: HTMLElement) =>
   (root.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
@@ -31,9 +31,7 @@ export function PreviewThemeToggle() {
         const r = e.currentTarget.getBoundingClientRect();
         switchTheme(
           document,
-          () => {
-            root.dataset.theme = next;
-          },
+          () => setTheme(next),
           r.left + r.width / 2,
           r.top + r.height / 2,
         );
