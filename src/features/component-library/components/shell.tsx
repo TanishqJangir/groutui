@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
 import { MobileMenu } from "@/components/ui/site-nav";
+import { SponsorBoxes } from "@/components/ui/sponsor-boxes";
 import { allDocs, allGroups, componentHref, library, libraryOf } from "@/registry";
 import { WorkspaceProvider } from "../workspace-context";
 import { newestFirst, previewOf } from "../lib/previews";
@@ -37,8 +38,8 @@ const libraries: SidebarLibrary[] = (["component", "background", "section", "lan
 export function Shell({ children }: { children: ReactNode }) {
   return (
     <WorkspaceProvider>
-      {/* No site header or footer where the sidebar is: an open component has the whole window. */}
-      <div className={`${monaSans.className} [&:has(#sidebar)>header]:hidden [&:has(#sidebar)>footer]:hidden flex min-h-dvh flex-1 flex-col`}>
+      {/* No site header, sponsors or footer where the sidebar is: an open component has the whole window. */}
+      <div className={`${monaSans.className} [&:has(#sidebar)>header]:hidden [&:has(#sidebar)>aside]:hidden [&:has(#sidebar)>footer]:hidden flex min-h-dvh flex-1 flex-col`}>
         <SiteHeader
           className="sticky top-0 z-30 mx-auto w-full max-w-[1920px] bg-background px-5! sm:px-8! lg:px-10!"
           search={<SearchButton />}
@@ -48,6 +49,7 @@ export function Shell({ children }: { children: ReactNode }) {
           <Sidebar libraries={libraries} />
           <div className="flex min-w-0 flex-1 flex-col">{children}</div>
         </div>
+        <SponsorBoxes className="max-w-[1920px] px-5 sm:px-8 lg:px-10" />
         <SiteFooter className="max-w-[1920px] px-5 sm:px-8 lg:px-10" />
         <Search entries={entries} />
       </div>

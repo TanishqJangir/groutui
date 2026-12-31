@@ -1,8 +1,10 @@
 import localFont from "next/font/local";
+import Link from "next/link";
 import { Suspense } from "react";
 import { SiteFooter } from "@/components/ui/site-footer";
 import { SiteHeader } from "@/components/ui/site-header";
 import { MobileMenu } from "@/components/ui/site-nav";
+import { CornerArrow } from "@/components/ui/sponsor-slot";
 import { allGroups } from "@/registry";
 import { getSponsorship } from "./dodo";
 import { SponsorForm, Unpaid } from "./sponsor-form";
@@ -12,10 +14,16 @@ const monaSans = localFont({
   weight: "200 900",
 });
 
+// The four libraries, and each category in them.
+const pages = 4 + allGroups.length;
+// Each opens the place itself.
+const places = [
+  { name: "At the top of every library page", text: `Beside the title, on all ${pages} of them. The sponsors take turns here, a few seconds each.`, href: "/component" },
+  { name: "Above the footer", text: `On the homepage and the same ${pages} pages. Here you have a box of your own, with no turns.`, href: "/#sponsors" },
+];
+
 const answers = [
-  // The four libraries, and each category in them.
-  { name: "Where it shows", text: `At the top of all ${4 + allGroups.length} library pages, labelled “Title sponsor”. The whole box opens your site.` },
-  { name: "Who shares it", text: "Three brands at most. They take turns, a few seconds each." },
+  { name: "Who shares it", text: "Three brands at most. Your name opens your site in both places." },
   { name: "If you cancel", text: "Your name stays up until the time you paid for ends. Nothing is charged after that." },
 ];
 
@@ -31,7 +39,7 @@ const terms = [
   { name: "Payment", text: "You pay when you sign up, and the subscription renews by itself at the same price until you cancel. Dodo Payments takes the payment, and your card details never reach this site." },
   { name: "Cancelling", text: "You can cancel at any time. Your brand stays up until the time you have paid for ends, and you are not charged after that." },
   { name: "Refunds", text: "There are none, not for a period that has started and not for a brand we took down, except where the law requires one." },
-  { name: "Your place", text: "Up to three brands take turns. If two pay for the last place at the same moment, there can be four for a while. We do not promise any number of views, clicks or sales." },
+  { name: "Your place", text: "Up to three brands take turns at the top of the library pages, and each has a box of its own above the footer. If two pay for the last place at the same moment, there can be four for a while. We do not promise any number of views, clicks or sales." },
   { name: "Your details", text: "Your brand name, site and email go to Dodo Payments with the payment. The name and the site are shown here in public. The email is not." },
 ];
 
@@ -75,7 +83,26 @@ export async function SponsorPage() {
             </>
           )}
         </div>
-        <dl className="mt-24 grid gap-x-10 gap-y-8 sm:grid-cols-3 lg:mt-32">
+        <section aria-labelledby="places" className="mt-24 lg:mt-32">
+          <h2 id="places" className="text-center text-2xl font-[520] tracking-[-0.025em] lg:text-3xl">Where your name shows</h2>
+          <ul className="mt-8 grid gap-[3px] sm:grid-cols-2 [&>li]:grid">
+            {places.map(({ name, text, href }) => (
+              <li key={href} className="group/place">
+                <Link
+                  href={href}
+                  className="group flex flex-col gap-8 rounded-[3px] bg-muted p-5 transition-colors duration-200 group-first/place:rounded-t-2xl group-last/place:rounded-b-2xl hover:bg-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground sm:min-h-56 sm:justify-between sm:p-6 sm:group-first/place:rounded-l-2xl sm:group-first/place:rounded-tr-[3px] sm:group-last/place:rounded-r-2xl sm:group-last/place:rounded-bl-[3px]"
+                >
+                  <CornerArrow />
+                  <span>
+                    <span className="block text-xl leading-tight font-[540] tracking-[-0.03em] text-balance">{name}</span>
+                    <span className="mt-2 block text-[15px] leading-relaxed text-pretty text-muted-foreground">{text}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+        <dl className="mt-12 grid gap-x-10 gap-y-8 px-5 sm:grid-cols-2 sm:gap-x-[3px] sm:px-0 sm:[&>div]:px-6">
           {answers.map(({ name, text }) => (
             <div key={name}>
               <dt className="font-medium">{name}</dt>
