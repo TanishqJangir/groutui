@@ -40,7 +40,8 @@ export function DocsPanel({ name, sections }: { name: string; sections: Record<T
       aria-label={`${name} documentation`}
       inert={!open}
       data-open={open || undefined}
-      className="fixed inset-0 z-40 flex translate-y-full flex-col overflow-hidden bg-background transition-[translate,width] duration-300 ease-snappy data-open:translate-y-0 md:absolute md:inset-y-0 md:right-0 md:left-auto md:w-[min(440px,100%)] md:translate-x-full md:translate-y-0 md:border-l md:border-border md:shadow-2xl md:shadow-black/30 md:data-open:translate-x-0 xl:static xl:w-0 xl:translate-x-0 xl:shadow-none xl:data-open:w-[420px] xl:[&:not([data-open])]:border-l-0"
+      data-moves={open ? "docs" : undefined}
+      className="fixed inset-0 z-40 flex translate-y-full flex-col overflow-hidden bg-background transition-[translate] duration-300 ease-snappy xl:transition-none data-open:translate-y-0 md:absolute md:inset-y-0 md:right-0 md:left-auto md:w-[min(440px,100%)] md:translate-x-full md:translate-y-0 md:border-l md:border-border md:shadow-2xl md:shadow-black/30 md:data-open:translate-x-0 xl:static xl:w-0 xl:translate-x-0 xl:shadow-none xl:data-open:w-[420px] xl:[&:not([data-open])]:border-l-0"
     >
       {/* Fixed width inside, so the text never reflows while the panel slides. */}
       <div className="flex h-full w-full flex-col md:w-[min(440px,100vw)] xl:w-[420px]">

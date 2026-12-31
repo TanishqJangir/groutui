@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { IntentLink } from "@/components/ui/intent-link";
 import { IconButton, Tooltip } from "@/components/ui/icon-button";
 import { Icon, type IconName } from "@/components/ui/icons";
@@ -16,7 +16,7 @@ const viewports: { id: Viewport; label: string; icon: IconName; width?: number; 
 ];
 
 export function ComponentPreview({ href, name, library, category, wholePage, ownColours = false, demoContent = false }: PreviewDoc) {
-  const { panel, setPanel, viewport, setViewport, previewTheme, setPreviewTheme, setSearchOpen } =
+  const { panel, setPanel, sidebarOpen, setSidebarOpen, viewport, setViewport, previewTheme, setPreviewTheme, setSearchOpen } =
     useWorkspace();
   const night = useDark();
   const theme = previewTheme ?? (night ? "dark" : "light");
@@ -27,19 +27,15 @@ export function ComponentPreview({ href, name, library, category, wholePage, own
   // Off, a background is shown bare; on, with its sample content.
   const [content, setContent] = useState(false);
   const { width, height } = viewports.find((v) => v.id === viewport)!;
-  // A landing page is made for a whole window. In a shorter box it is laid out 720px tall and
-  // scaled down to fit, so its parts keep the room they need. On desktop the box is half as
-  // tall as it is wide, but never taller than fits on the screen with the bar above it.
-  const tall = wholePage && !width && !fullscreen;
-  const room = width ? "(100cqh - 1.5rem)" : "100cqh";
-  // Beside the open docs panel the desktop preview shrinks like a picture: it stays laid out at
-  // full width and is scaled into the room left (27.75rem is the 420px panel and the padding).
-  const shrink =
-    !width && !fullscreen
-      ? `xl:w-[calc(100cqw-1.5rem)] xl:origin-left xl:transition-[scale] xl:duration-300 xl:ease-snappy ${
-          panel ? "xl:scale-[tan(atan2(100cqw_-_27.75rem,100cqw_-_1.5rem))]" : ""
-        }`
-      : "";
+  // Laid out at the size of a whole window (or of the tablet or phone), then scaled down to fit the box,
+  // so nothing is cut off. On desktop it then grows to fill what the box has over in one direction.
+  const gap = width ? "1.5rem" : "0px";
+  const frameWidth = width ? `${width}px` : "100vw";
+  const frameHeight = height ? `${height}px` : "100svh";
+  const scale = `min(1, tan(atan2(100cqw - ${gap}, ${frameWidth})), tan(atan2(100cqh - ${gap}, ${frameHeight})))`;
+  // Between the sidebar and the docs panel the desktop preview gets lower too, to keep the proportions of the
+  // window (28.25rem is the 420px panel and the padding). With only one of them open it keeps its full height.
+  const squeezed = panel && sidebarOpen && !width && !fullscreen;
   const src = `/preview${href}`;
   const { ref: frame, run, loaded, onLoad, reload } = usePreviewFrame(src, { theme, canvas: "plain", bg, content: content ? "on" : "off" }, (win) => {
     forwardSearchKey(win, () => setSearchOpen(true));
@@ -65,19 +61,32 @@ export function ComponentPreview({ href, name, library, category, wholePage, own
     <section
       ref={stage}
       aria-label={`${name} preview`}
-      className={`flex min-h-[400px] flex-col ${tall ? "flex-[1_0_auto]" : "flex-1"} px-3 sm:px-4 [&:fullscreen]:bg-background`}
+      className="flex min-h-[400px] flex-1 flex-col px-3 sm:px-4 [&:fullscreen]:bg-background"
     >
       <div className="flex h-14 shrink-0 items-center gap-2 px-2 sm:px-4 lg:px-6">
-        <div className="flex min-w-0 items-center gap-2 text-[15px]">
-          <nav aria-label="Breadcrumb" className="shrink-0 text-muted-foreground">
+        <div data-moves="title" className="flex min-w-0 items-center gap-2 text-[15px]">
+          {/* The sidebar is outside the fullscreen stage, and small screens have none. */}
+          {!fullscreen && (
+            <IconButton
+              icon={sidebarOpen ? "panelLeftClose" : "panelLeftOpen"}
+              label={sidebarOpen ? "Close sidebar" : "Open sidebar"}
+              side="bottomStart"
+              aria-expanded={sidebarOpen}
+              aria-controls="sidebar"
+              onClick={() => setSidebarOpen(!sidebarOpen)}
+              className="max-lg:hidden"
+            />
+          )}
+          {/* Beside both the sidebar and the open panel there is only room for the name. */}
+          <nav aria-label="Breadcrumb" className={`shrink-0 text-muted-foreground ${panel ? "xl:max-2xl:hidden" : ""}`}>
             <ol className="flex items-center gap-2">
               {[library, category].map((up, index) => (
-                <li key={up.href} className={`flex items-center gap-2 ${index ? "" : "max-lg:hidden"}`}>
+                <li key={up.href} className={`flex items-center gap-2 ${index ? "" : "max-xl:hidden"}`}>
                   <IntentLink
                     href={up.href}
                     className="flex h-9 items-center gap-1.5 rounded-sm transition-colors duration-150 hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground"
                   >
-                    {index === 1 && <Icon name="arrowLeft" className="size-4 lg:hidden" />}
+                    {index === 1 && <Icon name="arrowLeft" className="size-4 xl:hidden" />}
                     <span className={index ? "max-sm:sr-only" : ""}>{up.name}</span>
                   </IntentLink>
                   <span aria-hidden className="opacity-50 max-sm:hidden">/</span>
@@ -88,7 +97,7 @@ export function ComponentPreview({ href, name, library, category, wholePage, own
           <h1 className="truncate font-medium">{name}</h1>
         </div>
 
-        <div className="ml-auto flex shrink-0 items-center gap-0.5">
+        <div data-moves="tools" className="ml-auto flex shrink-0 items-center gap-0.5">
           {demoContent && (
             <button
               type="button"
@@ -179,7 +188,7 @@ export function ComponentPreview({ href, name, library, category, wholePage, own
               type="button"
               aria-expanded={panel !== null}
               onClick={() => setPanel(panel ? null : "install")}
-              className="ml-2 h-9 shrink-0 rounded-lg bg-primary px-4 text-sm font-medium whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+              className="ml-2 h-9 w-24 shrink-0 rounded-lg bg-primary text-sm font-medium whitespace-nowrap text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
             >
               {panel ? "Close" : "Get code"}
             </button>
@@ -188,9 +197,10 @@ export function ComponentPreview({ href, name, library, category, wholePage, own
       </div>
 
       <div
-        className={`relative flex justify-center overflow-hidden rounded-md bg-canvas ring-1 ring-border [container-type:size] ${
-          tall ? "aspect-2/1 max-h-[calc(100svh-11rem)] flex-[1_0_auto]" : "flex-1"
-        } ${shrink}`}
+        className={`relative flex flex-1 items-center justify-center overflow-hidden rounded-md bg-canvas ring-1 ring-border [container-type:size] ${
+          squeezed ? "xl:my-auto xl:max-h-[calc((100cqw-28.25rem)*tan(atan2(100svh,100vw)))]" : ""
+        }`}
+        data-moves="preview"
       >
         {here && <iframe
           key={run}
@@ -198,19 +208,13 @@ export function ComponentPreview({ href, name, library, category, wholePage, own
           src={src}
           title={`${name} live preview`}
           onLoad={onLoad}
-          style={
-            wholePage
-              ? ({
-                  "--scale": `min(1, tan(atan2(${room}, 720px)))`,
-                  width: width ?? "calc(100cqw / var(--scale))",
-                  maxWidth: "calc(100cqw / var(--scale))",
-                  height: `calc(${room} / var(--scale))`,
-                  scale: "var(--scale)",
-                } as CSSProperties)
-              : { width: width ?? "100%" }
-          }
-          className={`max-w-full shrink-0 origin-top bg-background transition-[width,opacity] duration-500 ease-snappy ${
-            width ? "my-3 h-[calc(100%-1.5rem)] rounded-lg ring-1 ring-border" : "h-full"
+          style={{
+            width: width ? frameWidth : `calc(100cqw / ${scale})`,
+            height: height ? frameHeight : `calc(100cqh / ${scale})`,
+            scale,
+          }}
+          className={`shrink-0 bg-background transition-opacity duration-500 ease-snappy ${
+            width ? "rounded-lg ring-1 ring-border" : ""
           } ${loaded ? "opacity-100" : "opacity-0"}`}
         />}
         {/* Said only when it takes a while, so a quick load goes straight to the component. */}

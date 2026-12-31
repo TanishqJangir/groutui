@@ -4,6 +4,8 @@ import { Icon, type IconName } from "./icons";
 const sides = {
   // Right-aligned so tooltips near the right edge never clip.
   bottom: "top-full right-0 mt-2 origin-top-right",
+  // For buttons near the left edge.
+  bottomStart: "top-full left-0 mt-2 origin-top-left",
   left: "right-full top-1/2 mr-2.5 -translate-y-1/2 origin-right",
 };
 

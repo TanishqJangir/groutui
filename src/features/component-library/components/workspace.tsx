@@ -68,7 +68,7 @@ export function Workspace({
         <DocsPanel name={doc.name} sections={sections} />
       </div>
       <div className="flex min-h-12 items-center justify-between gap-x-8 px-5 text-sm sm:px-8 lg:px-10">
-        <p className="min-w-0 py-2 text-pretty text-muted-foreground max-sm:hidden">{hint}</p>
+        <p data-moves="hint" className="min-w-0 py-2 text-pretty text-muted-foreground max-sm:hidden">{hint}</p>
         <nav aria-label="More of this library" className="flex min-w-0 gap-6 max-sm:w-full max-sm:justify-between">
           {previous && (
             <IntentLink href={previous.href} rel="prev" aria-label={`Previous: ${previous.name}`} className={step}>

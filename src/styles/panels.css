@@ -1,0 +1,36 @@
+/* The sidebar and the docs panel opening and closing (animatePanels in workspace-context.tsx). The names are
+   there only meanwhile, so the theme switch still takes the page as one picture. */
+:root[data-panels] {
+  [data-moves="sidebar"] { view-transition-name: sidebar; }
+  [data-moves="preview"] { view-transition-name: preview; }
+  [data-moves="title"] { view-transition-name: title; }
+  [data-moves="tools"] { view-transition-name: tools; }
+  [data-moves="hint"] { view-transition-name: hint; }
+  [data-moves="docs"] { view-transition-name: docs; }
+  /* So the preview stays under it on a scrolled page. */
+  header { view-transition-name: site-header; }
+
+  &::view-transition-group(*),
+  &::view-transition-old(*),
+  &::view-transition-new(*) {
+    animation-duration: 300ms;
+    animation-timing-function: var(--ease-snappy);
+  }
+
+  /* Cropped to the moving frame, never stretched. */
+  &::view-transition-group(preview) { overflow: clip; }
+  &::view-transition-old(preview),
+  &::view-transition-new(preview) { height: 100%; object-fit: cover; }
+  &::view-transition-old(title),
+  &::view-transition-new(title) { width: auto; }
+
+  &::view-transition-new(sidebar):only-child { animation-name: from-left; }
+  &::view-transition-old(sidebar):only-child { animation-name: to-left; }
+  &::view-transition-new(docs):only-child { animation-name: from-right; }
+  &::view-transition-old(docs):only-child { animation-name: to-right; }
+}
+
+@keyframes from-left { from { translate: -100%; } }
+@keyframes to-left { to { translate: -100%; } }
+@keyframes from-right { from { translate: 100%; } }
+@keyframes to-right { to { translate: 100%; } }

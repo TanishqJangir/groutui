@@ -6,6 +6,7 @@ import { allDocs, allGroups, componentHref, library, libraryOf } from "@/registr
 import { WorkspaceProvider } from "../workspace-context";
 import { newestFirst, previewOf } from "../lib/previews";
 import { Search, SearchButton, type SearchEntry } from "./search";
+import { Sidebar, type SidebarLibrary } from "./sidebar";
 
 // Only for the site's own text: the previews are pages of their own, and keep theirs.
 const monaSans = localFont({
@@ -23,6 +24,15 @@ const entries: SearchEntry[] = [
   }),
 ];
 
+// Only names and links, for the same reason.
+const libraries: SidebarLibrary[] = (["component", "background", "section", "landing page"] as const).map((kind) => {
+  const { title, groups } = library(kind);
+  return {
+    title,
+    groups: groups.map(({ name, href, items }) => ({ name, href, items: items.map((doc) => ({ name: doc.name, href: componentHref(doc) })) })),
+  };
+});
+
 export function Shell({ children }: { children: ReactNode }) {
   return (
     <WorkspaceProvider>
@@ -32,7 +42,10 @@ export function Shell({ children }: { children: ReactNode }) {
           search={<SearchButton />}
           after={<MobileMenu />}
         />
-        {children}
+        <div className="flex flex-1">
+          <Sidebar libraries={libraries} />
+          <div className="flex min-w-0 flex-1 flex-col">{children}</div>
+        </div>
         <Search entries={entries} />
       </div>
     </WorkspaceProvider>
