@@ -105,10 +105,11 @@ function fanWall(root: HTMLElement, canvas: HTMLCanvasElement, wanted: number) {
     clear();
   }
 
-  // Sends the change out from a point.
+  // Sends the change out from a point. A wave already on its way to a fan still gets there, or quick presses would
+  // keep putting off the far ones.
   function wave(x: number, y: number, all = false) {
     rest = REST;
-    for (const fan of fans) if (all || !fan.plain) fan.wait = 0.01 + hypot(fan.x - x, fan.y - y) / REACH;
+    for (const fan of fans) if (all || !fan.plain) fan.wait = min(fan.wait > 0 ? fan.wait : Infinity, 0.01 + hypot(fan.x - x, fan.y - y) / REACH);
   }
 
   // The fan you see at a point. Lower rows lie over the ones above.
@@ -238,9 +239,13 @@ function fanWall(root: HTMLElement, canvas: HTMLCanvasElement, wanted: number) {
     let busy = false;
     for (const fan of fans) {
       if (fan.wait > 0) {
+        const shut = fan.time === SHUT; // as they all are before the first wave
         fan.wait -= step;
-        if (fan.wait > 0) continue;
-        if (fan.time === 1) fan.time = 0;
+        if (shut && fan.wait > 0) continue;
+        if (!shut && fan.wait <= 0) {
+          if (fan.time === 1) fan.time = 0;
+          else fan.wait = 0.001; // still moving, so it goes again once it is open
+        }
       }
       if (fan.time === 1) continue;
       const was = fan.time;
