@@ -551,6 +551,12 @@
     "themed": false,
     "clip": true
   },
+  "/section/footer/elastic-footer": {
+    "v": "86d4c54390",
+    "added": "2026-12-31T15:34:06.921Z",
+    "themed": true,
+    "clip": true
+  },
   "/section/footer/hillside-footer": {
     "v": "ebb1274b",
     "added": "2026-12-31T06:43:54.604Z",

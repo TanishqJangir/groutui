@@ -10,6 +10,7 @@ export const RopeGallery = dynamic(() => import("./ui/rope-gallery").then((m) =>
 export const ProcessLineAbout = dynamic(() => import("./ui/process-line-about").then((m) => m.ProcessLineAbout));
 export const HillsideFooter = dynamic(() => import("./ui/hillside-footer").then((m) => m.HillsideFooter));
 export const PoolFooter = dynamic(() => import("./ui/pool-footer").then((m) => m.PoolFooter));
+export const ElasticFooter = dynamic(() => import("./ui/elastic-footer").then((m) => m.ElasticFooter));
 export const LooseThread = dynamic(() => import("./ui/loose-thread/loose-thread").then((m) => m.LooseThread));
 export const PaperBlush = dynamic(() => import("./ui/paper-blush").then((m) => m.PaperBlush));
 export const WashDay = dynamic(() => import("./ui/wash-day").then((m) => m.WashDay));

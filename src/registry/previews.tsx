@@ -6,6 +6,7 @@ import {
   ProcessLineAbout,
   HillsideFooter,
   PoolFooter,
+  ElasticFooter,
   LooseThread,
   PaperBlush,
   WashDay,
@@ -392,6 +393,11 @@ const walkLinks = Object.entries({
   Meander: ["About", "Our wardens", "Jobs", "Press"],
   "Small print": ["Privacy", "Terms", "Safety"],
 }).map(([title, labels]) => ({ title, links: labels.map((label) => ({ label, href: "#" })) }));
+
+const danceLinks = [
+  ["Timetable", "Beginners", "Teachers", "Prices"],
+  ["The studio", "Hire a room", "Gift cards", "Contact"],
+].map((labels) => labels.map((label) => ({ label, href: "#" })));
 
 const lidoLinks = [
   ["Opening times", "Prices", "Getting here", "Café"],
@@ -1407,6 +1413,18 @@ export const previews: Record<string, ReactNode> = {
         className: "min-h-dvh",
       }}
       controls={{ brand: { type: "text" } }}
+    />
+  ),
+  "/section/footer/elastic-footer": (
+    <Playground
+      of={ElasticFooter}
+      props={{
+        name: "Rubato",
+        tagline: "Dance classes for people who say they can’t.",
+        columns: danceLinks,
+        className: "min-h-dvh",
+      }}
+      controls={{ name: { type: "text" }, accent: { type: "color", value: "#ff8a5c" } }}
     />
   ),
   "/section/footer/pool-footer": (

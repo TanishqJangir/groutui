@@ -121,6 +121,7 @@ const framing: Record<string, Framing> = {
   "/background/space/earthrise": { page: 1280 },
   "/section/footer/hillside-footer": { page: 1280 },
   "/section/footer/pool-footer": { page: 1280 },
+  "/section/footer/elastic-footer": { page: 1280 },
 };
 
 // Tiles are 16:10.

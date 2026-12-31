@@ -10,6 +10,7 @@ import { photoRing } from "./metadata/section/hero/photo-ring";
 import { ropeGallery } from "./metadata/section/hero/rope-gallery";
 import { pageWheelHero } from "./metadata/section/hero/page-wheel-hero";
 import { processLineAbout } from "./metadata/section/process/process-line-about";
+import { elasticFooter } from "./metadata/section/footer/elastic-footer";
 import { hillsideFooter } from "./metadata/section/footer/hillside-footer";
 import { poolFooter } from "./metadata/section/footer/pool-footer";
 import { asciiBanner } from "./metadata/component/banners/ascii-banner";
@@ -152,7 +153,7 @@ export const registry: ComponentDoc[] = [
 export const backgrounds: ComponentDoc[] = [seaTrain, blossomPond, pixelValley, asciiSky, looseThread, washDay, combedMarble, foldingFans, turningTiles, paperBlush, ghostMeadow, saturn, ringFlyby, solarSystem, planetParade, treeOfLight, emberLotus, saturnRings, saturnEdge, successPath, starFalls, blackHole, glassFolds, glassWisps, glassLoop, flutedGlass, glassRings, chromeRibbons, glassBlocks, ferrofluid, glassDrops, inkFlow, gradientDrift, pearlRibbon, underTheGinkgo, stillWater, deepCurrent, jellyfish, longShadows, nightFlight, grassSwing, wingedTree, snowDay, duneDusk, flockHome, dawnMeadow, longExposure, islandUniverse, longShot, alienShip, earthrise, tMinus, diamondRing, marsPlain, autumnSun, halfUnder, redFringe, blueCurls, hilltopSunset];
 
 // Whole page sections, shown under /section in the same order.
-export const sections: ComponentDoc[] = [unfoldingRing, photoRing, ropeGallery, pageWheelHero, processLineAbout, hillsideFooter, poolFooter];
+export const sections: ComponentDoc[] = [unfoldingRing, photoRing, ropeGallery, pageWheelHero, processLineAbout, hillsideFooter, poolFooter, elasticFooter];
 
 // Full landing pages, shown under /landing-page in the same order.
 export const landingPages: ComponentDoc[] = [hanabi, nanairo];
