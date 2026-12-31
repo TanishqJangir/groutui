@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { componentHref, getComponentDoc, groupOf, library, type LibraryKind } from "@/registry";
-import { framingOf } from "@/registry/framing";
 import { documentedProps, readAssets, readComponentSources } from "../lib/component-source";
 import { newestFirst, previewOf } from "../lib/previews";
 import { Installation } from "./documentation/installation";
@@ -33,7 +32,6 @@ export async function ComponentDocView({
   const at = all.indexOf(doc);
   // The rest of its category, filled up from the rest of the library.
   const more = [...new Set([...newestFirst(group.items), ...all])].filter((other) => other !== doc).slice(0, 4);
-  const { zoom, scroll } = framingOf(href);
 
   return (
     <main className="flex-1 pb-24">
@@ -44,8 +42,6 @@ export async function ComponentDocView({
           library: { href: lib.href, name: lib.title },
           category: { href: group.href, name: group.name },
           wholePage: kind === "landing page",
-          // A close-up would jump when the whole component takes its place.
-          still: kind !== "component" && zoom === 1 && !scroll ? previewOf(doc) : undefined,
           ownColours: doc.ownColours,
           demoContent: doc.demoContent,
         }}

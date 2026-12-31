@@ -8,7 +8,6 @@ import { usePreviewFrame } from "@/hooks/use-preview-frame";
 import { useDark } from "@/hooks/use-dark";
 import { forwardSearchKey, useWorkspace, type Viewport } from "@/features/component-library/workspace-context";
 import type { PreviewDoc } from "./workspace";
-import { Still } from "./still";
 
 const viewports: { id: Viewport; label: string; icon: IconName; width?: number; height?: number }[] = [
   { id: "desktop", label: "Desktop · full width", icon: "monitor" },
@@ -16,7 +15,7 @@ const viewports: { id: Viewport; label: string; icon: IconName; width?: number; 
   { id: "mobile", label: "Mobile · 390px", icon: "phone", width: 390, height: 844 },
 ];
 
-export function ComponentPreview({ href, name, library, category, wholePage, still, ownColours = false, demoContent = false }: PreviewDoc) {
+export function ComponentPreview({ href, name, library, category, wholePage, ownColours = false, demoContent = false }: PreviewDoc) {
   const { panel, setPanel, viewport, setViewport, previewTheme, setPreviewTheme, setSearchOpen } =
     useWorkspace();
   const night = useDark();
@@ -193,8 +192,6 @@ export function ComponentPreview({ href, name, library, category, wholePage, sti
           tall ? "aspect-2/1 max-h-[calc(100svh-11rem)] flex-[1_0_auto]" : "flex-1"
         } ${shrink}`}
       >
-        {/* What is about to start, until it has. Only where it fills the stage just as the component will. */}
-        {still && !width && !loaded && <Still preview={still} sizes="100vw" first />}
         {here && <iframe
           key={run}
           ref={frame}
@@ -216,8 +213,9 @@ export function ComponentPreview({ href, name, library, category, wholePage, sti
             width ? "my-3 h-[calc(100%-1.5rem)] rounded-lg ring-1 ring-border" : "h-full"
           } ${loaded ? "opacity-100" : "opacity-0"}`}
         />}
-        {!loaded && !still && (
-          <div role="status" className="absolute inset-0 grid place-items-center">
+        {/* Said only when it takes a while, so a quick load goes straight to the component. */}
+        {!loaded && (
+          <div role="status" className="absolute inset-0 grid place-items-center transition-opacity delay-1000 duration-300 starting:opacity-0">
             <span className="flex items-center gap-2 text-xs text-muted-foreground">
               <span className="size-3.5 animate-spin rounded-full border-[1.5px] border-current border-t-transparent" />
               Loading preview

@@ -4,7 +4,6 @@ import { useEffect, type ReactNode } from "react";
 import { Icon } from "@/components/ui/icons";
 import { IntentLink } from "@/components/ui/intent-link";
 import { useWorkspace, type Tab } from "@/features/component-library/workspace-context";
-import type { Preview } from "../lib/previews";
 import { ComponentPreview } from "./component-preview";
 import { DocsPanel } from "./docs-panel";
 
@@ -17,8 +16,6 @@ export type PreviewDoc = {
   category: Place;
   /** A landing page, which is laid out for a whole window. */
   wholePage: boolean;
-  /** Shown until the component has started. */
-  still?: Preview;
   ownColours?: boolean;
   demoContent?: boolean;
 };
