@@ -364,7 +364,8 @@ void main() {
     vec2 cell = floor(p * 34.), o = fract(p * 34.) - .5;
     float random = hash(cell + 40.);
     o -= (vec2(hash(cell + 3.), hash(cell + 6.)) - .5) * .7;
-    float star = step(.93, random) * exp(-dot(o, o) * 900. / (.3 + 9. * (random - .93)));
+    // Without max, exp overflows in the cells that have no star, and some graphics cards paint those black.
+    float star = step(.93, random) * exp(-dot(o, o) * 900. / (.3 + 9. * max(0., random - .93)));
     c += vec3(1., .9, .8) * .7 * star * smoothstep(.1, .3, up) * (.6 + .4 * sin(uTime * (.8 + random) + random * 80.));
   } else {
     // Sand creeps over the ground in long thin snakes.
