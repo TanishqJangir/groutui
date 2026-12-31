@@ -24,8 +24,8 @@ export function Gallery({ kind, category }: { kind: LibraryKind; category?: stri
   return (
     <main className="flex-1 pb-24">
       <header className={`${gutters} pt-10 pb-5 lg:pt-14 lg:pb-7`}>
-        <h1 className={title}>{group?.name ?? lib.title}</h1>
-        <p className="mt-3 max-w-[60ch] text-[17px] leading-relaxed text-pretty text-muted-foreground">{group?.description ?? intro[kind]}</p>
+        <h1 className={title}>{lib.title}</h1>
+        <p className="mt-3 max-w-[60ch] text-[17px] leading-relaxed text-pretty text-muted-foreground">{intro[kind]}</p>
       </header>
       <div className="sticky top-16 z-20 bg-background">
         <div className={`${gutters} flex items-center justify-between gap-8`}>
