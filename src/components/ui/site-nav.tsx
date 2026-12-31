@@ -25,7 +25,7 @@ export function SiteNav({ className = "" }: { className?: string }) {
             key={href}
             href={href}
             aria-current={pathname === href ? "page" : inside ? "true" : undefined}
-            className="flex h-8 items-center rounded-lg px-2 text-sm whitespace-nowrap sm:px-3 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground/40 aria-[current]:text-foreground"
+            className="flex h-8 items-center rounded-lg px-2 text-sm font-medium whitespace-nowrap sm:px-3 text-foreground/70 transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground/40 aria-[current]:text-foreground"
           >
             {label}
           </Link>
@@ -75,6 +75,36 @@ export function SiteMenu() {
         ))}
       </nav>
     </>
+  );
+}
+
+// The links behind one button, for a header too narrow to show them.
+export function MobileMenu() {
+  const id = useId();
+  return (
+    <div className="md:hidden">
+      <button
+        type="button"
+        popoverTarget={id}
+        aria-label="Menu"
+        className="-mr-2 flex size-10 items-center justify-center rounded-full transition-colors hover:bg-muted focus-visible:outline-2"
+      >
+        <Icon name="menu" className="size-5" />
+      </button>
+      {/* In the top layer, so placed against the window: under the header, edge to edge. */}
+      <nav
+        id={id}
+        popover="auto"
+        aria-label="Main"
+        className="fixed inset-x-0 top-16 bottom-auto w-full border-b border-border bg-background px-5 py-3 text-foreground transition-opacity duration-150 starting:open:opacity-0"
+      >
+        {links.map(({ href, label }) => (
+          <Link key={href} href={href} className="flex h-13 items-center text-lg font-medium focus-visible:outline-2">
+            {label}
+          </Link>
+        ))}
+      </nav>
+    </div>
   );
 }
 

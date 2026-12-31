@@ -1,22 +1,26 @@
 import Link from "next/link";
-import { arcWaveTeam } from "@/registry/arc-wave-team";
-import { ArcWave } from "@/registry/ui/arc-wave";
+import { button, display, frame } from "../components/styles";
+import { Wall } from "./wall";
 
 export function Hero() {
   return (
-    <div className="overflow-hidden pt-40 text-center sm:pt-36">
-      <h1 className="text-[clamp(3.75rem,10vw,9rem)] leading-[0.9] font-medium tracking-[-0.065em]">Grout UI</h1>
-      <p className="mt-6 px-5 text-lg text-balance text-muted-foreground">React components to copy and make your own.</p>
-      <Link
-        href="/component"
-        className="mt-8 inline-flex h-11 items-center rounded-full bg-primary px-6 text-[15px] font-medium text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-      >
-        Browse
-      </Link>
-      {/* The library's own Arc Wave, to drag. */}
-      <div className="rise mt-10 h-[clamp(340px,40vw,680px)] text-left sm:mt-4">
-        <ArcWave people={arcWaveTeam} label="Arc Wave, a component from the library, with anime portraits" />
+    <section className={`${frame} grid items-center gap-16 pt-14 pb-24 lg:min-h-[calc(100svh-4rem)] lg:grid-cols-2 lg:gap-20 lg:py-12`}>
+      <div>
+        <h1 className={`${display} text-[clamp(2.9rem,5.2vw,4.75rem)]`}>The web has enough plain tiles.</h1>
+        <p className="mt-6 max-w-[40ch] text-lg leading-relaxed text-muted-foreground">
+          Grout UI is a library of animated React components, backgrounds and pages. Copy the code, paste it into your project
+          and make it yours.
+        </p>
+        <div className="mt-9 flex flex-wrap gap-3">
+          <Link href="/component" className={`${button} bg-primary text-primary-foreground hover:bg-primary/85`}>
+            Browse components
+          </Link>
+          <a href="#how" className={`${button} ring-1 ring-border ring-inset hover:bg-muted`}>
+            How it works
+          </a>
+        </div>
       </div>
-    </div>
+      <Wall />
+    </section>
   );
 }
