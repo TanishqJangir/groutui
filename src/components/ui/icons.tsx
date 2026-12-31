@@ -68,14 +68,12 @@ export function Icon({
   );
 }
 
-// Four tiles and the grout between them.
+// A cursor that is also a trowel, the tool grout is laid with. The favicon and apple-icon in src/app are drawn from the same paths.
 export function Logo({ className = "size-5" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 20 20" aria-hidden className={`shrink-0 ${className}`}>
-      <rect x="1" y="1" width="8" height="8" rx="2" fill="currentColor" />
-      <rect x="11" y="1" width="8" height="8" rx="2" fill="currentColor" opacity=".45" />
-      <rect x="1" y="11" width="8" height="8" rx="2" fill="currentColor" opacity=".45" />
-      <rect x="11" y="11" width="8" height="8" rx="2" fill="currentColor" />
+    <svg viewBox="0 0 32 32" fill="currentColor" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" aria-hidden className={`shrink-0 ${className}`}>
+      <path d="M4.5 4.5 23 10.6 15.2 15.2 10.6 23Z" strokeWidth="4" />
+      <path d="M21.4 21.4 27 27" strokeWidth="6" />
     </svg>
   );
 }
