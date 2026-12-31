@@ -1499,6 +1499,20 @@ export function WoolSite() {
   );
 }
 
+// Folding Fans: a flamenco night. The words keep to the middle, on the blank fans.
+export function TablaoSite() {
+  return (
+    <div className="mx-auto flex h-full max-w-2xl flex-col items-center justify-center px-5 text-center text-[light-dark(#4d0a21,#ffeef0)]">
+      <span className="text-lg font-semibold tracking-tight">Tablao Rosa</span>
+      <h1 className="mt-5 text-[clamp(2.7rem,min(7vw,11svh),5.6rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance">
+        It gets warm in here
+      </h1>
+      <p className="mt-5 max-w-sm text-lg leading-snug text-balance">Live flamenco every Thursday at nine. Bring a fan, or borrow one of ours.</p>
+      <span className={`mt-7 rounded-full px-6 py-3 text-[15px] font-medium ${solid}`}>Book a table</span>
+    </div>
+  );
+}
+
 // Turning Tiles: a custard tart counter. The words keep to the middle, and the wall keeps its tiles plain there.
 export function CustardSite() {
   return (

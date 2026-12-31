@@ -9,6 +9,7 @@ import {
   WashDay,
   LongShadows,
   TurningTiles,
+  FoldingFans,
   LongExposure,
   IslandUniverse,
   LongShot,
@@ -149,6 +150,7 @@ import {
   AroundTownSite,
   WoolSite,
   CustardSite,
+  TablaoSite,
 } from "./background-sites";
 import { TOOLS } from "./about-tools";
 import { PricingCards, type PricingPlan } from "./ui/pricing-cards";
@@ -587,6 +589,32 @@ export const previews: Record<string, ReactNode> = {
     <LooseThread className="min-h-dvh">
       <DemoContent content={<MendingSite />} />
     </LooseThread>
+  ),
+  "/background/patterns/folding-fans": (
+    <Playground
+      of={FoldingFans}
+      props={{ children: <DemoContent content={<TablaoSite />} />, colors: ["#d8262c", "light-dark(#6a0f2e, #7a1236)", "light-dark(#fff3ee, #f7b3c2)", "#f58a1f"], className: "min-h-dvh" }}
+      controls={{
+        ground: {
+          type: "select",
+          value: "light-dark(#f8c8d1, #3b0a22)",
+          options: [
+            ["light-dark(#f8c8d1, #3b0a22)", "Pink, wine"],
+            ["light-dark(#c4dcf3, #0f2147)", "Sky, midnight"],
+            ["light-dark(#cfe3c4, #10332a)", "Leaf, forest"],
+          ],
+        },
+        colors: {
+          type: "colors",
+          palettes: [
+            { name: "Carnation", colors: ["#d8262c", "light-dark(#6a0f2e, #7a1236)", "light-dark(#fff3ee, #f7b3c2)", "#f58a1f"] },
+            { name: "Indigo", colors: ["#2b50c8", "light-dark(#14235c, #1a2c70)", "light-dark(#f6f9ff, #a9cbf5)", "#f2543d"] },
+            { name: "Garden", colors: ["#1f8a5b", "light-dark(#0f4034, #14503f)", "light-dark(#f7fbf2, #b9dfb4)", "#f59bb5"] },
+          ],
+        },
+        size: { type: "range", value: 220, min: 100, max: 400 },
+      }}
+    />
   ),
   "/background/patterns/turning-tiles": (
     <Playground
