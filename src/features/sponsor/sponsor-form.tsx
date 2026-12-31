@@ -95,7 +95,18 @@ export function SponsorForm() {
           <span className="text-[17px] leading-tight font-medium">{paying ? "Opening checkout…" : "Become a sponsor"}</span>
         </button>
       </div>
-      <p role="alert" className="mx-auto max-w-[60ch] font-medium text-pretty not-empty:mt-5">{problem}</p>
+      <p role="alert" className="mx-auto max-w-[60ch] font-medium text-pretty not-empty:mt-5">{problem?.text}</p>
+      {problem?.again && (
+        <button
+          type="submit"
+          name="again"
+          value={problem.again}
+          disabled={paying}
+          className="mt-4 h-11 cursor-pointer rounded-lg bg-foreground/8 px-5 text-[15px] font-medium transition-colors duration-150 hover:bg-foreground/14 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-foreground disabled:cursor-wait"
+        >
+          {paying ? "Opening checkout…" : "Continue anyway"}
+        </button>
+      )}
     </form>
   );
 }

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { formatPrice, readBrand, readSponsors } from "./rules.ts";
+import { formatPrice, isShown, readBrand, readSponsors } from "./rules.ts";
 
 const sub = (brand, day, more) => ({
   created_at: `2026-01-0${day}T00:00:00Z`,
@@ -22,6 +22,13 @@ test("three places, oldest first, and an unreadable brand takes none", () => {
   assert.deepEqual(two.sponsors.map(({ name }) => name), ["A", "B"]);
   assert.equal(two.open, 1);
   assert.equal(readSponsors([sub("A", 1), sub("B", 2), sub("C", 3)]).open, 0);
+});
+
+test("a website that is up is recognised, whatever its name", () => {
+  const up = [{ name: "Acme", href: "https://acme.example/" }];
+  for (const same of ["https://acme.example/", "http://www.acme.example/pricing?ref=1", "https://ACME.example"]) assert.equal(isShown(same, up), true);
+  for (const other of ["https://acme.test/", "https://shop.acme.example/", "https://notacme.example/"]) assert.equal(isShown(other, up), false);
+  assert.equal(isShown("https://acme.example/", []), false);
 });
 
 test("the day a place opens", () => {

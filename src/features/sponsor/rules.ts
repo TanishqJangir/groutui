@@ -22,6 +22,11 @@ export function readBrand(brand: unknown, site: unknown): Sponsor | null {
   return { name, href };
 }
 
+// The website a link leads to: its pages, http or https, and "www." make no difference.
+const websiteOf = (href: string) => new URL(href).hostname.replace(/^www\.|\.$/g, "");
+
+export const isShown = (site: string, sponsors: Sponsor[]) => sponsors.some(({ href }) => websiteOf(href) === websiteOf(site));
+
 // Everyone who has paid is shown, oldest first, even a fourth who paid in the same minute as the third.
 export function readSponsors(subscriptions: Subscription[]) {
   const paid = subscriptions
