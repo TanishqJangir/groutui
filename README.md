@@ -99,7 +99,7 @@ The steps for adding a component are at the top of the list in [`src/registry/in
 
 ## License
 
-The code is under the [MIT license](LICENSE), for personal and commercial work alike. The pictures, characters and names in the demos are not part of it, so use your own.
+The code is under the [MIT license](LICENSE), for personal and commercial work alike. The pictures and names in the demos are not part of it, so use your own.
 
 ## Help out
 

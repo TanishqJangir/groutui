@@ -1,0 +1,30 @@
+Where each picture is from. All are CC0 or in the public domain, by their pages on Wikimedia Commons.
+
+black-sand  CC0  https://commons.wikimedia.org/wiki/File:Black_Sands_Beach_(Unsplash).jpg
+west-cove  CC0  https://commons.wikimedia.org/wiki/File:Cliffs_on_sand_beach_(Unsplash).jpg
+umbrellas  CC0  https://commons.wikimedia.org/wiki/File:Cocoa_Beach_vibes_(Unsplash).jpg
+sea-wall  CC0  https://commons.wikimedia.org/wiki/File:Bondi_Icebergs_POOL,_Bondi_Beach,_Australia_(Unsplash).jpg
+sea-lane  CC0  https://commons.wikimedia.org/wiki/File:Alleyway_and_an_ocean_by_Bertrand_Zuchuat_(Unsplash).jpg
+sea-arch  CC0  https://commons.wikimedia.org/wiki/File:Boat_under_a_rocky_arch_(Unsplash).jpg
+cap-de-barbaria  CC0  https://commons.wikimedia.org/wiki/File:Cap_de_Barbaria_lighthouse.jpg
+full-beach  CC0  https://commons.wikimedia.org/wiki/File:Bondi_Beach_(Unsplash).jpg
+lifeguard  CC0  https://commons.wikimedia.org/wiki/File:Brandons_Beach,_Barbados_(Unsplash).jpg
+larches  CC0  https://commons.wikimedia.org/wiki/File:Autumn_woods_across_the_lake_(Unsplash).jpg
+hill-cabin  CC0  https://commons.wikimedia.org/wiki/File:Abandoned_cabin_on_a_hill_(Unsplash).jpg
+ice-climber  CC0  https://commons.wikimedia.org/wiki/File:Bridal_Veil_Falls_ice_climber_(Unsplash).jpg
+mist-lake  CC0  https://commons.wikimedia.org/wiki/File:China's_mist_mountain_(Unsplash).jpg
+ethiopian-road  CC0  https://commons.wikimedia.org/wiki/File:Ethiopian_mountain_road_(Unsplash).jpg
+clear-lake  CC0  https://commons.wikimedia.org/wiki/File:Clear_lake_in_the_mountains_(Unsplash).jpg
+bunderspitz  CC0  https://commons.wikimedia.org/wiki/File:Fog_on_Bunderspitz_Mountain_(Unsplash).jpg
+brick-bicycle  CC0  https://commons.wikimedia.org/wiki/File:Bicycle_(Unsplash_5jzL32st0Pk).jpg
+new-york-minute  CC0  https://commons.wikimedia.org/wiki/File:Be_there_in_a_New_York_minute_(Unsplash).jpg
+black-streets  CC0  https://commons.wikimedia.org/wiki/File:Black_Streets_(Unsplash).jpg
+canary-wharf  CC0  https://commons.wikimedia.org/wiki/File:Canary_Wharf,_London,_United_Kingdom_(Unsplash_6_uUUpx2pps).jpg
+barcelona  CC0  https://commons.wikimedia.org/wiki/File:Barcelona,_Spain_(Unsplash_hPza-o_9KA0).jpg
+blue-door  CC0  https://commons.wikimedia.org/wiki/File:Baby_blue_door_and_yellow_walls_(Unsplash).jpg
+ivy-door  CC0  https://commons.wikimedia.org/wiki/File:Wooden_door_with_climbing_ivy_(Unsplash).jpg
+red-door  CC0  https://commons.wikimedia.org/wiki/File:Red_and_white_walls_(Unsplash).jpg
+gable-window  CC0  https://commons.wikimedia.org/wiki/File:Blue_Pinguin_House_(Unsplash).jpg
+ivy-windows  CC0  https://commons.wikimedia.org/wiki/File:Ivy_wall_(Unsplash).jpg
+white-window  CC0  https://commons.wikimedia.org/wiki/File:Imani-bahati-green-leafed-tree-beside-white-concrete-building-with-glass-window.jpg
+paris-window  CC0  https://commons.wikimedia.org/wiki/File:Open_bedroom_window_in_Paris.jpg

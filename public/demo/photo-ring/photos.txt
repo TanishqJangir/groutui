@@ -1,0 +1,14 @@
+Where each picture is from. All are CC0 or in the public domain, by their pages on Wikimedia Commons.
+
+motel  CC0  https://commons.wikimedia.org/wiki/File:Motel%26TV(byNotSteve).jpg
+night-bridge  CC0  https://commons.wikimedia.org/wiki/File:A_Night_on_Natchez_Trace_Bridge_(Unsplash).jpg
+dunes  CC0  https://commons.wikimedia.org/wiki/File:Adventurous_Desert_Hikes_(Unsplash).jpg
+ice-cave  CC0  https://commons.wikimedia.org/wiki/File:Another_cold_night_selfie_(Unsplash).jpg
+window  CC0  https://commons.wikimedia.org/wiki/File:A_woman_looking_out_the_window_(Unsplash).jpg
+winter-tree  CC0  https://commons.wikimedia.org/wiki/File:Alone_in_a_winter's_night_(Unsplash).jpg
+last-carriage  CC0  https://commons.wikimedia.org/wiki/File:At_the_back_of_a_train_(Unsplash).jpg
+platform  CC0  https://commons.wikimedia.org/wiki/File:Bald_man_on_subway_platform_(Unsplash).jpg
+lighthouse  CC0  https://commons.wikimedia.org/wiki/File:California_lighthouse_(Unsplash).jpg
+escalator  CC0  https://commons.wikimedia.org/wiki/File:Empty_subway_platform_(Unsplash).jpg
+cable-car  CC0  https://commons.wikimedia.org/wiki/File:Cable_car_silhouette_(Unsplash).jpg
+malibu  CC0  https://commons.wikimedia.org/wiki/File:A_night_in_Malibu_(Unsplash).jpg

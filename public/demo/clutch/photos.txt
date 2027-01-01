@@ -1,0 +1,9 @@
+Where each picture is from. All are CC0 or in the public domain, by their pages on Wikimedia Commons.
+
+red-staircase  CC0  https://commons.wikimedia.org/wiki/File:Wooden_stair_form_above_(nTcKzJ9XrmI).jpg
+amber-flats  CC0  https://commons.wikimedia.org/wiki/File:Fridhemsgatan,_Stockholm,_Sweden_(Unsplash).jpg
+yellow-gable  CC0  https://commons.wikimedia.org/wiki/File:Berlin,_Germany_(Unsplash_XBqzSwxkUnc).jpg
+green-lane  CC0  https://commons.wikimedia.org/wiki/File:Tree-lined_alley_(Unsplash).jpg
+glass-balconies  CC0  https://commons.wikimedia.org/wiki/File:Glass_balconies_(Unsplash).jpg
+blue-tiles  CC0  https://commons.wikimedia.org/wiki/File:North_Greenwich_Station,_London,_United_Kingdom_(Unsplash).jpg
+violet-skyline  CC0  https://commons.wikimedia.org/wiki/File:Hong_Kong_City_(Unsplash).jpg

@@ -1,0 +1,26 @@
+Where each picture is from. All are CC0 or in the public domain, by their pages on Wikimedia Commons.
+
+cliffs  CC0  https://commons.wikimedia.org/wiki/File:Beautiful_cliffs_(Unsplash).jpg
+athens-lamps  CC0  https://commons.wikimedia.org/wiki/File:Athens,_Greece_(Unsplash_S6aGQxJYztY).jpg
+red-big-ben  CC0  https://commons.wikimedia.org/wiki/File:Big_Ben,_London,_United_Kingdom_(Unsplash_p8cUip6Tlwg).jpg
+orange-umbrellas  CC0  https://commons.wikimedia.org/wiki/File:Cocoa_Beach,_United_States_(Unsplash_3bh3elC0D7M).jpg
+brooklyn-bridge  CC0  https://commons.wikimedia.org/wiki/File:Brooklyn_Bridge,_New_York,_United_States_(Unsplash_upFFOsvM1h4).jpg
+night-market  CC0  https://commons.wikimedia.org/wiki/File:Colorful_Asian_street_market_(Unsplash).jpg
+paris-bicycle  CC0  https://commons.wikimedia.org/wiki/File:Bicycle_with_French_buildings_(Unsplash).jpg
+shibuya  CC0  https://commons.wikimedia.org/wiki/File:On_our_way_to_tsukiji_fish_market_in_Tokyo_(Unsplash).jpg
+lion-city  CC0  https://commons.wikimedia.org/wiki/File:Lily_Lvnatikk_2017-05-04_(Unsplash).jpg
+cape-nelson  CC0  https://commons.wikimedia.org/wiki/File:Cape_Nelson_Lighthouse,_Portland,_Australia_(Unsplash).jpg
+bryce  CC0  https://commons.wikimedia.org/wiki/File:Bryce_Canyon_(Unsplash).jpg
+california-street  CC0  https://commons.wikimedia.org/wiki/File:California_Street,_San_Francisco,_United_States_(Unsplash).jpg
+batignolles  CC0  https://commons.wikimedia.org/wiki/File:Batignolles,_Paris,_France_(Unsplash).jpg
+rainbow-falls  CC0  https://commons.wikimedia.org/wiki/File:Rainbow_over_a_waterfall_(Unsplash).jpg
+teal-umbrella  CC0  https://commons.wikimedia.org/wiki/File:Bourke_Street_Mall,_Melbourne,_Australia_(Unsplash).jpg
+london-cab  CC0  https://commons.wikimedia.org/wiki/File:Cab_in_London_(Unsplash).jpg
+garden-pavilion  CC0  https://commons.wikimedia.org/wiki/File:Chinese_Garden_of_Friendship_-_Darling_Harbour_(Unsplash).jpg
+tower-bridge  CC0  https://commons.wikimedia.org/wiki/File:Canal_and_Tower_Bridge_(Unsplash).jpg
+bondi-pool  CC0  https://commons.wikimedia.org/wiki/File:Bondi_Beach,_Australia_(Unsplash_21kpnYKdO3c).jpg
+chinatown  CC0  https://commons.wikimedia.org/wiki/File:Chinatown_street_market_(Unsplash).jpg
+colourful-homes  CC0  https://commons.wikimedia.org/wiki/File:Colorful_homes_(Unsplash).jpg
+antelope-canyon  CC0  https://commons.wikimedia.org/wiki/File:Antelope_canyon_(Unsplash).jpg
+kotor  CC0  https://commons.wikimedia.org/wiki/File:A_sunny_town_on_the_river_shore_(Unsplash).jpg
+death-valley  CC0  https://commons.wikimedia.org/wiki/File:Death_Dunes_(Unsplash).jpg

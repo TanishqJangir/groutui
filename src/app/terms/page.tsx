@@ -15,7 +15,7 @@ const sections = [
   },
   {
     name: "Demo pictures are not included",
-    text: "The photos, artwork, characters, names and logos in the demos are there to show how a component looks. The MIT license does not cover them, and some belong to other people. Put your own in before you publish.",
+    text: "The photos, artwork, names and logos in the demos are there to show how a component looks. The MIT license does not cover them, and some belong to other people. Put your own in before you publish.",
   },
   {
     name: "Packages from others",

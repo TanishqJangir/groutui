@@ -1,0 +1,22 @@
+Where each picture is from. All are CC0 or in the public domain, by their pages on Wikimedia Commons.
+
+red-roof  CC0  https://commons.wikimedia.org/wiki/File:Red_roof_(Unsplash).jpg
+brick-flats  CC0  https://commons.wikimedia.org/wiki/File:Brown_Apartment_Building_(Unsplash).jpg
+orange-glass  CC0  https://commons.wikimedia.org/wiki/File:Orange_reflective_architecture_(Unsplash).jpg
+tokyo-tower-block  CC0  https://commons.wikimedia.org/wiki/File:Tokyo,_Japan_(Unsplash_KxCJXXGsv9I).jpg
+peach-house  CC0  https://commons.wikimedia.org/wiki/File:Orange_house_windows_(Unsplash).jpg
+yellow-shadow  CC0  https://commons.wikimedia.org/wiki/File:Shadow_on_the_Wall_(Unsplash).jpg
+yellow-flats  CC0  https://commons.wikimedia.org/wiki/File:Apartment_Building_Yellow_Wall_(Unsplash).jpg
+yellow-corner  CC0  https://commons.wikimedia.org/wiki/File:Minimal_yellow_and_blue_facade_(Unsplash).jpg
+forest-bridge  CC0  https://commons.wikimedia.org/wiki/File:Bridge_into_a_green_thicket_(Unsplash).jpg
+green-scaffold  CC0  https://commons.wikimedia.org/wiki/File:Green_mesh_scaffold_on_a_building_(Unsplash).jpg
+teal-door  CC0  https://commons.wikimedia.org/wiki/File:A_teal_door_in_Paris_(Unsplash).jpg
+teal-sky  CC0  https://commons.wikimedia.org/wiki/File:Sunday_in_London_(Unsplash).jpg
+azulejo-house  CC0  https://commons.wikimedia.org/wiki/File:Blue_stone_house_with_windows_(Unsplash).jpg
+boat-house  CC0  https://commons.wikimedia.org/wiki/File:The_Blue_Boat_House_(Unsplash).jpg
+blue-glass  CC0  https://commons.wikimedia.org/wiki/File:Window_reflection_cn_tower_(Unsplash).jpg
+purple-skyline  CC0  https://commons.wikimedia.org/wiki/File:Pink_and_purple_skyline_(Unsplash).jpg
+mong-kok  CC0  https://commons.wikimedia.org/wiki/File:Mong_Kok,_Hong_Kong_(Unsplash_ANJHXftvvJ8).jpg
+pink-house  CC0  https://commons.wikimedia.org/wiki/File:Pink_building_at_The_Rocks.jpg
+white-flats  CC0  https://commons.wikimedia.org/wiki/File:Modern_apartment_building_(Unsplash).jpg
+dark-spiral  CC0  https://commons.wikimedia.org/wiki/File:Dark_spiral_well_(Unsplash).jpg

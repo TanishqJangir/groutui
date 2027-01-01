@@ -1,0 +1,22 @@
+Where each picture is from. All are CC0 or in the public domain, by their pages on Wikimedia Commons.
+
+golden-arcade  CC0  https://commons.wikimedia.org/wiki/File:Hallway_with_pillars._(Unsplash).jpg
+twin-towers  CC0  https://commons.wikimedia.org/wiki/File:Upshot_two_skyscrapers_(Unsplash).jpg
+white-rotunda  CC0  https://commons.wikimedia.org/wiki/File:Modern_white_dome_(Unsplash).jpg
+metal-folds  CC0  https://commons.wikimedia.org/wiki/File:EMP_Museum,_Seattle,_United_States_(Unsplash_r4gqCg1iies).jpg
+geometric-dome  CC0  https://commons.wikimedia.org/wiki/File:Geometric_Building_Madrid_(Unsplash).jpg
+venice-canal  CC0  https://commons.wikimedia.org/wiki/File:Quiet_canal_in_Venice_(Unsplash).jpg
+tunnel-stairs  CC0  https://commons.wikimedia.org/wiki/File:Tunnel_stairs_(Unsplash).jpg
+empire-state  CC0  https://commons.wikimedia.org/wiki/File:The_lonely_skyscraper_(Unsplash).jpg
+white-fins  CC0  https://commons.wikimedia.org/wiki/File:Security_camera_near_a_facade_(Unsplash).jpg
+galleria  CC0  https://commons.wikimedia.org/wiki/File:Glass_roofed_building_(Unsplash).jpg
+dark-tower  CC0  https://commons.wikimedia.org/wiki/File:Barcelona,_Spain_(Unsplash_D_M9ZBGcI4U).jpg
+toulouse-dome  CC0  https://commons.wikimedia.org/wiki/File:H%C3%B4pital_de_La_Grave_dome_(Unsplash).jpg
+neon-windows  CC0  https://commons.wikimedia.org/wiki/File:Neon_tinted_windows_(Unsplash).jpg
+milan-balconies  CC0  https://commons.wikimedia.org/wiki/File:Milan_balconies_and_windows_(Unsplash).jpg
+old-castle  CC0  https://commons.wikimedia.org/wiki/File:Castle_from_the_old_times_(Unsplash).jpg
+st-pauls  CC0  https://commons.wikimedia.org/wiki/File:St._Paul's_Cathedral,_London,_United_Kingdom_(Unsplash_bHE7jjAmnzg).jpg
+holy-sepulchre  CC0  https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Sepulchre,_Dome_exterior_of_the_Catholicon_-_Daniel_Roe_2017_(Unsplash).jpg
+lower-manhattan  CC0  https://commons.wikimedia.org/wiki/File:Lower_Manhattan,_New_York,_United_States_(Unsplash_5Nyjw-CNypU).jpg
+station-stairs  CC0  https://commons.wikimedia.org/wiki/File:Going_down_stairs_outside_(Unsplash).jpg
+great-hall  CC0  https://commons.wikimedia.org/wiki/File:London,_United_Kingdom_(Unsplash_AmAgrRjl1Eo).jpg

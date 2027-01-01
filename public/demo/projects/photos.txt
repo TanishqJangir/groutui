@@ -1,0 +1,8 @@
+Where each picture is from. All are CC0 or in the public domain, by their pages on Wikimedia Commons.
+
+long-way-round  CC0  https://commons.wikimedia.org/wiki/File:A_yacht_and_a_sailboat_walk_into_a_bar_(Unsplash).jpg
+verdict  CC0  https://commons.wikimedia.org/wiki/File:Imposing_white_skyscraper_(Unsplash).jpg
+chart-room  CC0  https://commons.wikimedia.org/wiki/File:Berlin_curved_architecture_(Unsplash).jpg
+ember  CC0  https://commons.wikimedia.org/wiki/File:Modern_triangular_facade_(Unsplash).jpg
+summit-log  CC0  https://commons.wikimedia.org/wiki/File:Snowy_cabin_in_the_woods_(Unsplash).jpg
+blink  CC0  https://commons.wikimedia.org/wiki/File:Neon_streets_(Unsplash).jpg

@@ -182,14 +182,14 @@ const ChartStage = ({ children }: { children: ReactNode }) => (
 // preview route imports the components themselves.
 
 // Made-up projects with real-sounding details, for the preview only. The
-// images are landscape samples cropped to 16:9 (public/demo/projects).
+// images are photos cropped to 16:9 (public/demo/projects).
 const projects = [
   {
-    title: "Grand Line",
+    title: "Long Way Round",
     kind: "Personal project",
     description:
       "A trip planner that turns a rough route into day-by-day legs, with ferry times, weather and maps that work offline.",
-    image: "/demo/projects/grand-line.webp",
+    image: "/demo/projects/long-way-round.webp",
     tags: ["Next.js", "Mapbox GL", "PWA"],
     href: "https://example.com",
     codeUrl: "https://example.com",
@@ -247,12 +247,13 @@ const projects = [
   },
 ];
 
-// Sixteen of the Unfolding Ring's portraits, in the same colour-wheel order,
+// Sixteen of the Unfolding Ring's photos, in the same colour-wheel order,
 // as 48px thumbnails. The "T" monogram is tanishq's. Preview only; the
 // component itself ships neither.
 const orbitImages = [
-  "ace3", "mikasa1", "naruto1", "dog1", "zenetsu2", "zoro2", "myst1", "hells-paradise1",
-  "kilua1", "reading1", "robin1", "doflamingo1", "shanks1", "mikey1", "levi1", "luffy2",
+  "red-roof", "brick-flats", "tokyo-tower-block", "peach-house", "yellow-shadow", "yellow-flats",
+  "forest-bridge", "green-scaffold", "teal-door", "teal-sky", "azulejo-house", "boat-house",
+  "purple-skyline", "mong-kok", "pink-house", "white-flats",
 ].map((name) => `/demo/orbit/${name}-48.webp`);
 
 function TMonogram() {
@@ -265,103 +266,104 @@ function TMonogram() {
   );
 }
 
-// Portrait samples for the gallery, one of every colour, ordered around the
-// colour wheel (red, orange, yellow, green, teal, blue, purple, pink, white,
-// grey, black, brown and back to red) so neighbours always blend. The ring
+// Twenty places (public/demo/unfolding-ring), ordered around the colour
+// wheel (red, orange, yellow, green, teal, blue, purple, pink, white, black
+// and back to red) so neighbours always blend. The ring
 // wraps, so the last card sits beside the first. Preview only.
 const ringItems = [
-  ["ace3", "Ace"], ["mikasa1", "Mikasa"], ["naruto1", "Naruto"], ["dog1", "Ichigo"],
-  ["zenetsu2", "Zenitsu"], ["zoro2", "Zoro"], ["greenery1", "Summer hill"], ["myst1", "Muichiro"],
-  ["hells-paradise1", "Gabimaru"], ["kilua1", "Killua"], ["reading1", "Reading"], ["robin1", "Robin"],
-  ["doflamingo1", "Doflamingo"], ["shanks1", "Shanks"], ["luffy5", "Luffy"], ["nagi1", "Nagi"],
-  ["mikey1", "Mikey"], ["kakushibo1", "Kokushibo"], ["levi1", "Levi"], ["luffy2", "Luffy"],
-].map(([file, title]) => ({ image: `/demo/arc/${file}.webp`, title, href: "#" }));
+  ["red-roof", "Red roof"], ["brick-flats", "Brick flats"], ["orange-glass", "Orange glass"], ["tokyo-tower-block", "Tokyo tower"],
+  ["peach-house", "Peach house"], ["yellow-shadow", "Evening wall"], ["yellow-flats", "Yellow flats"], ["yellow-corner", "Yellow corner"],
+  ["forest-bridge", "Forest bridge"], ["green-scaffold", "Green scaffold"], ["teal-door", "Teal door, Paris"], ["teal-sky", "London, Sunday"],
+  ["azulejo-house", "Tiled house"], ["blue-glass", "Tower in glass"], ["boat-house", "Blue Boat House"], ["purple-skyline", "Purple skyline"],
+  ["mong-kok", "Mong Kok, Hong Kong"], ["pink-house", "Pink house"], ["white-flats", "White flats"], ["dark-spiral", "Dark spiral"],
+].map(([file, title]) => ({ image: `/demo/unfolding-ring/${file}.webp`, title, href: "#" }));
 
-// Ten of the larger portrait samples, uncropped (public/demo/reel-slider) and ordered
+// Ten buildings, cropped to the card's shape (public/demo/reel-slider) and ordered
 // so neighbours contrast, the last and first included. Preview only.
 const reels: Reel[] = [
-  ["Luffy", "luffy"], ["Zoro", "zoro", "50% 45%"], ["Nami", "nami"], ["Killua", "killua"],
-  ["Madara", "madara"], ["Shanks", "shanks"], ["Sanji", "sanji", "50% 100%"],
-  ["Summer hill", "summer-hill", "60% 50%"], ["Doflamingo", "doflamingo", "50% 20%"], ["Kenpachi", "kenpachi"],
-].map(([title, file, focus]) => ({ title, image: `/demo/reel-slider/${file}.webp`, focus }));
+  ["Copper gable", "copper"], ["Glass atrium", "atrium"], ["Brick balconies", "balconies"], ["White angles", "angles"],
+  ["Seaside deco", "deco"], ["Concrete crown", "concrete"], ["Red corner", "red-corner"], ["White ribs", "ribs"],
+  ["Violet glass", "violet-glass"], ["Round corner", "paris-corner"],
+].map(([title, file]) => ({ title, image: `/demo/reel-slider/${file}.webp` }));
 
-// Twelve landscape scenes for Photo Ring (public/demo/photo-ring), ordered so that
+// Twelve photos that look like film stills, for Photo Ring (public/demo/photo-ring), ordered so that
 // neighbours differ in colour. Preview only.
 const sceneImages = [
-  "luffy1", "minato1", "hill1", "zoro1", "ace1", "kilua1",
-  "nami2", "garp-ace1", "doflamingo1", "nami1", "higuruma1", "luffy2",
+  "motel", "night-bridge", "dunes", "ice-cave", "window", "winter-tree",
+  "last-carriage", "platform", "lighthouse", "escalator", "cable-car", "malibu",
 ].map((name) => `/demo/photo-ring/${name}.webp`);
 
-// Fifteen portraits for Ring Intro, cropped to the card's shape (public/demo/ring-intro)
+// Fifteen buildings and streets for Ring Intro, cropped to the card's shape (public/demo/ring-intro)
 // and ordered so light and dark ones alternate. Preview only.
 const introImages = [
-  "itachi", "naruto", "robin", "goku", "jinwoo", "nami", "kenpachi", "rengoku",
-  "garp", "levi", "myst", "madara", "igris", "zenitsu", "mikey",
+  "bolte-bridge", "lilac-campus", "museum-ramp", "lighthouse-zero", "sepia-tower", "radio-city",
+  "mist-tower", "eiffel", "white-window", "brown-light", "toronto-arch", "regent-street",
+  "one-world", "lisbon-tram", "spiral-ramp",
 ].map((name) => `/demo/ring-intro/${name}.webp`);
 
-// Seven of the same portraits for Clutch, red round to purple, each with a
-// colour picked from its own artwork. Preview only.
+// Seven places for Clutch (public/demo/clutch), red round to purple, each with a
+// colour picked from its own photo. Preview only.
 const clutchItems: ClutchItem[] = [
   {
-    name: "Ace",
-    subtitle: "Fire Fist",
-    image: "/demo/arc/ace3.webp",
-    color: "#e5322d",
-    facts: [["series", "One Piece"], ["age", "20"], ["power", "Flame-Flame Fruit"], ["crew", "Whitebeard Pirates"]],
-    meter: { label: "height", value: 185, max: 200, unit: "cm" },
+    name: "Red staircase",
+    subtitle: "Seen from the top",
+    image: "/demo/clutch/red-staircase.webp",
+    color: "#d0342c",
+    facts: [["kind", "Staircase"], ["made of", "Carpet and wood"], ["seen", "From above"], ["look for", "The ivy"]],
+    meter: { label: "brightness", value: 50, max: 100, unit: "%" },
   },
   {
-    name: "Naruto",
-    subtitle: "Nine-Tails' host",
-    image: "/demo/arc/naruto1.webp",
-    color: "#f58a1f",
-    facts: [["series", "Naruto"], ["age", "16"], ["power", "Rasengan"], ["crew", "Team 7"]],
-    meter: { label: "height", value: 166, max: 200, unit: "cm" },
+    name: "Amber flats",
+    subtitle: "Stockholm",
+    image: "/demo/clutch/amber-flats.webp",
+    color: "#ee8a1d",
+    facts: [["kind", "Flats"], ["made of", "Painted plaster"], ["seen", "From the street"], ["look for", "The tree's shadow"]],
+    meter: { label: "brightness", value: 61, max: 100, unit: "%" },
   },
   {
-    name: "Zenitsu",
-    subtitle: "Thunder Breather",
-    image: "/demo/arc/zenetsu2.webp",
-    color: "#eab308",
-    facts: [["series", "Demon Slayer"], ["age", "16"], ["power", "Thunder Breathing"], ["crew", "Demon Slayer Corps"]],
-    meter: { label: "height", value: 164.5, max: 200, unit: "cm" },
+    name: "Yellow gable",
+    subtitle: "Berlin",
+    image: "/demo/clutch/yellow-gable.webp",
+    color: "#e3b21c",
+    facts: [["kind", "House"], ["made of", "Painted plaster"], ["seen", "From below"], ["look for", "One small window"]],
+    meter: { label: "brightness", value: 32, max: 100, unit: "%" },
   },
   {
-    name: "Zoro",
-    subtitle: "Pirate Hunter",
-    image: "/demo/arc/zoro2.webp",
-    color: "#22a94f",
-    facts: [["series", "One Piece"], ["age", "21"], ["power", "Three Sword Style"], ["crew", "Straw Hat Pirates"]],
-    meter: { label: "height", value: 181, max: 200, unit: "cm" },
+    name: "Green lane",
+    subtitle: "After the rain",
+    image: "/demo/clutch/green-lane.webp",
+    color: "#4fa51f",
+    facts: [["kind", "Lane"], ["made of", "Trees"], ["seen", "From the path"], ["look for", "The light at the end"]],
+    meter: { label: "brightness", value: 32, max: 100, unit: "%" },
   },
   {
-    name: "Muichiro",
-    subtitle: "Mist Hashira",
-    image: "/demo/arc/myst1.webp",
-    color: "#0d9aa6",
-    facts: [["series", "Demon Slayer"], ["age", "14"], ["power", "Mist Breathing"], ["crew", "Demon Slayer Corps"]],
-    meter: { label: "height", value: 160, max: 200, unit: "cm" },
+    name: "Glass balconies",
+    subtitle: "Against a grey sky",
+    image: "/demo/clutch/glass-balconies.webp",
+    color: "#3f8f93",
+    facts: [["kind", "Building"], ["made of", "Concrete and glass"], ["seen", "From below"], ["look for", "Three balconies"]],
+    meter: { label: "brightness", value: 39, max: 100, unit: "%" },
   },
   {
-    name: "Killua",
-    subtitle: "Zoldyck heir",
-    image: "/demo/arc/kilua1.webp",
-    color: "#5b8def",
-    facts: [["series", "Hunter × Hunter"], ["age", "12"], ["power", "Lightning Nen"], ["crew", "Zoldyck family"]],
-    meter: { label: "height", value: 158, max: 200, unit: "cm" },
+    name: "Blue grid",
+    subtitle: "North Greenwich, London",
+    image: "/demo/clutch/blue-tiles.webp",
+    color: "#1b93cf",
+    facts: [["kind", "Building"], ["made of", "Glass and panels"], ["seen", "From the street"], ["look for", "No two windows match"]],
+    meter: { label: "brightness", value: 20, max: 100, unit: "%" },
   },
   {
-    name: "Robin",
-    subtitle: "Devil Child",
-    image: "/demo/arc/robin1.webp",
-    color: "#8b6cd9",
-    facts: [["series", "One Piece"], ["age", "30"], ["power", "Flower-Flower Fruit"], ["crew", "Straw Hat Pirates"]],
-    meter: { label: "height", value: 188, max: 200, unit: "cm" },
+    name: "Violet skyline",
+    subtitle: "Hong Kong",
+    image: "/demo/clutch/violet-skyline.webp",
+    color: "#8a6cc8",
+    facts: [["kind", "Skyline"], ["made of", "Towers"], ["seen", "From the hills"], ["look for", "The ridge behind"]],
+    meter: { label: "brightness", value: 42, max: 100, unit: "%" },
   },
 ];
 
 // The About half of Process Line + About. Preview only.
-const aboutWords = ["Luffy", "an AI Engineer"];
+const aboutWords = ["Ada", "a programmer"];
 const aboutSocials = [
   {
     label: "X",
@@ -498,31 +500,31 @@ const blends: [string, string][] = ["Normal", "Add", "Screen", "Multiply", "Diff
 const center = "flex min-h-dvh w-full items-center justify-center p-6 sm:p-12";
 
 const floorPictures = [
-  ["red/luffy1", "Luffy holding his straw hat"],
-  ["blue/kilua1", "Killua in the snow"],
-  ["orange/naruto1", "Naruto looking up at the sky"],
-  ["black/mikey1", "Mikey looking over his shoulder"],
-  ["yellow/zenetsu2", "Zenitsu in front of yellow flames"],
-  ["purple/reading1", "Someone in a chair behind an open book"],
-  ["white/garp1", "Garp in his white coat"],
-  ["red/goku1", "Goku in black on red"],
-  ["blue/myst1", "Muichiro on teal"],
-  ["orange/rengoku1", "Rengoku in front of a fire"],
-  ["green/reading1", "Someone reading on a green hill"],
-  ["white/itachi1", "Itachi pointing at the viewer"],
-  ["red/madara1", "Madara under a red moon"],
-  ["pink/shanks1", "Shanks resting in a storm"],
-  ["brown/luffy2", "Luffy grinning under his hat"],
-  ["blue/hells-paradise1", "A swordsman in a misty field"],
-  ["orange/sanji1", "Sanji among orange clouds"],
-  ["white/nagi1", "Nagi in black and white"],
-  ["red/yurichi1", "Yoriichi in a red coat"],
-  ["grey/akaza1", "Akaza in profile"],
-  ["orange/dog1", "Ichigo with folded arms"],
-  ["black/kakushibo1", "Kokushibo in the dark"],
-  ["yellow/zenetsu1", "Zenitsu gripping his sword"],
-  ["white/igris1", "Igris in black armour"],
-].map(([name, alt]) => ({ src: `/sample/portrait/${name}.webp`, alt }));
+  ["cliffs", "Red cliffs above a turquoise sea"],
+  ["red-big-ben", "Big Ben against a red sky"],
+  ["paris-bicycle", "A bicycle by a lamp post in Paris"],
+  ["cape-nelson", "Cape Nelson Lighthouse at dusk"],
+  ["antelope-canyon", "A beam of light in Antelope Canyon"],
+  ["colourful-homes", "Painted wooden houses side by side"],
+  ["night-market", "A street market glowing at night"],
+  ["orange-umbrellas", "Orange parasols on Cocoa Beach"],
+  ["tower-bridge", "Tower Bridge reflected in still water"],
+  ["bryce", "Rock spires in Bryce Canyon"],
+  ["shibuya", "A wide crossing in Tokyo from above"],
+  ["rainbow-falls", "A rainbow over a waterfall"],
+  ["lion-city", "Paper lanterns over a wet street"],
+  ["death-valley", "Footprints along a sand dune"],
+  ["brooklyn-bridge", "The cables of Brooklyn Bridge"],
+  ["athens-lamps", "Lampshades hung over a street in Athens"],
+  ["kotor", "A town along a deep blue bay"],
+  ["california-street", "California Street in San Francisco at dusk"],
+  ["bondi-pool", "Swimmers in the sea pool at Bondi"],
+  ["london-cab", "A black cab in a London street"],
+  ["garden-pavilion", "A pavilion in the Chinese Garden in Sydney"],
+  ["batignolles", "A cobbled street in Batignolles, Paris"],
+  ["teal-umbrella", "A teal umbrella in the rain in Melbourne"],
+  ["chinatown", "A covered street market in Chinatown"],
+].map(([name, alt]) => ({ src: `/demo/picture-floor/${name}.webp`, alt }));
 
 // Combed Marble.
 const marbles = [
@@ -1151,8 +1153,8 @@ export const previews: Record<string, ReactNode> = {
       <Playground
         of={Misprint}
         props={{
-          src: "/sample/portrait/white/itachi1.webp",
-          alt: "Itachi Uchiha pointing at the viewer in front of a wall of manga panels",
+          src: "/demo/misprint/flatiron.webp",
+          alt: "The Flatiron Building in New York against a blue sky",
           className: "aspect-[4/5] w-full max-w-sm rounded-2xl",
         }}
         controls={{
@@ -1211,7 +1213,7 @@ export const previews: Record<string, ReactNode> = {
     <div className="h-dvh">
       <Playground
         of={Clutch}
-        props={{ items: clutchItems, label: "Seven anime heroes" }}
+        props={{ items: clutchItems, label: "Seven places" }}
         controls={{ items: { type: "items", label: "Cards", min: 1 } }}
       />
     </div>
@@ -1231,7 +1233,7 @@ export const previews: Record<string, ReactNode> = {
     <div className="h-dvh">
       <Playground
         of={ArcWave}
-        props={{ people: arcWaveTeam, label: "Twenty anime portraits" }}
+        props={{ people: arcWaveTeam, label: "Twenty buildings" }}
         controls={{
           people: { type: "items", min: 1 },
           speed: { type: "range", min: -30, max: 30, step: 0.1, value: 2.7 },
@@ -1245,7 +1247,7 @@ export const previews: Record<string, ReactNode> = {
     <div className="h-dvh">
       <Playground
         of={ReelSlider}
-        props={{ reels, label: "Ten anime portraits" }}
+        props={{ reels, label: "Ten buildings" }}
         controls={{ reels: { type: "items", min: 1 } }}
       />
     </div>
@@ -1306,9 +1308,9 @@ export const previews: Record<string, ReactNode> = {
         of={StretchableIdCard}
         props={{
           className: "max-w-2xl",
-          photo: "/sample/portrait/red/luffy-honcok2.webp",
+          photo: "/demo/about/sunset-tower.webp",
           mark: "/demo/about/logo-white.svg",
-          alt: "Luffy's ID badge",
+          alt: "Ada's ID badge",
         }}
         controls={{
           gravity: {
@@ -1336,15 +1338,15 @@ export const previews: Record<string, ReactNode> = {
     </div>
   ),
   "/section/hero/unfolding-ring": (
-    <UnfoldingRing items={ringItems} hint="Twenty legends, one wheel.">
+    <UnfoldingRing items={ringItems} hint="Twenty places, one wheel.">
       <h1 className="text-[clamp(2rem,4.2vw,3rem)] leading-none font-semibold tracking-[-0.025em] text-balance text-foreground">
         Every colour has a{" "}
         <span className="bg-[linear-gradient(100deg,#fcd34d,#f97316_55%,#dc2626)] bg-clip-text text-transparent">
-          legend.
+          place.
         </span>
       </h1>
       <p className="mt-3 max-w-[32rem] text-base leading-[1.625] font-medium text-pretty text-muted-foreground">
-        Twenty heroes, from Ace&apos;s red flames to Kokushibo&apos;s midnight black, set
+        Twenty places, from a red tiled roof to a staircase that is almost black, set
         along one turning arc.
       </p>
       <div className="mt-5 flex flex-wrap justify-center gap-2">
@@ -1358,12 +1360,12 @@ export const previews: Record<string, ReactNode> = {
           href="#"
           className="inline-flex h-10 items-center rounded-xl border border-border px-5 text-[13px] font-semibold text-foreground transition-colors hover:bg-surface"
         >
-          Suggest a hero
+          Suggest a place
         </a>
       </div>
     </UnfoldingRing>
   ),
-  // A made-up app for saving anime scenes. Links are plain text, as they lead nowhere.
+  // A made-up app for saving film scenes. Links are plain text, as they lead nowhere.
   "/section/hero/photo-ring": (
     <Playground
       of={PhotoRing}
@@ -1375,7 +1377,7 @@ export const previews: Record<string, ReactNode> = {
               <span className="text-lg font-semibold tracking-tight">Rewatch</span>
               <span className="hidden gap-8 sm:flex">
                 <span>Scenes</span>
-                <span>Series</span>
+                <span>Films</span>
                 <span>Collections</span>
               </span>
               <span>Sign in</span>
@@ -1384,7 +1386,7 @@ export const previews: Record<string, ReactNode> = {
               Keep the scene you never got over
             </h1>
             <p className="mt-5 max-w-md px-6 text-base leading-relaxed font-medium text-pretty text-muted-foreground sm:text-lg">
-              Save any anime scene with its episode and minute, and go back to it in one tap.
+              Save any film scene with its title and minute, and go back to it in one tap.
             </p>
             <span className="mt-6 inline-flex h-11 items-center rounded-full bg-foreground px-6 text-sm font-semibold text-background">
               Save your first scene
@@ -1411,11 +1413,11 @@ export const previews: Record<string, ReactNode> = {
   ),
   "/section/process/process-line-about": (
     <ProcessLineAbout
-      name="Luffy"
+      name="Ada"
       words={aboutWords}
-      role="AI Engineer"
+      role="Programmer"
       bio="I design and build thoughtful digital products for startups and brands, working directly with clients from the first call to launch day, with clean code and careful attention to every detail."
-      photo="/sample/portrait/red/luffy-honcok2.webp"
+      photo="/demo/about/sunset-tower.webp"
       mark="/demo/about/logo-white.svg"
       socials={aboutSocials}
       tools={TOOLS}

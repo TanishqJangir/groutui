@@ -1,0 +1,12 @@
+Where each picture is from. All are CC0 or in the public domain, by their pages on Wikimedia Commons.
+
+copper  CC0  https://commons.wikimedia.org/wiki/File:Architecture_in_London_(Unsplash).jpg
+atrium  CC0  https://commons.wikimedia.org/wiki/File:Atrium_staircase_(Unsplash).jpg
+balconies  CC0  https://commons.wikimedia.org/wiki/File:Brick_building_with_shutters_(Unsplash).jpg
+angles  CC0  https://commons.wikimedia.org/wiki/File:Angular_modern_architecture_(Unsplash).jpg
+deco  CC0  https://commons.wikimedia.org/wiki/File:Blue_hotel_building_(Unsplash).jpg
+concrete  CC0  https://commons.wikimedia.org/wiki/File:Black_and_white_facade_(Unsplash).jpg
+red-corner  CC0  https://commons.wikimedia.org/wiki/File:Canadian_Centre_for_Product_Validation,_London,_Canada_(Unsplash_fMUIVein7Ng).jpg
+ribs  CC0  https://commons.wikimedia.org/wiki/File:Ceiling_with_white_ribs_(Unsplash).jpg
+violet-glass  CC0  https://commons.wikimedia.org/wiki/File:Black_and_blue_facade_(Unsplash).jpg
+paris-corner  CC0  https://commons.wikimedia.org/wiki/File:Building_with_windows_(Unsplash_3dqlLGCm7i8).jpg

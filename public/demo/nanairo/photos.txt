@@ -1,0 +1,32 @@
+Where each picture is from. All are CC0 or in the public domain, by their pages on Wikimedia Commons.
+
+crescent-tower  CC0  https://commons.wikimedia.org/wiki/File:Crescent_moon_over_Geneva_(Unsplash).jpg
+winter-woods  CC0  https://commons.wikimedia.org/wiki/File:Grey_Moon_Rising_(Unsplash).jpg
+empty-bridge  CC0  https://commons.wikimedia.org/wiki/File:Empty_golden_gate_bridge_(Unsplash).jpg
+rainy-street  CC0  https://commons.wikimedia.org/wiki/File:Bike_on_rainy_street_(Unsplash).jpg
+fireworks-bridge  CC0  https://commons.wikimedia.org/wiki/File:Submerged_in_fire._(Unsplash).jpg
+sandstone  CC0  https://commons.wikimedia.org/wiki/File:Swirling_red_rock_wallpaper_(Unsplash).jpg
+red-peak  CC0  https://commons.wikimedia.org/wiki/File:House_in_the_mountain_(Unsplash).jpg
+red-steel  CC0  https://commons.wikimedia.org/wiki/File:Red_doorway_(Unsplash).jpg
+red-sun  CC0  https://commons.wikimedia.org/wiki/File:Red_Orange_Sun_Leaves_(Unsplash).jpg
+marina-steps  CC0  https://commons.wikimedia.org/wiki/File:Marina_Stairs_(Unsplash).jpg
+behind-the-falls  CC0  https://commons.wikimedia.org/wiki/File:Seljalandsfoss_Waterfall,_Iceland_(Unsplash_1PPpwrTNkJI).jpg
+snow-lake  CC0  https://commons.wikimedia.org/wiki/File:Snow_covered_mountain_in_Glacier_Bay_National_Park_(Unsplash).jpg
+glacier  CC0  https://commons.wikimedia.org/wiki/File:Snow_covered_mountain_(Unsplash).jpg
+bamboo  CC0  https://commons.wikimedia.org/wiki/File:Bamboo_and_tree_canopy_(Unsplash).jpg
+falls-bridge  CC0  https://commons.wikimedia.org/wiki/File:Bridge_over_a_green_waterfall_(Unsplash).jpg
+tree-bridge  CC0  https://commons.wikimedia.org/wiki/File:Tree_bridge_(Unsplash).jpg
+autumn-trail  CC0  https://commons.wikimedia.org/wiki/File:Autumn_leaves_on_a_trail_(Unsplash).jpg
+lake-bench  CC0  https://commons.wikimedia.org/wiki/File:Bench_by_the_lake_on_an_autumn's_day_(Unsplash).jpg
+grand-central  CC0  https://commons.wikimedia.org/wiki/File:Golden_Grand_Central_Station_(Unsplash).jpg
+cloud-sea  CC0  https://commons.wikimedia.org/wiki/File:Cuesta_Ridge_Botanical_Special_Interest_Area,_Santa_Margarita,_United_States_(Unsplash).jpg
+autumn-road  CC0  https://commons.wikimedia.org/wiki/File:Autumn_road_from_above_(Unsplash).jpg
+violet-peaks  CC0  https://commons.wikimedia.org/wiki/File:Mountains_under_violet_sky_(Unsplash).jpg
+milky-way  CC0  https://commons.wikimedia.org/wiki/File:K%C3%B4provsk%C3%BD_%C5%A1t%C3%ADt_milky_way_(Unsplash).jpg
+purple-dome  CC0  https://commons.wikimedia.org/wiki/File:Purple_architecture_(Unsplash).jpg
+purple-bay  CC0  https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_at_Purple_sunset.jpg
+sunrise  CC0  https://commons.wikimedia.org/wiki/File:A_sunset_in_the_Anaheim_Hills.jpg
+pink-hills  CC0  https://commons.wikimedia.org/wiki/File:Pink_sunset_over_a_river_town_(Unsplash).jpg
+pink-cloud  CC0  https://commons.wikimedia.org/wiki/File:Azure_sky_over_mountains_in_Ollantaytambo_(Unsplash).jpg
+pink-bridge  CC0  https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_from_Baker_Beach,_San_Francisco,_United_States_(Unsplash).jpg
+blossom-tower  CC0  https://commons.wikimedia.org/wiki/File:Pink-blossom-cn-tower_(Unsplash).jpg

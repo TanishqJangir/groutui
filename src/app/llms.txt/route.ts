@@ -15,7 +15,7 @@ export function GET() {
 - Add one: \`npx groutui@latest add <slug>\`, where the slug is the last part of its address below, such as \`earthrise\`. It goes in \`components/ui\`.
 - Its code as JSON, with its packages and files: ${url}/r/<slug>.json
 - It needs React and Tailwind CSS v4. Anything more is listed on its page.
-- The code is under the MIT license, for personal and commercial work. The pictures, characters and names in the demos are not part of it.
+- The code is under the MIT license, for personal and commercial work. The pictures and names in the demos are not part of it.
 - Source: ${repoUrl}
 
 ${libraries.join("\n\n")}

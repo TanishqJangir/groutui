@@ -22,18 +22,18 @@ export const clutch: ComponentDoc = {
 } from "@/components/ui/clutch"`,
     example: `const items: ClutchItem[] = [
   {
-    name: "Zoro",
-    subtitle: "Pirate Hunter",
-    image: "/portraits/zoro.webp",
-    color: "#22a94f",
+    name: "Amber flats",
+    subtitle: "Stockholm",
+    image: "/places/amber-flats.webp",
+    color: "#ee8a1d",
     facts: [
-      ["series", "One Piece"],
-      ["age", "21"],
+      ["kind", "Flats"],
+      ["floors", "Five"],
     ],
     meter: {
-      label: "height",
-      value: 181,
-      max: 200,
+      label: "brightness",
+      value: 42,
+      max: 100,
       unit: "cm",
     },
   },
@@ -45,7 +45,7 @@ export function Deck() {
     <div className="h-[600px]">
       <Clutch
         items={items}
-        label="Heroes"
+        label="Places"
       />
     </div>
   )

@@ -1,0 +1,17 @@
+Where each picture is from. All are CC0 or in the public domain, by their pages on Wikimedia Commons.
+
+brown-light  CC0  https://commons.wikimedia.org/wiki/File:Modern_architecture_(Unsplash).jpg
+mist-tower  CC0  https://commons.wikimedia.org/wiki/File:Skyscraper_in_mist_(Unsplash).jpg
+lisbon-tram  CC0  https://commons.wikimedia.org/wiki/File:Tram_in_Lisbon_(Unsplash).jpg
+sepia-tower  CC0  https://commons.wikimedia.org/wiki/File:Sepia_skyscraper_(Unsplash).jpg
+lilac-campus  CC0  https://commons.wikimedia.org/wiki/File:City_University_of_Hong_Kong,_Hong_Kong_(Unsplash).jpg
+toronto-arch  CC0  https://commons.wikimedia.org/wiki/File:Arch_in_a_Toronto_plaza_(Unsplash).jpg
+eiffel  CC0  https://commons.wikimedia.org/wiki/File:Eiffel_Tower_blue_skies_(Unsplash).jpg
+white-window  CC0  https://commons.wikimedia.org/wiki/File:National_Museum_of_Singapore,_Singapore_(Unsplash).jpg
+one-world  CC0  https://commons.wikimedia.org/wiki/File:The_James_New_York_-_Soho,_New_York,_United_States_(Unsplash).jpg
+spiral-ramp  CC0  https://commons.wikimedia.org/wiki/File:Spiraling_Building_(Unsplash).jpg
+bolte-bridge  CC0  https://commons.wikimedia.org/wiki/File:Bolte_Bridge,_Melbourne,_Australia_(Unsplash).jpg
+radio-city  CC0  https://commons.wikimedia.org/wiki/File:Radio_City_Music_Hall,_New_York,_United_States_(Unsplash_dNmw7iW-pTQ).jpg
+lighthouse-zero  CC0  https://commons.wikimedia.org/wiki/File:Lighthouse_Zero,_Hamburg.jpg
+museum-ramp  CC0  https://commons.wikimedia.org/wiki/File:Museum_ramp_(Unsplash).jpg
+regent-street  CC0  https://commons.wikimedia.org/wiki/File:Regent_Street,_Los_Angeles,_United_States_(Unsplash).jpg

@@ -6,7 +6,7 @@ import { Playground } from "./playground";
 import { PageWheel } from "./ui/page-wheel";
 import { PageWheelHero } from "./ui/page-wheel-hero";
 
-// Forty posters (public/demo/page-wheel), ordered around the colour wheel so that neighbours blend. Preview only.
+// Forty photo prints in the order of the colour wheel (public/demo/page-wheel), ordered around the colour wheel so that neighbours blend. Preview only.
 const posters = Array.from({ length: 40 }, (_, i) => `/demo/page-wheel/${String(i + 1).padStart(2, "0")}.webp`);
 
 function PinnedWheel(props: ComponentProps<typeof PageWheel>) {
@@ -38,7 +38,7 @@ const display = "font-['Dela_Gothic_One'] leading-[0.86] tracking-[-0.04em]";
 const button =
   "inline-flex h-12 items-center bg-[#14110f] px-6 text-sm font-semibold text-[#ffd21f] transition-colors hover:bg-[#e0301e] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#14110f]";
 
-// A made-up shop for anime posters. The wheel is its rack, and scrolling hangs the whole rack on the wall.
+// A made-up shop for photo prints. The wheel is its rack, and scrolling hangs the whole rack on the wall.
 export function PageWheelHeroDemo() {
   return (
     <Playground
@@ -53,10 +53,10 @@ export function PageWheelHeroDemo() {
         ),
         children: (
           <>
-            <p className="absolute top-5 left-[3.5vw] text-sm font-semibold">Bluetack, the anime poster shop</p>
+            <p className="absolute top-5 left-[3.5vw] text-sm font-semibold">Bluetack, the photo print shop</p>
             <div className="absolute bottom-[5svh] left-[3.5vw] w-52 max-sm:w-72 sm:max-lg:w-40">
               <p className="text-base leading-snug font-medium text-pretty">
-                Forty anime posters on heavy matte paper. Spin the rack, or scroll to hang them all.
+                Forty photo prints on heavy matte paper. Spin the rack, or scroll to hang them all.
               </p>
               <a href="#" className={`mt-4 ${button}`}>
                 Browse the rack

@@ -5,23 +5,23 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import styles from "./animated-background.module.css";
 
-// Ordered so warm and cool portraits alternate around the ring.
-const PORTRAITS = [
-  "blue/kilua1",
-  "orange/ace1",
-  "green/greenery1",
-  "red/mikasa1",
-  "purple/robin1",
-  "orange/sanji1",
-  "blue/myst1",
-  "white/luffy3",
-  "red/madara1",
-  "orange/girl-amber1",
-  "blue/hells-paradise1",
-  "orange/naruto1",
-  "pink/shanks1",
-  "green/zoro2",
-  "red/luffy1",
+// Ordered so warm and cool pictures alternate around the ring.
+const RING = [
+  "marina-steps",
+  "fireworks-bridge",
+  "bamboo",
+  "sandstone",
+  "violet-peaks",
+  "autumn-trail",
+  "glacier",
+  "red-sun",
+  "purple-bay",
+  "pink-hills",
+  "behind-the-falls",
+  "cloud-sea",
+  "milky-way",
+  "falls-bridge",
+  "grand-central",
 ];
 
 const PETALS = Array.from({ length: 14 }, (_, i) => ({
@@ -35,9 +35,9 @@ const PETALS = Array.from({ length: 14 }, (_, i) => ({
 const SCRAMBLE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=";
 
 // The cards, the sky and the clouds.
-const TOTAL = PORTRAITS.length + 2;
+const TOTAL = RING.length + 2;
 
-// How fast the ring turns while the mouse is on a portrait, next to its usual speed.
+// How fast the ring turns while the mouse is on a picture, next to its usual speed.
 const SLOW = 0.25;
 
 // Three digits that roll to their place. The number glides to `value` instead of jumping there.
@@ -106,7 +106,7 @@ function Petals({ front = false }: { front?: boolean }) {
   );
 }
 
-// Decorative sunset sky with a ring of portraits. It opens on a blank page: each card slides out
+// Decorative sunset sky with a ring of pictures. It opens on a blank page: each card slides out
 // from behind the first and round to its slot while a counter follows the loading, then the camera dives
 // into the ring. Fills its positioned parent. The page can wait for data-open (the dive starts) and
 // data-landed (the intro is over).
@@ -152,7 +152,7 @@ export function AnimatedBackground() {
   }, []);
 
   // The ring turns at half speed while the cards are dealt, and picks up during the dive.
-  // After that it slows down under the mouse, on the portraits but not between them.
+  // After that it slows down under the mouse, on the pictures but not between them.
   useEffect(() => {
     const spin = ringRef.current?.getAnimations()[0];
     if (!open) return spin?.updatePlaybackRate(0.5);
@@ -167,7 +167,7 @@ export function AnimatedBackground() {
     };
     step();
     const timer = setTimeout(() => setLanded(true), 2100);
-    // On a timer and not on mouse events, as portraits also pass under a mouse that holds still.
+    // On a timer and not on mouse events, as pictures also pass under a mouse that holds still.
     // All elements at that point, as the headline lies over the lower half of the ring.
     const watch = setInterval(() => {
       const mouse = mouseRef.current;
@@ -238,14 +238,14 @@ export function AnimatedBackground() {
                   if (e.target === e.currentTarget.lastElementChild) setDealt(true);
                 }}
               >
-                {PORTRAITS.map((name, i) => (
+                {RING.map((name, i) => (
                   <div
                     key={name}
                     className={styles.card}
                     style={
                       {
                         // From the front (-180deg) round by the right.
-                        "--angle": `${(i * 360) / PORTRAITS.length - 180}deg`,
+                        "--angle": `${(i * 360) / RING.length - 180}deg`,
                         "--i": i,
                       } as CSSProperties
                     }
@@ -288,7 +288,7 @@ export function AnimatedBackground() {
       </div>
       <div className={styles.counter}>
         <p className={styles.label}>
-          <Scramble text="Loading portraits" />
+          <Scramble text="Loading pictures" />
         </p>
         <div className={styles.count}>
           <span className={styles.mask}>

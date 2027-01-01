@@ -6,7 +6,7 @@ export const nanairo: ComponentDoc = {
   component: "Nanairo",
   category: "Immersive",
   description:
-    "A landing page for anime wallpapers, one colour for every day of the week. A ring of portraits opens it, then a phone walks through the seven days, and any picture opens as a lock screen.",
+    "A landing page for photo wallpapers, one colour for every day of the week. A ring of photos opens it, then a phone walks through the seven days, and any picture opens as a lock screen.",
   isNew: true,
   ownColours: true,
   hint: "Watch the intro, hover the ring, then scroll",
@@ -29,11 +29,11 @@ export const nanairo: ComponentDoc = {
 }`,
   },
   usageNote:
-    "The days, their colours and their pictures are in week.ts, the ring's portraits are at the top of animated-background.tsx, and the rest of the text is in nanairo.tsx. Pictures load from public/demo/nanairo, so put your own there or change the paths.",
+    "The days, their colours and their pictures are in week.ts, the ring's pictures are at the top of animated-background.tsx, and the rest of the text is in nanairo.tsx. Pictures load from public/demo/nanairo, and photos.txt there lists where each photo is from. Put your own there or change the paths.",
   props: [],
   notes: [
     "The cards start once half the pictures are in, and the camera waits for all of them, but never longer than 8 seconds. Scrolling is locked until the intro has played.",
-    "With the mouse on a portrait, the ring eases down to a quarter of its speed. It never stops, and the gaps between portraits do not slow it.",
+    "With the mouse on a picture, the ring eases down to a quarter of its speed. It never stops, and the gaps between pictures do not slow it.",
     "The week is pinned while it scrolls. Each day floods out from behind the phone, and the phone changes with it.",
     "Any picture opens as a lock screen with the visitor's own time on the clock. The left and right arrow keys move through them, and Escape closes it.",
     "\"Get today's wallpaper\" opens the first picture of the visitor's own weekday.",

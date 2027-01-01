@@ -61,7 +61,7 @@ export function Nanairo() {
             <div className={styles.pitch}>
               <h1 className={styles.enter}>Seven days, seven skies</h1>
               <p className={styles.enter}>
-                Anime wallpapers for your lock screen, with a colour for every day of the week.
+                Photo wallpapers for your lock screen, with a colour for every day of the week.
               </p>
               <TodayButton className={cn(styles.button, styles.enter)} />
             </div>
