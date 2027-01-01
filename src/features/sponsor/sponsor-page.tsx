@@ -37,11 +37,11 @@ const terms = [
     name: "What happens if you do it anyway",
     text: "We take your brand down within 24 to 48 hours of it going up, and end your subscription so you are not charged again. What you have paid is not refunded.",
   },
-  { name: "Payment", text: "You pay when you sign up, and the subscription renews by itself at the same price until you cancel. Dodo Payments takes the payment, and your card details never reach this site." },
+  { name: "Payment", text: "You send us your details, and we write back with how to pay. The subscription then renews by itself at the same price until you cancel. Dodo Payments takes the payment, and your card details never reach this site." },
   { name: "Cancelling", text: "You can cancel at any time. Your brand stays up until the time you have paid for ends, and you are not charged after that." },
   { name: "Refunds", text: "There are none, not for a period that has started and not for a brand we took down, except where the law requires one." },
   { name: "Your place", text: "Up to three brands take turns at the top of the library pages, and each has a box of its own above the footer. If two pay for the last place at the same moment, there can be four for a while. We do not promise any number of views, clicks or sales." },
-  { name: "Your details", text: "Your brand name, site and email go to Dodo Payments with the payment. The name and the site are shown here in public. The email is not." },
+  { name: "Your details", text: "Your brand name, site and email reach us by email, sent through Resend, and go to Dodo Payments when you pay. The name and the site are shown here in public. The email is not." },
 ];
 
 const day = new Intl.DateTimeFormat("en", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
@@ -78,7 +78,7 @@ export async function SponsorPage() {
                 <span className="text-muted-foreground">{words[open]} of three places {open === 1 ? "is" : "are"} open.</span>
               </p>
               <p className="mt-1 text-sm leading-relaxed text-balance text-muted-foreground">
-                No refunds. By paying you agree to the{" "}
+                Sending this costs nothing. We write back with how to pay. If you do, there are no refunds, and you agree to the{" "}
                 <a href="#terms" className="rounded-sm underline underline-offset-4 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2">terms</a>.
               </p>
             </>

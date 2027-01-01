@@ -3,7 +3,7 @@
 import { useSearchParams } from "next/navigation";
 import { useActionState, useState, type ComponentProps, type CSSProperties } from "react";
 import { CornerArrow } from "@/components/ui/sponsor-slot";
-import { startSponsorship } from "./actions";
+import { askToSponsor } from "./email";
 import { MAX_NAME } from "./rules";
 import styles from "./sponsor-page.module.css";
 
@@ -34,9 +34,9 @@ export function SponsorForm() {
   const [em, setEm] = useState(EMPTY);
   const [site, setSite] = useState("");
   const [email, setEmail] = useState("");
-  const [problem, pay, paying] = useActionState(startSponsorship, null);
+  const [answer, send, sending] = useActionState(askToSponsor, null);
   return (
-    <form action={pay}>
+    <form action={send}>
       <div className="grid gap-[3px] sm:grid-cols-[repeat(2,minmax(0,1fr))_9rem]">
         <label className={`${tile} group/name h-36 rounded-t-2xl pt-5 pb-3 sm:col-span-2 sm:h-44 sm:rounded-tr-[3px]`}>
           <span className="text-[15px] leading-none text-muted-foreground">Sponsor</span>
@@ -88,23 +88,23 @@ export function SponsorForm() {
         />
         <button
           type="submit"
-          disabled={paying}
-          className="group flex min-h-24 cursor-pointer flex-col justify-between rounded-[3px] rounded-b-2xl bg-primary p-5 text-left text-primary-foreground transition-colors duration-150 hover:bg-primary/88 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-foreground disabled:cursor-wait sm:col-start-3 sm:row-span-2 sm:row-start-1 sm:rounded-l-[3px] sm:rounded-r-2xl"
+          disabled={sending || answer?.sent}
+          className="group flex min-h-24 cursor-pointer flex-col justify-between rounded-[3px] rounded-b-2xl bg-primary p-5 text-left text-primary-foreground transition-colors duration-150 hover:bg-primary/88 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-foreground disabled:cursor-default sm:col-start-3 sm:row-span-2 sm:row-start-1 sm:rounded-l-[3px] sm:rounded-r-2xl"
         >
           <CornerArrow />
-          <span className="text-[17px] leading-tight font-medium">{paying ? "Opening checkout…" : "Become a sponsor"}</span>
+          <span className="text-[17px] leading-tight font-medium">{sending ? "Sending…" : answer?.sent ? "Email sent" : "Send email"}</span>
         </button>
       </div>
-      <p role="alert" className="mx-auto max-w-[60ch] font-medium text-pretty not-empty:mt-5">{problem?.text}</p>
-      {problem?.again && (
+      <p role="alert" className="mx-auto max-w-[60ch] font-medium text-pretty not-empty:mt-5">{answer?.text}</p>
+      {answer?.again && (
         <button
           type="submit"
           name="again"
-          value={problem.again}
-          disabled={paying}
+          value={answer.again}
+          disabled={sending}
           className="mt-4 h-11 cursor-pointer rounded-lg bg-foreground/8 px-5 text-[15px] font-medium transition-colors duration-150 hover:bg-foreground/14 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-foreground disabled:cursor-wait"
         >
-          {paying ? "Opening checkout…" : "Continue anyway"}
+          {sending ? "Sending…" : "Continue anyway"}
         </button>
       )}
     </form>

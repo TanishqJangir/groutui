@@ -76,7 +76,7 @@ npm install
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). No environment variables are needed: without the payment keys, only the sponsor checkout is off.
+Open [localhost:3000](http://localhost:3000). No environment variables are needed: without `RESEND_API_KEY`, only the sponsor form is off.
 
 | Command | What it does |
 | --- | --- |

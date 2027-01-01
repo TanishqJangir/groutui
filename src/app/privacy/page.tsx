@@ -22,7 +22,7 @@ const sections = [
   },
   {
     name: "If you become a sponsor",
-    text: <>Your brand name, website and email go to <a href="https://dodopayments.com">Dodo Payments</a>, which takes the payment. Your card details go to them and never reach this site. They keep the record of your subscription, and we can see it there. Your brand name and website are shown on this site. Your email is not.</>,
+    text: <>The form sends us your brand name, website and email through <a href="https://resend.com/legal/privacy-policy">Resend</a>, and we use them to write back to you. If you go on to pay, they go to <a href="https://dodopayments.com">Dodo Payments</a>, which takes the payment. Your card details go to them and never reach this site. They keep the record of your subscription, and we can see it there. Your brand name and website are shown on this site. Your email is not.</>,
   },
   {
     name: "If you write to us",
@@ -39,5 +39,5 @@ const sections = [
 ];
 
 export default function Privacy() {
-  return <TextPage title="Privacy" intro="You can use all of Grout UI without telling us who you are. This is the little that is collected, and who sees it." updated="31 December 2026" sections={sections} />;
+  return <TextPage title="Privacy" intro="You can use all of Grout UI without telling us who you are. This is the little that is collected, and who sees it." updated="1 January 2027" sections={sections} />;
 }
