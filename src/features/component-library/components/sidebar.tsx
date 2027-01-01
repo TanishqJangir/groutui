@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, ViewTransition } from "react";
 import { Icon } from "@/components/ui/icons";
 import { IntentLink } from "@/components/ui/intent-link";
-import { HomeLink } from "@/components/ui/site-header";
+import { HomeLink } from "@/components/ui/site-nav";
 import { useWorkspace } from "../workspace-context";
 
 type Place = { href: string; name: string };
