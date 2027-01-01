@@ -37,6 +37,8 @@ export function SponsorForm() {
   const [answer, send, sending] = useActionState(askToSponsor, null);
   return (
     <form action={send}>
+      {/* For bots, which fill in every field (see email.ts). */}
+      <input name="leave-empty" aria-hidden tabIndex={-1} autoComplete="off" className="hidden" />
       <div className="grid gap-[3px] sm:grid-cols-[repeat(2,minmax(0,1fr))_9rem]">
         <label className={`${tile} group/name h-36 rounded-t-2xl pt-5 pb-3 sm:col-span-2 sm:h-44 sm:rounded-tr-[3px]`}>
           <span className="text-[15px] leading-none text-muted-foreground">Sponsor</span>

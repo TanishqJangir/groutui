@@ -22,7 +22,7 @@ const sections = [
   },
   {
     name: "If you become a sponsor",
-    text: <>The form sends us your brand name, website and email through <a href="https://resend.com/legal/privacy-policy">Resend</a>, and we use them to write back to you. If you go on to pay, they go to <a href="https://dodopayments.com">Dodo Payments</a>, which takes the payment. Your card details go to them and never reach this site. They keep the record of your subscription, and we can see it there. Your brand name and website are shown on this site. Your email is not.</>,
+    text: <>The form sends us your brand name, website and email through <a href="https://resend.com/legal/privacy-policy">Resend</a>, and we use them to write back to you. If you go on to pay, they go to <a href="https://dodopayments.com">Dodo Payments</a>, which takes the payment. Your card details go to them and never reach this site. They keep the record of your subscription, and we can see it there. Your brand name and website are shown on this site. Your email is not. To stop spam, the server also keeps your IP address in its memory for up to a day.</>,
   },
   {
     name: "If you write to us",

@@ -1,6 +1,8 @@
 "use server";
 
+import { headers } from "next/headers";
 import { siteConfig } from "@/lib/site";
+import { mayRequest } from "./limit";
 import { requestMail } from "./request-mail";
 import { MAX_NAME, readBrand } from "./rules";
 
@@ -13,6 +15,9 @@ export async function askToSponsor(_last: Answer | null, form: FormData): Promis
   if (!sponsor) return { text: `Give a name of up to ${MAX_NAME} letters and your site's full address, such as https://example.com.` };
   const email = form.get("email");
   if (typeof email !== "string" || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { text: "Give an email address, so that we can write back." };
+  // Only a bot fills in the field that nobody sees.
+  const visitor = (await headers()).get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
+  if (form.get("leave-empty") || !mayRequest(visitor)) return { text: `This form cannot send your request right now. Please write to ${siteConfig.email}.` };
   try {
     const key = process.env.RESEND_API_KEY;
     if (!key) throw new Error("RESEND_API_KEY must be set");
