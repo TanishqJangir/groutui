@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/ui/json-ld";
-import { componentHref, getComponentDoc, groupOf, library, type LibraryKind } from "@/registry";
+import { componentHref, getComponentDoc, library, type LibraryKind } from "@/registry";
 import { documentedProps, readAssets, readComponentSource } from "../lib/component-source";
 import { docJsonLd } from "../lib/seo";
 import { About } from "./documentation/about";
@@ -24,7 +24,6 @@ export async function ComponentDocView({
 
   const source = readComponentSource(doc);
   const props = documentedProps(doc, source);
-  const group = groupOf(doc);
 
   return (
     <main className="flex-1">
@@ -34,7 +33,7 @@ export async function ComponentDocView({
           href: componentHref(doc),
           name: doc.name,
           hint: doc.hint,
-          category: { href: group.href, name: group.name },
+          library: { href: lib.href, name: lib.title },
           wholePage: kind === "landing page",
           ownColours: doc.ownColours,
           demoContent: doc.demoContent,

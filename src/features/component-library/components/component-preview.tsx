@@ -16,7 +16,7 @@ const viewports: { id: Viewport; label: string; icon: IconName; width?: number; 
   { id: "mobile", label: "Mobile · 390px", icon: "phone", width: 390, height: 844 },
 ];
 
-export function ComponentPreview({ href, name, hint, category, wholePage, ownColours = false, demoContent = false }: PreviewDoc) {
+export function ComponentPreview({ href, name, hint, library, wholePage, ownColours = false, demoContent = false }: PreviewDoc) {
   const { panel, setPanel, sidebarOpen, setSidebarOpen, viewport, setViewport, previewTheme, setPreviewTheme, setSearchOpen, opening, setOpening } =
     useWorkspace();
   const night = useDark();
@@ -94,13 +94,13 @@ export function ComponentPreview({ href, name, hint, category, wholePage, ownCol
             onClick={() => setSidebarOpen(!sidebarOpen)}
             className="-ml-1.5 max-lg:hidden"
           />
-          {/* And no header, so this is their way back. */}
           <IntentLink
-            href={category.href}
-            aria-label={`Back to ${category.name}`}
-            className="-ml-2.5 flex size-9 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-foreground lg:hidden"
+            href={library.href}
+            aria-label={`Back to ${library.name}`}
+            className="group/tip relative flex size-7 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors duration-150 hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground/40 max-lg:-ml-2.5 max-lg:size-9 lg:-ml-1"
           >
             <Icon name="arrowLeft" className="size-4" />
+            <Tooltip label={`Back to ${library.name}`} side="bottomStart" />
           </IntentLink>
           <h1 className="truncate font-medium md:shrink-0">{name}</h1>
           {/* Beside the open panel there is only room for the name. */}

@@ -11,7 +11,7 @@ export type PreviewDoc = {
   href: string;
   name: string;
   hint: string;
-  category: Place;
+  library: Place;
   /** A landing page, which is laid out for a whole window. */
   wholePage: boolean;
   ownColours?: boolean;
